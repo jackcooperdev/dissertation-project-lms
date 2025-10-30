@@ -1,0 +1,31 @@
+# Node & dependencies
+node_modules
+**/node_modules
+
+# Git
+.git
+.gitignore
+
+# Logs
+*.log
+logs
+
+# Environment
+.env
+.env.*
+
+# Docker files
+Dockerfile*
+docker-compose.yml
+
+# Cache / build artifacts
+dist
+build
+coverage
+tmp
+.cache
+
+# OS / Editor
+.DS_Store
+.idea
+.vscode

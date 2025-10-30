@@ -1,49 +1,26 @@
-version: '3'
 services:
-
-  db:
-    image: mongo:latest
-    container_name: db
+  auth:
+    build: services/auth
+    container_name: auth_service
     ports:
-     - "4002:27017"
-    restart: always
-
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - mongo
 
   user:
-      image: user
-      build:
-        context: ./user-service
-        dockerfile: Dockerfile
-      container_name: userService
-      volumes:
-        - ./tmp/npm:/root/.npm:z
-        - ./user-service:/usr/src/app:z
-      ports:
-       - "4001:80"
-      environment:
-       - PORT=80
-       - DBHOST=mongodb://db:27017
-       - NODE_ENV=development
-      depends_on:
-       - db
-      restart: always
+    build: ./services/user
+    container_name: user_service
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - mongo
 
-
-  course:
-        image: course
-        build:
-          context: ./course-service
-          dockerfile: Dockerfile
-        container_name: courseService
-        volumes:
-          - ./tmp/npm:/root/.npm:z
-          - ./course-service:/usr/src/app:z
-        ports:
-          - "4000:80"
-        environment:
-          - PORT=80
-          - DBHOST=mongodb://db:27017
-          - NODE_ENV=development
-        depends_on:
-          - db
-        restart: always
+  mongo:
+    image: mongo:7
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
