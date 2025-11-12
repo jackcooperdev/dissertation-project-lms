@@ -1,0 +1,81 @@
+doctype html
+html
+    head
+        title Login
+        link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css")
+    body
+        section.section
+            .container
+                .box
+                    h1.title.has-text-centered Login to #{appName}
+
+                    if error
+                        p.notification.is-danger= error
+
+                    form(method="POST", action=`/api/oauth/login/local?${queryString}`)
+                        .field
+                            label.label Email
+                            .control
+                                input.input(type="email", name="email", required)
+
+                        .field
+                            label.label Password
+                            .control
+                                input.input(type="password", name="password", required)
+                        .field
+                            label.label 2FA
+                            .control
+                                input.input(type="number", name="twoFactorCode")
+                        .field
+                            label.label 2FA Backup Code
+                            .control
+                                input.input(type="text", name="backupCode")
+
+                        .field
+                            .control
+                                button.button.is-primary(type="submit") Login
+
+                    hr
+
+                    p.has-text-centered OR
+
+                    .buttons.is-centered
+                        a.button.is-info(href=`/api/oauth/login/google?${queryString}`) Login with Google
+                        a.button.is-info(href=`/api/oauth/login/facebook?${queryString}`) Login with Facebook
+.container
+    .box
+        h1.title.has-text-centered Sign Up to #{appName}
+
+        if error
+            p.notification.is-danger= error
+
+        form(method="POST", action=`/api/oauth/signup/local?${queryString}`)
+            field
+                label.label Email
+                .control
+                    input.input(type="email", name="email", value="admin@jackcooper.me", required)
+            field
+                label.label Username
+                    .control
+                    input.input(type="text", name="username", value="jackcooperdev", required)
+            .field
+                label.label Name
+                .control
+                    input.input(type="text", name="name", value="Jack Cooper", required)
+
+            .field
+                label.label Password
+                .control
+                    input.input(type="password", name="password" , value="123456", required)
+
+            .field
+                .control
+                    button.button.is-primary(type="submit") Sign Up
+
+        hr
+
+        p.has-text-centered OR
+
+        .buttons.is-centered
+            a.button.is-info(href=`/api/oauth/signup/google?${queryString}`) Signup with Google
+            a.button.is-info(href=`/api/oauth/signup/facebook?${queryString}`) Signup with Facebook

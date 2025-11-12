@@ -1,0 +1,1 @@
+pnpm add pino --filter logger    

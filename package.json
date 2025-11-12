@@ -4,9 +4,10 @@
   "private": true,
   "description": "",
   "main": "index.js",
-    "scripts": {
+  "scripts": {
     "dev:auth": "pnpm --filter auth dev",
-    "dev:user": "pnpm --filter user dev"
+    "dev:user": "pnpm --filter user dev",
+    "dev:frontend": "pnpm --filter frontend dev"
   },
   "repository": {
     "type": "git",
