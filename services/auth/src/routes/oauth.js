@@ -14,6 +14,8 @@ router.get('/login', oauthController.renderLoginPage);
 router.post('/login/local', oauthController.localLogin)
 router.post('/signup/local',oauthController.localSignup)
 
+router.post('/authorize/exchange', oauthController.exchangeToken)
+
 // Social Methods
 /*router.get('/login/:strategy', oauthController.social('login'))
 router.get('/signup/:strategy', oauthController.social('signup'))

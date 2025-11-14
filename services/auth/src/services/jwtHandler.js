@@ -2,6 +2,8 @@ const {generateKeyPair} = require('jose');
 const {exportJWK, importJWK, SignJWT} = require('jose');
 const {v4: uuid} = require('uuid');
 const jwtHandler = require('../models/jwt_signer')
+const {initVault} = require("../classes/vaultClient");
+const {decryptDEK, decryptRandomized} = require("../utils/dataEncryption");
 // configurable timings
 const ACCESS_TOKEN_TTL_SEC = 15 * 60;      // 15m
 const ROTATION_GRACE_SEC = ACCESS_TOKEN_TTL_SEC + 60; // keep old keys at least this long
@@ -65,6 +67,11 @@ async function getActiveKey(friendly = 'main_keys') {
     const s = await getStore(friendly);
     const rec = s.keys.find(k => k.kid === s.activeKid);
     if (!rec) throw new Error('No active signing key');
+
+    const vault = await initVault();
+    const DATA_KEY = await decryptDEK(rec.dataKeyEncrypted, vault, 'jwt-signer');
+    rec.privateJwk_dec = JSON.parse(decryptRandomized(rec.privateJwk, DATA_KEY));
+    console.log(rec.privateJwk_dec);
     return rec;
 }
 
@@ -148,6 +155,7 @@ async function signJwt(payload, {friendly = 'main_keys', expiresInSec = ACCESS_T
     } else {
         // Production / dev: sign with RS256 key
         const {privateJwk_dec, kid} = await getActiveKey(friendly);
+        console.log(privateJwk_dec);
         const key = await importJWK(privateJwk_dec, 'RS256');
         return await new SignJWT(payload)
             .setProtectedHeader({alg: 'RS256', kid})

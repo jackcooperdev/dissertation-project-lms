@@ -17,6 +17,7 @@ require('./config/passport');
 // Routes
 
 const oauthRoute = require('./routes/oauth');
+const {buildConnectionString} = require("@shared/config");
 
 // Initialize Express
 const app = express();
@@ -35,37 +36,33 @@ if (config.nodeEnv !== 'test') {
     app.use(morgan(config.nodeEnv === 'development' ? 'dev' : 'common'));
 }
 
-// Session
-if (config.nodeEnv !== 'development') {
-
+if (process.env.NODE_ENV !== 'development') {
     app.use(session({
-        secret: config.sessionSecret,
+        secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
         store: MongoStore.create({
-            mongoUrl: config.db,
+            mongoUrl: buildConnectionString('lms-keystore'),
             ttl: 14 * 24 * 60 * 60,
         }),
         cookie: {
             sameSite: 'lax',
             maxAge: 1000 * 60 * 60 * 24 * 14,
-            secure: config.nodeEnv === 'production',
+            secure: process.env.NODE_ENV === 'production',
         }
     }));
 } else {
-    logger.info('Using Development Settings for Session');
     app.use(session({
-        secret: config.sessionSecret,
+        secret: process.env.SESSION_SECRET,
         resave: false,
         saveUninitialized: false,
         cookie: {
             sameSite: 'lax',
             maxAge: 60000,
-            secure: config.nodeEnv === 'production',
+            secure: process.env.NODE_ENV === 'production',
         }
     }));
 }
-
 
 
 
@@ -77,6 +74,10 @@ app.get('/robots.txt',(req,res)=>{
 
 app.get('/', (req, res) => {
     res.sendStatus(200);
+})
+
+app.get('/api/hello', (req, res) => {
+    res.json({message:'hello'});
 })
 
 app.use('/api/oauth', oauthRoute)

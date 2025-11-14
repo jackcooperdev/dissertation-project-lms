@@ -14,6 +14,7 @@ async function createTokens(user, scope, req) {
             let userPermissions = [];
             let familyId = uuidv4();
             let {access_jti, token} = await createAccessToken(user.role, userPermissions, user ,familyId)
+            console.log(req)
             let refresh_token = await createRefreshToken(user, access_jti, familyId, null, req, scope)
 
             resolve({token, refresh_token, role:user.role})
@@ -83,6 +84,7 @@ async function createRefreshToken(user, access_jti, familyId, parent, req, scope
             resolve(tokenComplete);
 
         } catch (e) {
+            console.log(e)
             reject(e);
         }
     })
@@ -121,7 +123,6 @@ async function refreshTokens(refreshToken, audience, req) {
             }
 
             let userPermissions = [];
-
             await revokeToken(ident, 'rotated');
             let {access_jti, token} = await createAccessToken(user.role, userPermissions, user, audience,tokenFound.familyId);
             let new_refresh_token = await createRefreshToken(user, access_jti, tokenFound.familyId, tokenFound._id, req, tokenFound.scopes)

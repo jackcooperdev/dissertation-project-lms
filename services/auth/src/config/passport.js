@@ -15,11 +15,14 @@ const {AUTH_ISSUER} = process.env;
 
 // Local Strategy (for username/password login)
 Passport.use(new LocalStrategy({
-    usernameField: 'email', passwordField: 'password', passReqToCallback: true,
+    usernameField: 'username', passwordField: 'password', passReqToCallback: true,
 }, async (req, email, password, done) => {
     try {
+        console.log(email)
+        console.log(password)
         let user = await user_model.findByEmail(email, "+email_enc");
         if (!user) {
+            console.log('No user found');
             return done(null, false, {message: 'Incorrect Credentials. 22'});
         }
 

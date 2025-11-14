@@ -13,15 +13,19 @@ const {createUser} = require("../services/userCreator");
 exports.checkAuthorization = async (req, res, next) => {
     try {
         const {redirect_uri, scope} = req.query;
-
+        console.log(req.query);
         const queryString = new URLSearchParams(req.query).toString();
-        if (!req.user) {
+        console.log(req.session)
+        if (!req.session || !req.session.passport) {
+            console.log('REDIRECTING')
             let queryParams = req.query;
             // Login has not been started redirect to login.
-            res.redirect(`/api/oauth/login?` + new URLSearchParams(queryParams).toString());
+            res.redirect(`/login?` + new URLSearchParams(queryParams).toString());
             return;
         }
 
+
+        req.user = await user_model.findOne({_id: req.session.passport.user});
 
         const userPermissions = []
 
@@ -39,10 +43,11 @@ exports.checkAuthorization = async (req, res, next) => {
 
 
         await newAuthTrans.save();
+        console.log(req.query);
         const redirectUri = new URL(req.query.redirect_uri);
         redirectUri.searchParams.set('code', code);
         if (req.query.state) redirectUri.searchParams.set('state', req.query.state);
-
+        // Hardcode????
         return res.redirect(redirectUri.toString());
 
     } catch (e) {
@@ -81,15 +86,15 @@ exports.localLogin = async (req, res, next) => {
                 if (info && info.message === '2FA_REQUIRED' && info.user) {
                     return res.redirect('/api/oauth/authorize?login_error=2FA&' + new URLSearchParams(req.query).toString());
                 }
-                return res.redirect('/api/oauth/authorize?login_error=NO_ACCCOUNT&' + new URLSearchParams(req.query).toString());
+                return res.redirect('/api/oauth/authorize?login_error=NO_ACCCOUNTA&' + new URLSearchParams(req.query).toString());
             }
-
+            console.log('PASS')
             const user = result.user || result;
-            console.log(user);
             // Log in and persist session
             req.login(user, {session: true}, (err) => {
                 if (err) return res.status(500).json({message: 'Login failed'});
-                res.redirect('/api/oauth/authorize?' + new URLSearchParams(req.query).toString());
+                console.log(new URLSearchParams(req.query).toString())
+                res.redirect('/auth/api/oauth/authorize?' + new URLSearchParams(req.query).toString());
             });
 
         } catch (e) {
@@ -156,7 +161,7 @@ exports.exchangeToken = async (req, res, next) => {
 
         let {
             token, refresh_token, userRole
-        } = await createTokens(user, authCode.scope, authCode.clientId, req)
+        } = await createTokens(user, authCode.scope, req)
         res.json({
             success: true,
             access_token: `${token}`,
@@ -184,7 +189,7 @@ exports.refreshToken = async (req, res) => {
         }
 
         if (!refresh_token) return res.error('Refresh Failed', 401, {missing: ['refreshToken']});
-        let {token, refreshToken} = await refreshTokens(refresh_token, client_id, audience, req)
+        let {token, refreshToken} = await refreshTokens(refresh_token, audience, req)
 
         res.json({access_token: token, refresh_token: refreshToken, expires_in: 3600});
 
