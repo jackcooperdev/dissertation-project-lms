@@ -1,0 +1,27 @@
+<div class="auth-container">
+  <mat-card class="auth-card" appearance="outlined">
+    <h1 class="title">Sign In</h1>
+
+<form (ngSubmit)="submit()" autocomplete="off">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Email</mat-label>
+    <input matInput [(ngModel)]="username" name="username" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Password</mat-label>
+    <input matInput [(ngModel)]="password" type="password" name="password" required />
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" class="full-width sign-in-btn" type="submit">
+    Sign In
+  </button>
+</form>
+
+  </mat-card>
+</div>
+
+<!--
+      <div class="form-footer">
+        <a routerLink="/register">Create account</a>
+      </div>-->

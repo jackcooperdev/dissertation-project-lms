@@ -5,19 +5,21 @@ const RefreshToken = require("../models/refresh_token");
 const user_model = require("../models/accountData");
 const {Types} = require("mongoose");
 const bcrypt = require('bcryptjs')
+const {rolesConfig} = require("../config/roles");
 const iss = process.env.AUTH_ISSUER
 
+const DEFAULT_ACCESS_TTL = 3600; // 1 hour
 
 async function createTokens(user, scope, req) {
     return new Promise(async (resolve, reject) => {
         try {
-            let userPermissions = [];
+            const ttl = Number(process.env.ACCESS_TTL) || DEFAULT_ACCESS_TTL;
+            let userPermissions = rolesConfig[user.role].permissions;
             let familyId = uuidv4();
-            let {access_jti, token} = await createAccessToken(user.role, userPermissions, user ,familyId)
-            console.log(req)
+            let {access_jti, token} = await createAccessToken(user.role, userPermissions, user ,familyId,ttl)
             let refresh_token = await createRefreshToken(user, access_jti, familyId, null, req, scope)
-
-            resolve({token, refresh_token, role:user.role})
+            console.log(user.role)
+            resolve({token, refresh_token, userRole:user.role,expires_in: ttl})
         } catch (e) {
             console.log(e)
             console.log('performing clean exit')
@@ -29,7 +31,7 @@ async function createTokens(user, scope, req) {
 }
 
 
-async function createAccessToken(userRole, userPermissions, user, familyId) {
+async function createAccessToken(userRole, userPermissions, user, familyId, ttl) {
     return new Promise(async (resolve, reject) => {
         try {
             let access_jti = uuidv4();
@@ -39,7 +41,7 @@ async function createAccessToken(userRole, userPermissions, user, familyId) {
                 jti: access_jti,
                 familyId,
                 tokenVersion: user.tokenVersion
-            }, {aud: 'appId', iss, sub: user._id, expiresInSec: 3600})
+            }, {aud: 'appId', iss, sub: user._id, expiresInSec: ttl})
 
             resolve({access_jti, token})
         } catch (e) {
@@ -59,7 +61,6 @@ async function createRefreshToken(user, access_jti, familyId, parent, req, scope
             const rawToken = crypto.randomBytes(64).toString('hex'); // 128-char opaque string
             const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 days
             await RefreshToken.deleteMany({userId: user._id, expiresAt: {$lt: new Date()}});
-
 
             const hashedToken = await bcrypt.hash(rawToken,10);
             const tokenComplete = `${refreshTokenID}:${rawToken}`
@@ -122,9 +123,10 @@ async function refreshTokens(refreshToken, audience, req) {
                 reject({invalid: ['refreshToken(a)']});
             }
 
-            let userPermissions = [];
+            let userPermissions = rolesConfig[user.role].permissions;
             await revokeToken(ident, 'rotated');
-            let {access_jti, token} = await createAccessToken(user.role, userPermissions, user, audience,tokenFound.familyId);
+            const ttl = Number(process.env.ACCESS_TTL) || DEFAULT_ACCESS_TTL;
+            let {access_jti, token} = await createAccessToken(user.role, userPermissions, user, audience,tokenFound.familyId,ttl);
             let new_refresh_token = await createRefreshToken(user, access_jti, tokenFound.familyId, tokenFound._id, req, tokenFound.scopes)
 
             resolve({token, refreshToken: new_refresh_token})

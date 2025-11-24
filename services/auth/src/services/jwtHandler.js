@@ -71,7 +71,6 @@ async function getActiveKey(friendly = 'main_keys') {
     const vault = await initVault();
     const DATA_KEY = await decryptDEK(rec.dataKeyEncrypted, vault, 'jwt-signer');
     rec.privateJwk_dec = JSON.parse(decryptRandomized(rec.privateJwk, DATA_KEY));
-    console.log(rec.privateJwk_dec);
     return rec;
 }
 
@@ -155,7 +154,6 @@ async function signJwt(payload, {friendly = 'main_keys', expiresInSec = ACCESS_T
     } else {
         // Production / dev: sign with RS256 key
         const {privateJwk_dec, kid} = await getActiveKey(friendly);
-        console.log(privateJwk_dec);
         const key = await importJWK(privateJwk_dec, 'RS256');
         return await new SignJWT(payload)
             .setProtectedHeader({alg: 'RS256', kid})

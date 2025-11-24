@@ -17,6 +17,8 @@ require('./config/passport');
 // Routes
 
 const oauthRoute = require('./routes/oauth');
+const accountRoute = require('./routes/account');
+const wellKnownRoute = require('./routes/well-known');
 const {buildConnectionString} = require("@shared/config");
 
 // Initialize Express
@@ -81,5 +83,7 @@ app.get('/api/hello', (req, res) => {
 })
 
 app.use('/api/oauth', oauthRoute)
+app.use('/api/account', accountRoute)
+app.use('/.well-known', wellKnownRoute)
 
 module.exports = app;

@@ -6,20 +6,10 @@ const Passport = require("passport");
 
 const router = express.Router();
 
-// Authorize Route (Start / End)
-router.get('/authorize', oauthController.checkAuthorization);
-router.get('/login', oauthController.renderLoginPage);
 
 // Local Methods
-router.post('/login/local', oauthController.localLogin)
-router.post('/signup/local',oauthController.localSignup)
-
-router.post('/authorize/exchange', oauthController.exchangeToken)
-
-// Social Methods
-/*router.get('/login/:strategy', oauthController.social('login'))
-router.get('/signup/:strategy', oauthController.social('signup'))
-router.get('/redirect/:strategy', oauthController.socialRedirects)*/
+router.post('/login', oauthController.localLogin)
+router.post('/signup',oauthController.localSignup)
 
 // Logout
 /*router.post('/logout', Passport.authenticate(['jwt'], {session: false}), sessionController.logout);

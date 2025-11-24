@@ -22,7 +22,7 @@ const userSchema = new mongoose.Schema({
     name: {type: String, required: true},
     email_enc: {type: Buffer, select: false},
     email_bidx: {type: String, index: true},
-    role: {type: String, default: 'user'},
+    role: {type: String, default: 'student'},
 
     // Encryption Information
     dataKeyEncrypted: {type: String, required: false, select: true}, // Vault ciphertext
@@ -62,16 +62,16 @@ userSchema.pre("save", async function () {
     }
 });
 
-// Post-init: decrypt fields
-userSchema.post("init", async function () {
-    if (!this.dataKeyEncrypted) return;
-    const vault = await initVault();
-    const DATA_KEY = await decryptDEK(this.dataKeyEncrypted, vault, TRANSIT_KEY);
+userSchema.methods.decryptSensitiveFields = async function() {
+  if (!this.dataKeyEncrypted) return;
 
-    if (this.email_enc) this.email = decryptRandomized(this.email_enc, DATA_KEY);
+  const vault = await initVault();
+  const DATA_KEY = await decryptDEK(this.dataKeyEncrypted, vault, TRANSIT_KEY);
+
+   if (this.email_enc) this.email = decryptRandomized(this.email_enc, DATA_KEY);
     if (this.twoFactorSecret) this.twoFactorSecret_dec = decryptRandomized(this.twoFactorSecret, DATA_KEY);
     if (this.recoveryCodes) this.recoveryCodes_dec = JSON.parse(decryptRandomized(this.recoveryCodes, DATA_KEY));
-});
+};
 
 // Virtuals for plaintext inputs
 userSchema.virtual("plainEmail").set(function (v) {

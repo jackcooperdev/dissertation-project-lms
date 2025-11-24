@@ -1,0 +1,19 @@
+.toolbar {
+  display: flex;
+  padding: 0 1rem;
+}
+
+.logo {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}

@@ -11,16 +11,16 @@ const user_model = require('../models/accountData');
 const localAccount = require("../models/local_login_method");
 const RefreshToken = require('../models/refresh_token');
 const jwksRsa = require('jwks-rsa');
+const {rolesConfig} = require("./roles");
 const {AUTH_ISSUER} = process.env;
 
 // Local Strategy (for username/password login)
 Passport.use(new LocalStrategy({
-    usernameField: 'username', passwordField: 'password', passReqToCallback: true,
+    usernameField: 'email', passwordField: 'password', passReqToCallback: true,
 }, async (req, email, password, done) => {
     try {
-        console.log(email)
-        console.log(password)
         let user = await user_model.findByEmail(email, "+email_enc");
+
         if (!user) {
             console.log('No user found');
             return done(null, false, {message: 'Incorrect Credentials. 22'});
@@ -28,7 +28,7 @@ Passport.use(new LocalStrategy({
 
         // Search For User in localAccounts
 
-        let loginInfo = await localAccount.findOne({account:user._id},undefined,undefined).select("+password +twoFactorSecret +recoveryCodes");
+        let loginInfo = await localAccount.findOne({account: user._id}, undefined, undefined).select("+password +twoFactorSecret +recoveryCodes");
 
 
         if (!loginInfo) {
@@ -62,7 +62,7 @@ Passport.use(new LocalStrategy({
                 }
             }
             if (backupCodeProvided) {
-                return handleBackupCodeLogin(user,loginInfo, backupCodeProvided, done);
+                return handleBackupCodeLogin(user, loginInfo, backupCodeProvided, done);
             }
         }
         return done(null, {user});
@@ -76,9 +76,8 @@ Passport.serializeUser((user, done) => done(null, user._id)); // expects user ob
 Passport.deserializeUser((id, done) => user_model.findById(id).then(u => done(null, u)));
 
 
-
 // Helper function to handle backup code login logic
-async function handleBackupCodeLogin(user,loginInfo, backupCodeProvided, done) {
+async function handleBackupCodeLogin(user, loginInfo, backupCodeProvided, done) {
     // Find the backup code entry that matches and has not been used
     const backupCodes = JSON.parse(loginInfo.recoveryCodes_dec);
     const backupCodeEntry = backupCodes.find((bc) => bc.code === backupCodeProvided && !bc.used);
@@ -121,7 +120,12 @@ Passport.use(new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
     try {
         // Look for the user ID in the 'sub' claim instead of 'userData'
         const user = await user_model.findById(jwt_payload.sub, undefined, undefined);
+
         if (user) {
+            // AutoUpdate Perms if development
+            if (process.env.NODE_ENV === "development") {
+                jwt_payload.permissions = rolesConfig[user.role]?.permissions || [];
+            }
             // Check for Old Refresh Token (Past Issuance Date)
 
             const revokedToken = await RefreshToken.findOne({
@@ -133,18 +137,18 @@ Passport.use(new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
                 return done(null, false); // Token invalid because user logged out
             }
 
-            console.log(jwt_payload);
             if (revokedToken) {
                 return done(null, false);
             } else {
                 return done(null, {
                     _id: user._id,
                     aud: jwt_payload.aud,
-                    familyId:jwt_payload.familyId,
+                    familyId: jwt_payload.familyId,
                     permissions: jwt_payload.permissions,
                 });
             }
         } else {
+            console.log('No User')
             return done(null, false);
         }
     } catch (err) {
