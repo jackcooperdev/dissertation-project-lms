@@ -1,6 +1,8 @@
 const path = require('path');
-require('dotenv').config({path: path.resolve(process.cwd(), '.env')});
+require("dotenv").config({ path: __dirname + "/.env" });
 const mongoose = require('mongoose');
+
+console.log(process.env.NODE_ENV);
 // Database Access
 
 function buildConnectionString(dbName) {
@@ -19,5 +21,4 @@ module.exports = {
     buildConnectionString,
     keyVaultConn,
     appDbConn
-
 };

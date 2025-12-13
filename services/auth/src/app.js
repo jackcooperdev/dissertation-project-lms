@@ -10,8 +10,7 @@ const MongoStore = require('connect-mongo');
 // Internal Dependencies
 const config = require('@shared/config');
 const logger = require('@shared/logger');
-const responseFormatter = require('./middleware/responseFormatter');
-const errorHandler = require('./middleware/errorHandler');
+const {responseFormatter} = require('@shared/middleware');
 require('./config/passport');
 
 // Routes
@@ -82,8 +81,8 @@ app.get('/api/hello', (req, res) => {
     res.json({message:'hello'});
 })
 
-app.use('/api/oauth', oauthRoute)
-app.use('/api/account', accountRoute)
+app.use('/oauth', oauthRoute)
+app.use('/account', accountRoute)
 app.use('/.well-known', wellKnownRoute)
 
 module.exports = app;

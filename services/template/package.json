@@ -1,0 +1,55 @@
+{
+  "name": "template",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.940.0",
+    "@aws-sdk/cloudfront-signer": "^3.939.0",
+    "@shared/config": "workspace:*",
+    "@shared/logger": "workspace:*",
+    "@shared/middleware": "workspace:*",
+    "axios": "^1.13.2",
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^5.1.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-session": "^1.18.2",
+    "jose": "^6.1.0",
+    "jwks-rsa": "^3.2.0",
+    "mongoose": "^8.19.2",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2",
+    "node-vault": "^0.10.9",
+    "nodemailer": "^7.0.10",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0",
+    "pug": "^3.0.3",
+    "speakeasy": "^2.0.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "~1.4.10",
+    "@types/cors": "~2.8.19",
+    "@types/express": "~5.0.5",
+    "@types/express-session": "~1.18.2",
+    "@types/morgan": "~1.9.10",
+    "@types/passport": "~1.0.17",
+    "@types/passport-jwt": "~4.0.1",
+    "@types/passport-local": "~1.0.38",
+    "@types/pug": "~2.0.10",
+    "@types/speakeasy": "~2.0.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jackcooperdev/csc3002-lms.git"
+  },
+  "private": true
+}

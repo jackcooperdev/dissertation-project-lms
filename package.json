@@ -5,8 +5,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev:proxy": "pnpm --filter reverse_proxy dev",
     "dev:auth": "pnpm --filter auth dev",
-    "dev:user": "pnpm --filter user dev",
+    "dev:course": "pnpm --filter course dev",
+    "dev:content": "pnpm --filter content dev",
+    "dev:course-content": "pnpm --filter course-content dev",
     "dev:frontend": "pnpm --filter frontend dev"
   },
   "repository": {

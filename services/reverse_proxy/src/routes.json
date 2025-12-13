@@ -1,0 +1,13 @@
+{
+  "services": {
+    "frontend": "http://frontend",
+    "total_ips": "http://total-ips:3000",
+    "total_empty_ips": "http://total-empty-ips:3000",
+    "total_valid_ips": "http://total-valid-ips:3000",
+    "classify_ips": "http://classify-ips:3000",
+    "geo_locate_ips": "http://geo-locate-ips:3000",
+    "bad_ips": "http://bad-ips:3000"
+  },
+  "healthCheckInterval": 60000,
+  "maxRetries": 3
+}
