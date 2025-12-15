@@ -5,6 +5,9 @@ let initPromise = null;
 
 async function initVault() {
   // If already initialized, return it immediately
+    console.log(process.env.VAULT_URL)
+    console.log(process.env.VAULT_ROLE_ID)
+    console.log(process.env.VAULT_ROLE_SECRET)
   if (vaultClient) return vaultClient;
 
   // If initialization is in progress, return the same promise
