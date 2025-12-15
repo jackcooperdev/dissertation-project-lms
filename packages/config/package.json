@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "dependencies": {
+    "@dotenvx/dotenvx": "^1.51.2",
     "dotenv": "^17.2.3",
     "mongoose": "^8.19.2"
   }

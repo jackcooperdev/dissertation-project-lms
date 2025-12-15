@@ -12,15 +12,18 @@ const port = process.env.PORT || 4000;
     try {
 
         // HashiCorp Vault Being Used for Secrets Storage
-
+        console.log('Starting HashiCorp Init')
         await initVault();
+          console.log('HashiCorp Created Successfully');
         await initIfEmpty();
+        console.log('Tokens Created')
 
 
         app.listen(port, () => {
             logger.info(`Server started on port ${port}`);
         });
     } catch (err) {
+        console.log(err)
         process.exit(1);
     }
 })();

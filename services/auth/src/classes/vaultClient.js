@@ -15,7 +15,7 @@ async function initVault() {
     const vault = vaultFactory({
       endpoint: process.env.VAULT_URL,
     });
-
+    console.log(process.env.VAULT_ROLE_ID);
     const result = await vault.approleLogin({
       role_id: process.env.VAULT_ROLE_ID,
       secret_id: process.env.VAULT_ROLE_SECRET,

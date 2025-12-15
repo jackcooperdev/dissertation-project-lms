@@ -11,9 +11,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # Environment files
-.env
-.env.*
-**/.env
+#.env
+.env.keys
+**/.env.keys
 !.env.example
 
 # OS & editor files
