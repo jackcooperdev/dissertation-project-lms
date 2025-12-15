@@ -48,6 +48,7 @@ async function encryptDEK(dekBuffer, vault, TRANSIT_KEY) {
 }
 
 async function decryptDEK(ciphertext, vault, TRANSIT_KEY) {
+    console.log(TRANSIT_KEY);
   const result = await vault.write(`transit/decrypt/${TRANSIT_KEY}`, { ciphertext });
   return Buffer.from(result.data.plaintext, "base64");
 }
