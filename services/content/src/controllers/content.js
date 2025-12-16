@@ -14,8 +14,12 @@ exports.handleContentUpload = async (req, res) => {
     let processedPath = req.file.path;
 
     try {
-        await uploadFile(key, processedPath,req.file);
-        let signedUrl = await generateURL(key);
+
+
+
+        //await uploadFile(key, processedPath,req.file);
+        let signedUrl = "";
+        //let signedUrl = await generateURL(key);
         // Generate CloudFront signed URL (valid 1 hour)
         res.json({url: signedUrl, path: `${process.env.NODE_ENV}/${key}`});
 
