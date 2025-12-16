@@ -89,7 +89,6 @@ app.all(/^\/api\/([^/]+)\/?(.*)?$/, async (req, res) => {
   }
 
   const targetUrl = new URL(subpath || "", base);
-
   for (const [key, value] of Object.entries(req.query)) {
     targetUrl.searchParams.append(key, value);
   }
@@ -98,10 +97,13 @@ app.all(/^\/api\/([^/]+)\/?(.*)?$/, async (req, res) => {
     const isMultipart =
       req.headers["content-type"]?.startsWith("multipart/form-data");
 
-    // Clone headers (DO NOT override content-type)
-    const headers = { ...req.headers };
+    // ⛔ DO NOT forward content-length / encoding
+    const {
+      "content-length": _cl,
+      "transfer-encoding": _te,
+      ...headers
+    } = req.headers;
 
-    // Axios config
     const axiosConfig = {
       method: req.method,
       url: targetUrl.toString(),
@@ -110,20 +112,19 @@ app.all(/^\/api\/([^/]+)\/?(.*)?$/, async (req, res) => {
       validateStatus: () => true,
     };
 
-    // 🔹 Body handling
     if (!["GET", "HEAD"].includes(req.method)) {
       if (isMultipart) {
-        // Pass raw stream
+        // Stream raw request
         axiosConfig.data = req;
       } else {
-        // JSON / urlencoded
-        axiosConfig.data = req.body;
+        // JSON
+        axiosConfig.headers["content-type"] = "application/json";
+        axiosConfig.data = JSON.stringify(req.body);
       }
     }
 
     const response = await axios(axiosConfig);
 
-    // Forward status + headers
     res.status(response.status);
     for (const [key, value] of Object.entries(response.headers)) {
       if (key.toLowerCase() !== "transfer-encoding") {
@@ -131,19 +132,14 @@ app.all(/^\/api\/([^/]+)\/?(.*)?$/, async (req, res) => {
       }
     }
 
-    // Pipe response back
     response.data.pipe(res);
 
   } catch (err) {
     console.error(`Error contacting ${service}:`, err.message);
-
-    if (err.response) {
-      res.status(err.response.status).send(err.response.data);
-    } else {
-      res.status(500).json({ error: "Proxy error" });
-    }
+    res.status(500).json({ error: "Proxy error" });
   }
 });
+
 
 
 /*app.all(/^\/(?!api)(.*)?$/, async (req, res) => {

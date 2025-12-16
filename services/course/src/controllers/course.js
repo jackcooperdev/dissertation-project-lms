@@ -153,6 +153,7 @@ exports.deleteCourse = async (req, res) => {
 exports.joinCourseByCode = async (req, res) => {
     const {code} = req.body;
     try {
+        console.log('helo')
         const foundCourse = await courseModel.findOne({joinCode:code});
 
         if (!foundCourse) {

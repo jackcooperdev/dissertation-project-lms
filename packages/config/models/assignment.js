@@ -7,6 +7,7 @@ const  assignmentSchema = new mongoose.Schema({
     description: { type: String, required: false },
     createdBy: { type: mongoose.Schema.Types.ObjectId, required: true },
     dueDate: { type: Date, required: false },
+    anonymous: { type: Boolean, required: false, default: false },
     maxMarks: { type: Number, required: false },
     submissionMetaData: {
         mimeTypesAllowed: { type: Array, required: false },
