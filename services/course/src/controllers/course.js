@@ -1,4 +1,4 @@
-const courseModel = require('../models/course');
+const courseModel = require('@shared/config/models/course');
 exports.getCourse = type => async (req, res) => {
 
     let courseGetTypes = {
@@ -13,7 +13,7 @@ exports.getCourse = type => async (req, res) => {
     }
 
 
-    const allCourses = await courseModel.find(courseGetTypes[type], undefined, undefined);
+    const allCourses = await courseModel.find(courseGetTypes[type], undefined, undefined).select("-joinCode");
     res.json(allCourses);
 }
 
@@ -48,6 +48,7 @@ exports.createCourse = async (req, res) => {
         if (joinFromCode) {
             joinCode = generateRandomAlphanumericCode(6);
         }
+        let internalIdent = generateRandomAlphanumericCode(5);
 
         const newCourse = new courseModel({
             title,
@@ -55,6 +56,7 @@ exports.createCourse = async (req, res) => {
             description,
             joinCode,
             owner: req.user._id,
+            internalIdent,
             hideFromGlobal: hideFromGlobal || false,
             joinFromCode: joinFromCode || false,
         });

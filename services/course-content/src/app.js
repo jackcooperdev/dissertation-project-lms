@@ -44,6 +44,6 @@ app.get('/api/hello', (req, res) => {
     res.json({message:'hello'});
 })
 
-app.use('/api/course-content', contentRoute);
+app.use('/', contentRoute);
 
 module.exports = app;

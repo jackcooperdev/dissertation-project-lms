@@ -13,7 +13,8 @@ async function initVault() {
       endpoint: process.env.VAULT_URL,
       token: process.env.VAULT_BOOTSTRAP_TOKEN,
     });
-
+    console.log(process.env.VAULT_URL);
+    console.log(process.env.VAULT_BOOTSTRAP_TOKEN);
     const ROLE_NAME = 'my-api-role';
 
     // 2️⃣ Read Role ID (stable)
