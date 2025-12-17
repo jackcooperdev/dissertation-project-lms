@@ -75,47 +75,72 @@ app.get('/.well-known/jwks.json', async(req, res) => {
 
 
 app.all(/^\/api\/([^/]+)\/?(.*)?$/, async (req, res) => {
-    const service = req.params[0];
-    const subpath = req.params[1] || "";
-    const base = routeConfig.services[service];
-    if (!base)
-        return res.status(404).json({error: `Service ${service} not found`});
+  const service = req.params[0];
+  const subpath = req.params[1] || "";
+  const base = routeConfig.services[service];
 
-    const health = global.proxyStatus[service]?.status || "unknown";
-    if (health === "offline")
-        return res
-            .status(503)
-            .json({error: `${service} temporarily unavailable`});
+  if (!base) {
+    return res.status(404).json({ error: `Service ${service} not found` });
+  }
 
+  const health = global.proxyStatus[service]?.status || "unknown";
+  if (health === "offline") {
+    return res.status(503).json({ error: `${service} temporarily unavailable` });
+  }
 
-    const targetUrl = new URL(subpath || "", base);
+  const targetUrl = new URL(subpath || "", base);
+  for (const [key, value] of Object.entries(req.query)) {
+    targetUrl.searchParams.append(key, value);
+  }
 
-    for (const [key, value] of Object.entries(req.query)) {
-        targetUrl.searchParams.append(key, value);
+  try {
+    const isMultipart =
+      req.headers["content-type"]?.startsWith("multipart/form-data");
+
+    // ⛔ DO NOT forward content-length / encoding
+    const {
+      "content-length": _cl,
+      "transfer-encoding": _te,
+      ...headers
+    } = req.headers;
+
+    const axiosConfig = {
+      method: req.method,
+      url: targetUrl.toString(),
+      headers,
+      responseType: "stream",
+      validateStatus: () => true,
+    };
+
+    if (!["GET", "HEAD"].includes(req.method)) {
+      if (isMultipart) {
+        // Stream raw request
+        axiosConfig.data = req;
+      } else {
+        // JSON
+        axiosConfig.headers["content-type"] = "application/json";
+        axiosConfig.data = JSON.stringify(req.body);
+      }
     }
 
-    try {
-        let headers = {"Content-Type": "application/json"};
-        if (req.headers.authorization) {
-            headers["Authorization"] = req.headers.authorization;
-        }
-        let req_config = {
-            method: req.method,
-            headers,
-            data: ["GET", "HEAD"].includes(req.method)
-                ? undefined
-                : JSON.stringify(req.body),
-            url: targetUrl,
-        }
-        const response = await axios(req_config);
-        console.log(response.status);
-        const data = await response.data;
-        res.status(response.status).json(data);
-    } catch (err) {
-        console.error(`Error contacting ${service}:`, err.message);
-        res.status(err.status).json(err.response.data);
+    const response = await axios(axiosConfig);
+
+    res.status(response.status);
+    for (const [key, value] of Object.entries(response.headers)) {
+      if (key.toLowerCase() !== "transfer-encoding") {
+        res.setHeader(key, value);
+      }
     }
+
+    response.data.pipe(res);
+
+  } catch (err) {
+    console.error(`Error contacting ${service}:`, err.message);
+    res.status(500).json({ error: "Proxy error" });
+  }
 });
+
+
 
 /*app.all(/^\/(?!api)(.*)?$/, async (req, res) => {
   const frontendUrl = routeConfig.services.frontend || "http://frontend:80";

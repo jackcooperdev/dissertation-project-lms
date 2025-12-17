@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { appDbConn } = require('@shared/config');
+const { appDbConn } = require('../dbConnections');
 
 const  assignmentSchema = new mongoose.Schema({
     title: { type: String, required: true },
@@ -7,11 +7,12 @@ const  assignmentSchema = new mongoose.Schema({
     description: { type: String, required: false },
     createdBy: { type: mongoose.Schema.Types.ObjectId, required: true },
     dueDate: { type: Date, required: false },
+    anonymous: { type: Boolean, required: false, default: false },
     maxMarks: { type: Number, required: false },
-
-    content: { type: String, required: false },
-
-    released: { type: Boolean, default: false },
+    submissionMetaData: {
+        mimeTypesAllowed: { type: Array, required: false },
+        retainVersions: { type: Boolean, required: false, default: false },
+    },
     unlockAt: { type: Date, required: false },
 
 }, { timestamps: true });
