@@ -1,4 +1,9 @@
 const courseModel = require('@shared/config/models/course');
+const mongoose = require("mongoose");
+const moduleSchema = require('@shared/config/models/module');
+
+const DEFAULT_WELCOME_PAGE = "IyBXZWxjb21lIHRvIENTQzAwMDEKClRoaXMgaXMgKipNYXJrZG93bioqIGNvbnRlbnQuCgpUaGlzIGlzIGEgZHVtbXkgd2VsY29tZSBwYWdlIHBsZWFzZSBlZGl0IGZvciB5b3VyIGNvdXJzZQ==";
+
 exports.getCourse = type => async (req, res) => {
 
     let courseGetTypes = {
@@ -14,7 +19,7 @@ exports.getCourse = type => async (req, res) => {
 
 
     const allCourses = await courseModel.find(courseGetTypes[type], undefined, undefined).select("-joinCode");
-    res.json(allCourses);
+    res.json({courses:allCourses});
 }
 
 
@@ -49,8 +54,9 @@ exports.createCourse = async (req, res) => {
             joinCode = generateRandomAlphanumericCode(6);
         }
         let internalIdent = generateRandomAlphanumericCode(5);
-
+        let cId = new  mongoose.Types.ObjectId();
         const newCourse = new courseModel({
+            _id:cId,
             title,
             courseCode,
             description,
@@ -62,6 +68,17 @@ exports.createCourse = async (req, res) => {
         });
 
         await newCourse.save();
+
+        // Create Welcome Page
+
+        let defaultPage = new moduleSchema({
+            title:'MAIN_PAGE',
+            pageContent:DEFAULT_WELCOME_PAGE,
+            course:cId,
+            locked:true,
+        })
+
+        await defaultPage.save();
 
         res.json({message: 'created successfully', newCourse});
     } catch (e) {

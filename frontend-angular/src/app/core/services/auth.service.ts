@@ -17,7 +17,7 @@ export interface LoginResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  private api = 'http://localhost:4000/api/oauth'; // CHANGE to your backend
+  private api = 'http://localhost:8080/api/auth/oauth';
 
   constructor(private http: HttpClient) {}
 

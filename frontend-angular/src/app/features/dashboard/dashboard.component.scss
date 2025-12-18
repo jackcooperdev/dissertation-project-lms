@@ -17,3 +17,25 @@
   height: 32px;
   border-radius: 50%;
 }
+.example-card {
+  max-width: 400px;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+.cards-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.course-card {
+  width: 300px;
+    padding: 8px;
+}
+mat-card-actions {
+  display: flex;
+  justify-content: space-between;
+}

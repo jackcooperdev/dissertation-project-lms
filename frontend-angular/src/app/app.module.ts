@@ -15,6 +15,10 @@ import { WelcomeComponent } from './features/welcome/welcome.component';
 import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {AuthInterceptor} from './core/interceptors/auth.interceptor';
 import {FormsModule} from '@angular/forms';
+import { CourseScreenComponent } from './features/course/course-screen/course-screen.component';
+import { MainComponent } from './features/course/main/main.component';
+import {MarkdownModule, MARKED_OPTIONS, provideMarkdown} from 'ngx-markdown';
+import {markedOptionsFactory} from './shared/marked-options-factory';
 
 @NgModule({
   declarations: [
@@ -24,14 +28,22 @@ import {FormsModule} from '@angular/forms';
     HeaderComponent,
     RegisterComponent,
     WelcomeComponent,
+    CourseScreenComponent,
+    MainComponent,
+
   ],
   imports: [
     BrowserModule,
     FormsModule,
+      MarkdownModule.forRoot({
+      markedOptions: {
+        provide: MARKED_OPTIONS,
+        useFactory: markedOptionsFactory,
+      },
+    }),
     HttpClientModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-
     SharedModule,
     MaterialModule
   ],
