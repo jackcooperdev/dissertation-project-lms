@@ -1,8 +1,8 @@
 import {Component, OnInit} from '@angular/core';
-import {Subscription} from 'rxjs';
+import {filter, Subscription} from 'rxjs';
 import {ModuleService} from '../../../core/services/module.service';
 import {HttpClient} from '@angular/common/http';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 
 @Component({
@@ -28,10 +28,15 @@ export class MainComponent implements OnInit {
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
+      console.log(params);
       this.courseIdent = params.get('id');
-      this.startingLoc = params.get('loc');
     });
-    this.modSub = this.moduleService.getModuleUpdateListener().subscribe(module => {
+   const tabRoute = this.router.url.split('/').pop();
+   console.log('INIT')
+    console.log(tabRoute)
+    this.startingLoc = tabRoute;
+    if (this.startingLoc === 'main') {
+      this.modSub = this.moduleService.getModuleUpdateListener().subscribe(module => {
       console.log(module);
       this.markdownContent = atob(module.mod.pageContent);
     })
@@ -41,6 +46,8 @@ export class MainComponent implements OnInit {
       console.log(this.courseId);
       this.moduleService.getModule(this.courseId,this.startingLoc);
     });
+    }
+
 
 
 

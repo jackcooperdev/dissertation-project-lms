@@ -19,6 +19,8 @@ import { CourseScreenComponent } from './features/course/course-screen/course-sc
 import { MainComponent } from './features/course/main/main.component';
 import {MarkdownModule, MARKED_OPTIONS, provideMarkdown} from 'ngx-markdown';
 import {markedOptionsFactory} from './shared/marked-options-factory';
+import { ModuleDisplayComponent } from './features/course/module-display/module-display.component';
+import { ModuleListComponent } from './features/course/module-list/module-list.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import {markedOptionsFactory} from './shared/marked-options-factory';
     WelcomeComponent,
     CourseScreenComponent,
     MainComponent,
+    ModuleDisplayComponent,
+    ModuleListComponent,
 
   ],
   imports: [

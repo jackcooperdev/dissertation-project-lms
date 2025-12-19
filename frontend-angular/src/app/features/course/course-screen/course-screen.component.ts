@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 
 @Component({
@@ -9,29 +9,38 @@ import {CourseService} from '../../../core/services/course.service';
 })
 export class CourseScreenComponent implements  OnInit {
 
-  constructor(private route: ActivatedRoute,private courseService:CourseService) {}
-
+  constructor(private route: ActivatedRoute,private courseService:CourseService, private router:Router) {}
+  tabRoutes = ['main', 'modules'];
   selectedIndex = 0;
 
   courseIdent:any = "";
   startingLoc:any = "";
 
  ngOnInit() {
-  this.route.paramMap.subscribe(params => {
-    this.courseIdent = params.get('id');
-    this.startingLoc = params.get('loc');
+   this.route.firstChild?.url.subscribe(url => {
+    const segment = url[0]?.path;
+    const index = this.tabRoutes.indexOf(segment);
+    this.selectedIndex = index === -1 ? 0 : index;
   });
   this.courseService.getCourses();
-  this.selectedIndex = this.mapTabToIndex(this.startingLoc);
 
 
   console.log(this.selectedIndex);
  }
 
+ onTabChange(index: number) {
+  const route = this.tabRoutes[index];
+
+  this.router.navigate([route], {
+    relativeTo: this.route,
+  });
+  this.courseService.getCourses();
+}
+
  mapTabToIndex(tab:string):number {
    switch (tab) {
      case 'main': return 0;
-     case 'announcements':return 1;
+     case 'modules':return 1;
      case 'assignments':return 2;
      default:return 0;
    }

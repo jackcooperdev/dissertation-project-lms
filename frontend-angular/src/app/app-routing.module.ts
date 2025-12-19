@@ -1,24 +1,34 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import {NgModule} from '@angular/core';
+import {RouterModule, Routes} from '@angular/router';
 
-import { LoginComponent } from './features/auth/login/login.component';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
+import {LoginComponent} from './features/auth/login/login.component';
+import {DashboardComponent} from './features/dashboard/dashboard.component';
 import {WelcomeComponent} from './features/welcome/welcome.component';
 import {RegisterComponent} from './features/auth/register/register.component';
 import {AuthGuard} from './core/guards/auth.guard';
 import {CourseScreenComponent} from './features/course/course-screen/course-screen.component';
+import {MainComponent} from './features/course/main/main.component';
+import {ModuleDisplayComponent} from './features/course/module-display/module-display.component';
+import {ModuleListComponent} from './features/course/module-list/module-list.component';
 
 const routes: Routes = [
-    { path: '', component: WelcomeComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
-  { path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },
-  { path: 'course/:id/:loc', component: CourseScreenComponent, canActivate: [AuthGuard] },
-  { path: '**', redirectTo: '' }
+  {path: '', component: WelcomeComponent},
+  {path: 'login', component: LoginComponent},
+  {path: 'register', component: RegisterComponent},
+  {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
+  {path: 'course/:id/module/:modId', component: ModuleDisplayComponent},
+  {
+    path: 'course/:id', component: CourseScreenComponent, canActivate: [AuthGuard], children: [
+      {path: 'main', component: ModuleDisplayComponent},
+      {path: 'modules', component: ModuleListComponent},
+    ]
+  },
+  {path: '**', redirectTo: ''}
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule {
+}

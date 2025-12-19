@@ -12,6 +12,9 @@ export class ModuleService {
   private module: any = {};
   private modulesUpdated = new Subject<{ mod: any }>()
 
+  private modules: any[] = [];
+  private moduleListUpdated = new Subject<{ mods: any[] }>()
+
   private category: any[] = [];
   private catsUpdated = new Subject<{ cats: any[] }>()
 
@@ -39,6 +42,14 @@ export class ModuleService {
         })
   }
 
+    getModules(course:string){
+     this.http.get<{cats:any[]}>(`http://localhost:8080/api/course/module/${course}`)
+        .subscribe(moduleFound => {
+          this.modules = [...moduleFound.cats];
+          this.moduleListUpdated.next({mods:[...this.modules]});
+        })
+  }
+
 
   getModuleUpdateListener() {
     return this.modulesUpdated.asObservable();
@@ -46,6 +57,10 @@ export class ModuleService {
 
   getCategoryUpdateListener() {
     return this.catsUpdated.asObservable();
+  }
+
+  getModulesUpdateListener() {
+    return this.moduleListUpdated.asObservable();
   }
 
 }

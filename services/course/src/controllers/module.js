@@ -17,44 +17,48 @@ exports.getModules = async (req, res, next) => {
     const {specPage} = req.query;
 
     if (!course) return res.status(400).json({error: 'Course not found'});
+    try {
 
-    let foundCourses = await courseSchema.findOne({_id: course})
+        let foundCourses = await courseSchema.findOne({_id: course})
 
-    if (!foundCourses) return res.status(400).json({error: 'Course not found'});
+        if (!foundCourses) return res.status(400).json({error: 'Course not found'});
 
-    if (specPage) {
-        let filter = {};
-        if (specPage === 'main') {
-            filter = {course:course,locked:true}
+        if (specPage) {
+            let filter = {};
+            if (specPage === 'main') {
+                filter = {course: course, locked: true}
+            } else {
+                filter = {_id: specPage};
+            }
+
+            let foundMod = await moduleSchema.findOne(filter);
+
+            if (!foundMod) return res.status(400).json({error: 'Module not found'});
+
+            res.status(200).json({found: foundMod});
+
         } else {
-            filter = {_id: specPage};
+
+
+            let cats = await categorySchema.find({course: course}).select("_id title");
+
+            let out = [];
+
+            for (cat of cats) {
+                let obj = {
+                    categoryInfo: cat,
+                    modules: []
+                };
+                obj.modules = await moduleSchema.find({course: course, category: cat._id}).sort({
+                    orderKey: 1,
+                    _id: 1
+                }).select("_id title");
+                out.push(obj);
+            }
+            res.status(200).json({message: 'modules found', cats: out})
         }
-
-        let foundMod = await moduleSchema.findOne(filter);
-
-        if (!foundMod) return res.status(400).json({error: 'Module not found'});
-
-        res.status(200).json({found: foundMod});
-
-    } else {
-
-
-        let cats = await categorySchema.find({course: course}).select("_id title");
-
-        let out = [];
-
-        for (cat of cats) {
-            let obj = {
-                categoryInfo: cat,
-                modules: []
-            };
-            obj.modules = await moduleSchema.find({course: course, category: cat._id}).sort({
-                orderKey: 1,
-                _id: 1
-            }).select("_id title");
-            out.push(obj);
-        }
-        res.status(200).json({message: 'modules found', cats: out})
+    } catch (e) {
+        res.status(200).json({message: 'modules found', cats: {}})
     }
 
 

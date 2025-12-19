@@ -10,7 +10,7 @@
     "dev:course": "pnpm --filter course dev",
     "dev:content": "pnpm --filter content dev",
     "dev:course-content": "pnpm --filter course-content dev",
-    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:frontend": "cd frontend-angular && ng s",
     "encrypt:env": "dotenvx encrypt -f packages/config/.env",
     "decrypt:env": "dotenvx decrypt -f packages/config/.env"
   },
