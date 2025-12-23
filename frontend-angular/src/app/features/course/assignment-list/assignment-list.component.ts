@@ -40,7 +40,11 @@ export class AssignmentListComponent implements OnInit {
         let convDate = new Date(ass.dueDate).getTime();
         let currDate = new Date().getTime();
         if (convDate < currDate) {
-          this.overdue.push(ass);
+          if (ass.submitted) {
+            this.pastAssignments.push(ass)
+          } else {
+             this.overdue.push(ass);
+          }
         } else {
           this.activeAssignments.push(ass)
         }

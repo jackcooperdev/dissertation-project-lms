@@ -22,6 +22,7 @@ import { ModuleDisplayComponent } from './features/course/module-display/module-
 import { ModuleListComponent } from './features/course/module-list/module-list.component';
 import { AssignmentListComponent } from './features/course/assignment-list/assignment-list.component';
 import { AssignmentViewComponent } from './features/course/assignment-view/assignment-view.component';
+import { JoinCourseDialogComponent } from './features/join-course-dialog/join-course-dialog.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { AssignmentViewComponent } from './features/course/assignment-view/assig
     ModuleListComponent,
     AssignmentListComponent,
     AssignmentViewComponent,
+    JoinCourseDialogComponent,
 
   ],
   imports: [

@@ -3,6 +3,8 @@ import {HttpClient, HttpEventType} from '@angular/common/http';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import {WorkService} from '../../../core/services/work.service';
 import {AuthService} from '../../../core/services/auth.service';
+import {ActivatedRoute, Router} from '@angular/router';
+import {CourseService} from '../../../core/services/course.service';
 
 interface UploadItem {
   file: File;
@@ -22,21 +24,31 @@ export class AssignmentViewComponent implements OnInit {
   markdownContent = ``;
   assignmentData: any = {};
   submissionData: any = null;
+  fileList: any[] = [];
   courseId: any = "";
   files: UploadItem[] = [];
   isDragging = false;
   uploading = false;
+  courseIdent:any;
+  assignmentId:any;
 
-  constructor(private http: HttpClient, private workService: WorkService, private auth: AuthService) {
+  constructor(private http: HttpClient, private workService: WorkService, private auth: AuthService, private router: Router, private route: ActivatedRoute, private courseService: CourseService) {
   }
 
   ngOnInit() {
-    this.workService.getAssignment().subscribe(data => {
+    this.route.paramMap.subscribe(params => {
+      console.log(params);
+      this.courseIdent = params.get('id');
+      this.assignmentId = params.get('assignID' );
+    });
+    this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+    this.workService.getAssignment(this.courseId,this.assignmentId).subscribe(data => {
       this.assignmentData = data;
       this.markdownContent = atob(this.assignmentData.description);
     });
-    this.workService.getSubmission().subscribe(data => {
+    this.workService.getSubmission(this.courseId,this.assignmentId).subscribe(data => {
       this.submissionData = data;
+      this.fileList = data.files;
       console.log(this.submissionData);
     });
   }
@@ -91,6 +103,22 @@ export class AssignmentViewComponent implements OnInit {
     this.uploading = true;
     this.uploadSequential(0);
   }
+
+  sendSubmission() {
+    let parsedFiles = [];
+    for (let file of this.files) {
+      parsedFiles.push(file.response.meta._id);
+    }
+    this.workService.sendSubmission(parsedFiles,this.courseId,this.assignmentId).subscribe(out => {
+      this.reloadRoute()
+    })
+  }
+  reloadRoute() {
+  const url = this.router.url;
+  this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+    this.router.navigate([url]);
+  });
+}
 
   uploadSequential(index: number) {
     if (index >= this.files.length) {

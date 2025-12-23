@@ -26,7 +26,7 @@ const routes: Routes = [
       {path:'assignments', component: AssignmentListComponent}
     ]
   },
-  {path: '**', redirectTo: ''}
+  {path: '**', redirectTo: 'dashboard'}
 ];
 
 @NgModule({

@@ -28,17 +28,25 @@ export class WorkService {
     return this.assignUpdated.asObservable();
   }
 
-  getAssignment() {
+  getAssignment(courseId: string,assignmentId: string) {
     return this.http.get<{ assignment: any }>(
-      'http://localhost:8080/api/course-content/assignment?courseId=694346bb456dad211cd92a8a&assignmentId=694190a321076496edff8cb8'
+      `http://localhost:8080/api/course-content/assignment?courseId=${courseId}&assignmentId=${assignmentId}`
     ).pipe(
       map((res: { assignment: any; }) => res.assignment)
     );
   }
 
-  getSubmission() {
+  sendSubmission(files:any,courseId: string,assignmentId: string) {
+    let data = {
+      files: files,
+    }
+
+    return this.http.post<{message:any}>(`http://localhost:8080/api/course-content/assignment/submission?courseId=${courseId}&assignmentId=${assignmentId}`, data);
+  }
+
+  getSubmission(courseId: string,assignmentId: string) {
     return this.http.get<{ submission: any }>(
-      'http://localhost:8080/api/course-content/assignment/submission?courseId=694346bb456dad211cd92a8a&assignmentId=694190a321076496edff8cb8'
+      `http://localhost:8080/api/course-content/assignment/submission?courseId=${courseId}&assignmentId=${assignmentId}`
     ).pipe(
       map((res: { submission: any; }) => res.submission)
     );

@@ -13,6 +13,7 @@ import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {DragDropModule} from '@angular/cdk/drag-drop';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
+import {MatDialogModule} from '@angular/material/dialog';
 
 @NgModule({
   exports: [
@@ -20,6 +21,7 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
     MatInputModule,
     MatFormFieldModule,
     MatTabsModule,
+    MatDialogModule,
     MatIconModule,
     MatCardModule,
     MatToolbarModule,

@@ -14,102 +14,121 @@
       <markdown [data]="markdownContent"></markdown>
     </p>
   </section>
- @if (submissionData !== null) {
-     <aside class="sidebar">
-    <mat-card>
-      <mat-card-title>Submission</mat-card-title>
+  @if (submissionData !== null) {
+    <aside class="sidebar">
+      <mat-card>
+        <mat-card-title>Submission</mat-card-title>
 
-      <mat-card-content>
-        <p class="submitted-at">
-          {{submissionData.createdAt | date: 'dd MMM yyyy \'at\' HH:mm'}}
-        </p>
-        <a color="primary" mat-button>Download Report.pdf</a>
-      </mat-card-content>
-    </mat-card>
-  </aside>
- }
+        <mat-card-content>
+          <p class="submitted-at">
+            {{ submissionData.createdAt | date: 'dd MMM yyyy \'at\' HH:mm' }}
+          </p>
+          @for (file of fileList; track file._id) {
+            <a color="primary" [href]="file.key" target="_blank" rel="noopener noreferrer"
+               mat-button>Download {{ file.friendlyName }}</a>
+          }
+
+        </mat-card-content>
+      </mat-card>
+    </aside>
+  }
 
 </div>
-<div
-  (dragleave)="onDragLeave($event)"
-  (dragover)="onDragOver($event)"
-  (drop)="onDrop($event)"
-  [class.dragging]="isDragging"
-  class="drop-zone"
->
-  <mat-icon>upload_file</mat-icon>
 
-  <p>
-    Drag & drop PDF files here<br/>
-    or
-  </p>
-
-  <button
-    (click)="fileInput.click()"
-    color="primary"
-    mat-stroked-button
+@if (submissionData === null) {
+  <div
+    (dragleave)="onDragLeave($event)"
+    (dragover)="onDragOver($event)"
+    (drop)="onDrop($event)"
+    [class.dragging]="isDragging"
+    class="drop-zone"
   >
-    Browse files
-  </button>
+    <mat-icon>upload_file</mat-icon>
 
-  <input
-    #fileInput
-    (change)="onFileSelected($event)"
-    accept="application/pdf"
-    hidden
-    multiple
-    type="file"
-  />
-</div>
-<div *ngFor="let f of files; let i = index" class="file-row">
-  <mat-icon color="primary">description</mat-icon>
+    <p>
+      Drag & drop PDF files here<br/>
+      or
+    </p>
 
-  <div class="info">
-    <div class="name">{{ f.file.name }}</div>
-    <div class="size">
-      {{ f.file.size / 1024 / 1024 | number:'1.1-1' }} MB
+    <button
+      (click)="fileInput.click()"
+      color="primary"
+      mat-stroked-button
+    >
+      Browse files
+    </button>
+
+    <input
+      #fileInput
+      (change)="onFileSelected($event)"
+      accept="application/pdf"
+      hidden
+      multiple
+      type="file"
+    />
+  </div>
+  <div *ngFor="let f of files; let i = index" class="file-row">
+    <mat-icon color="primary">description</mat-icon>
+
+    <div class="info">
+      <div class="name">{{ f.file.name }}</div>
+      <div class="size">
+        {{ f.file.size / 1024 / 1024 | number:'1.1-1' }} MB
+      </div>
+
+      <div *ngIf="f.success" class="status success">
+        ✔ Uploaded
+      </div>
+
+      <div *ngIf="f.error" class="status error">
+        ✖ Failed
+      </div>
     </div>
 
-    <div *ngIf="f.success" class="status success">
-      ✔ Uploaded
-    </div>
+    <button
+      (click)="removeFile(i)"
+      *ngIf="!f.uploading && !f.success"
+      color="warn"
+      mat-icon-button
+    >
+      <mat-icon>close</mat-icon>
+    </button>
 
-    <div *ngIf="f.error" class="status error">
-      ✖ Failed
-    </div>
+    <mat-progress-bar
+      *ngIf="f.uploading"
+      [value]="f.progress"
+      mode="determinate"
+    ></mat-progress-bar>
   </div>
 
+
   <button
-    (click)="removeFile(i)"
-    *ngIf="!f.uploading && !f.success"
-    color="warn"
-    mat-icon-button
+    (click)="uploadAll()"
+    [disabled]="uploading"
+    color="primary"
+    mat-raised-button
   >
-    <mat-icon>close</mat-icon>
+    Upload {{ files.length }} file(s)
   </button>
+  @if (files.length !== 0) {
+    <button
+      (click)="sendSubmission()"
+      color="primary"
+      mat-raised-button
+    >
+      Submit Assignment
+    </button>
+  }
 
-  <mat-progress-bar
-    *ngIf="f.uploading"
-    [value]="f.progress"
-    mode="determinate"
-  ></mat-progress-bar>
-</div>
+
+<!--  <button
+    (click)="printFiles()"
+    color="primary"
+    mat-raised-button
+  >
+    DEBUG: Print Files
+  </button>-->
 
 
-<button
-  (click)="uploadAll()"
-  [disabled]="uploading"
-  color="primary"
-  mat-raised-button
->
-  Upload {{ files.length }} file(s)
-</button>
-
-<button
-  (click)="printFiles()"
-  color="primary"
-  mat-raised-button
->
-  DEBUG: Print Files
-</button>
+}
 

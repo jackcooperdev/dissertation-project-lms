@@ -34,6 +34,14 @@ export class CourseService {
   }
 
 
+  joinCourse(courseCode:string) {
+    let data = {
+      code: courseCode,
+    }
+    return this.http.post<{message:any}>(`http://localhost:8080/api/course/join`, data);
+  }
+
+
   exchangeIdent(ident:string):any {
     return this.storageService.get(ident);
 /*    for (let course of  this.courses) {

@@ -191,7 +191,7 @@ exports.joinCourseByCode = async (req, res) => {
                     await foundCourse.save();
                 }
             }
-            res.sendStatus(200);
+            res.status(200).json({message: 'success'});
         }
     } catch (e) {
         res.error(e)
