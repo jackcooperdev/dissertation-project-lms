@@ -28,12 +28,14 @@ export class ModuleDisplayComponent implements OnInit {
     this.route.paramMap.subscribe(params => {
       this.courseId = params.get("id");
       this.modID = params.get("modId");
+      this.courseId = this.courseService.exchangeIdent(this.courseId);
       if (this.modID === null) {
         // Default to main page (fallback)
         this.modID = "main"
       } else {
         this.courseService.getCourses();
       }
+      this.moduleService.getModule(this.courseId, this.modID);
     });
 
     if (this.modID !== null) {
@@ -41,16 +43,11 @@ export class ModuleDisplayComponent implements OnInit {
       console.log('Passed')
       console.log('Grabbed Courses')
       this.modSub = this.moduleService.getModuleUpdateListener().subscribe(module => {
-        this.markdownContent = atob(module.mod.pageContent);
-        this.courseSub.unsubscribe();
+        console.log('MODULE CALL');
+        if (module.mod) {
+             this.markdownContent = atob(module.mod.pageContent);
+        }
       })
-
-      this.courseSub = this.courseService.getCourseUpdateListener().subscribe((courseData: { courses: any[] }) => {
-        this.courses = courseData.courses;
-        this.courseId = this.courseService.exchangeIdent(this.courseId);
-        console.log(this.courseId);
-        this.moduleService.getModule(this.courseId, this.modID);
-      });
     }
   }
 }

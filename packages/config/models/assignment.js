@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const { appDbConn } = require('../dbConnections');
 
 const  assignmentSchema = new mongoose.Schema({
-    title: { type: String, required: true },
+    title: { type: String, required: true, unique: true },
     course: { type: mongoose.Schema.Types.ObjectId, required: true },
     description: { type: String, required: false },
     createdBy: { type: mongoose.Schema.Types.ObjectId, required: true },

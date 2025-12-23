@@ -9,6 +9,10 @@ import {MatMenuModule} from '@angular/material/menu';
 import {MatTabsModule} from '@angular/material/tabs';
 import {MatDividerModule} from '@angular/material/divider';
 import {MatListModule} from '@angular/material/list';
+import {MatAccordion, MatExpansionModule} from '@angular/material/expansion';
+import {MatGridListModule} from '@angular/material/grid-list';
+import {DragDropModule} from '@angular/cdk/drag-drop';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
 
 @NgModule({
   exports: [
@@ -19,10 +23,14 @@ import {MatListModule} from '@angular/material/list';
     MatIconModule,
     MatCardModule,
     MatToolbarModule,
+    DragDropModule,
+    MatProgressBarModule,
     MatMenuModule,
     MatListModule,
     MatIconModule,
     MatDividerModule,
+    MatGridListModule,
+    MatExpansionModule
   ]
 })
 export class MaterialModule {}

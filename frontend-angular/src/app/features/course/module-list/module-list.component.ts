@@ -27,19 +27,17 @@ export class ModuleListComponent implements OnInit {
   }
 
   ngOnInit() {
+    console.log('MODULE LIST')
     this.route.paramMap.subscribe(params => {
       console.log(params);
       this.courseIdent = params.get('id');
     });
+     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+     console.log(this.courseId);
+     this.moduleService.getModules(this.courseId);
     this.modSub = this.moduleService.getModulesUpdateListener().subscribe(module => {
       this.module = module.mods;
     })
-    this.courseSub = this.courseService.getCourseUpdateListener().subscribe((courseData: { courses: any[] }) => {
-      this.courses = courseData.courses;
-      this.courseId = this.courseService.exchangeIdent(this.courseIdent);
-      console.log(this.courseId);
-      this.moduleService.getModules(this.courseId);
-    });
   }
 
 }

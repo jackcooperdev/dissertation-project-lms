@@ -1,0 +1,63 @@
+<mat-accordion multi>
+  @if (overdue.length !== 0) {
+
+
+    <mat-expansion-panel hideToggle [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Overdue Assignments</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        @for (assignments of overdue; track assignments.title) {
+          <a mat-list-item routerLink="assignment/{{assignments._id}}">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div class="title">{{ assignments.title }}</div>
+            <div class="description">Due {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </a>
+          <mat-divider></mat-divider>
+        }
+      </mat-nav-list>
+    </mat-expansion-panel>
+  }
+
+  @if (activeAssignments.length !== 0) {
+    <mat-expansion-panel hideToggle [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Active Assignments</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        @for (assignments of activeAssignments; track assignments.title) {
+          <a mat-list-item routerLink="assignment/{{assignments._id}}">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div class="title">{{ assignments.title }}</div>
+            <div class="description">Due {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </a>
+          <mat-divider></mat-divider>
+        }
+
+      </mat-nav-list>
+
+    </mat-expansion-panel>
+  }
+
+  @if (pastAssignments.length !== 0) {
+    <mat-expansion-panel hideToggle [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title> Past Assignments</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        @for (assignments of pastAssignments; track assignments.title) {
+          <a mat-list-item routerLink="assignment/{{assignments._id}}">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div class="title">{{ assignments.title }}</div>
+            <div class="description">Due {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </a>
+          <mat-divider></mat-divider>
+        }
+
+      </mat-nav-list>
+
+    </mat-expansion-panel>
+  }
+
+
+</mat-accordion>

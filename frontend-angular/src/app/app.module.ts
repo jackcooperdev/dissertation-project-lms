@@ -16,11 +16,12 @@ import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {AuthInterceptor} from './core/interceptors/auth.interceptor';
 import {FormsModule} from '@angular/forms';
 import { CourseScreenComponent } from './features/course/course-screen/course-screen.component';
-import { MainComponent } from './features/course/main/main.component';
 import {MarkdownModule, MARKED_OPTIONS, provideMarkdown} from 'ngx-markdown';
 import {markedOptionsFactory} from './shared/marked-options-factory';
 import { ModuleDisplayComponent } from './features/course/module-display/module-display.component';
 import { ModuleListComponent } from './features/course/module-list/module-list.component';
+import { AssignmentListComponent } from './features/course/assignment-list/assignment-list.component';
+import { AssignmentViewComponent } from './features/course/assignment-view/assignment-view.component';
 
 @NgModule({
   declarations: [
@@ -31,9 +32,10 @@ import { ModuleListComponent } from './features/course/module-list/module-list.c
     RegisterComponent,
     WelcomeComponent,
     CourseScreenComponent,
-    MainComponent,
     ModuleDisplayComponent,
     ModuleListComponent,
+    AssignmentListComponent,
+    AssignmentViewComponent,
 
   ],
   imports: [

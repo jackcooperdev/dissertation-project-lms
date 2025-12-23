@@ -2,7 +2,7 @@ pnpm add pino --filter logger
 
 vault token create \
   -policy=bootstrap-dev \
-  -period=24h \
+  -period=10000h \
   -orphan
 
 

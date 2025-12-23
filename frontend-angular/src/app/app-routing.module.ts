@@ -7,9 +7,10 @@ import {WelcomeComponent} from './features/welcome/welcome.component';
 import {RegisterComponent} from './features/auth/register/register.component';
 import {AuthGuard} from './core/guards/auth.guard';
 import {CourseScreenComponent} from './features/course/course-screen/course-screen.component';
-import {MainComponent} from './features/course/main/main.component';
 import {ModuleDisplayComponent} from './features/course/module-display/module-display.component';
 import {ModuleListComponent} from './features/course/module-list/module-list.component';
+import {AssignmentListComponent} from './features/course/assignment-list/assignment-list.component';
+import {AssignmentViewComponent} from './features/course/assignment-view/assignment-view.component';
 
 const routes: Routes = [
   {path: '', component: WelcomeComponent},
@@ -17,10 +18,12 @@ const routes: Routes = [
   {path: 'register', component: RegisterComponent},
   {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: 'course/:id/module/:modId', component: ModuleDisplayComponent},
+  {path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent},
   {
     path: 'course/:id', component: CourseScreenComponent, canActivate: [AuthGuard], children: [
       {path: 'main', component: ModuleDisplayComponent},
       {path: 'modules', component: ModuleListComponent},
+      {path:'assignments', component: AssignmentListComponent}
     ]
   },
   {path: '**', redirectTo: ''}

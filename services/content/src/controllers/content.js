@@ -34,18 +34,18 @@ exports.handleContentUpload = async (req, res) => {
             }
         } else if (type === 'submission') {
             // Assume Assignment Upload
-            assignment  =  req.body.assignment;
+            assignment = req.body.assignment;
             version = 1;
             if (!assignment) {
                 return res.status(400).json({error: 'No submission'});
             }
 
-            let courseInfo = await courseModel.findOne({_id: course, students:req.user._id});
+            let courseInfo = await courseModel.findOne({_id: course, students: req.user._id});
 
             if (!courseInfo) {
                 return res.sendStatus(401)
             }
-            let assignmentInfo = await assignmentModel.findOne({_id:assignment});
+            let assignmentInfo = await assignmentModel.findOne({_id: assignment});
             let fileMimeType = req.file.mimetype;
 
             // Validate Mime Type
@@ -53,7 +53,7 @@ exports.handleContentUpload = async (req, res) => {
                 return res.status(400).json({error: 'Invalid File Type'});
             }
 
-            let alreadySubbed = await  fileModel.findOne({assignment:assignment,uploader:req.user._id});
+            let alreadySubbed = await fileModel.findOne({assignment: assignment, uploader: req.user._id});
 
             if (alreadySubbed) {
                 console.log(alreadySubbed);
@@ -63,10 +63,6 @@ exports.handleContentUpload = async (req, res) => {
             // TODO Submission Versioning
             let unique_key = new mongoose.Types.ObjectId();
             key = `${course}/assignments/${assignment}/${unique_key}`;
-
-
-
-
         } else {
             return res.sendStatus(404);
         }
@@ -74,22 +70,19 @@ exports.handleContentUpload = async (req, res) => {
         // Add Entry to DB
         let fileID = new mongoose.Types.ObjectId();
         let entryData = new fileModel({
-            _id:fileID,
-            key:key,
-            friendlyName:req.file.originalname,
-            uploader:req.user._id,
-            course:course,
-            assignment,
-            version
-
+            _id: fileID,
+            key: key,
+            friendlyName: req.file.originalname,
+            uploader: req.user._id,
+            course: course
         })
 
         await entryData.save();
-        await uploadFile(key, processedPath,req.file);
+        //await uploadFile(key, processedPath,req.file);
         //let signedUrl = "";
         let signedUrl = await generateURL(key);
         // Generate CloudFront signed URL (valid 1 hour)
-        res.json({url: signedUrl, path: `${process.env.NODE_ENV}/${key}`,meta:entryData});
+        res.json({url: signedUrl, path: `${process.env.NODE_ENV}/${key}`, meta: entryData});
 
 
     } catch (e) {
