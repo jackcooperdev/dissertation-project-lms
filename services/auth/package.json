@@ -8,8 +8,8 @@
   },
   "dependencies": {
     "@shared/config": "workspace:*",
-    "@shared/middleware": "workspace:*",
     "@shared/logger": "workspace:*",
+    "@shared/middleware": "workspace:*",
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
     "connect-mongo": "^5.1.0",
@@ -37,6 +37,7 @@
     "@types/express-session": "~1.18.2",
     "@types/morgan": "~1.9.10",
     "@types/nodemailer": "~7.0.4",
+    "nodemon": "^3.1.11",
     "@types/passport": "~1.0.17",
     "@types/passport-jwt": "~4.0.1",
     "@types/passport-local": "~1.0.38",
