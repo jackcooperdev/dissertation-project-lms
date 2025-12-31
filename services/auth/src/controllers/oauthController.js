@@ -50,7 +50,7 @@ exports.localLogin = async (req, res, next) => {
 exports.localSignup = async (req, res) => {
     try {
         const {username, name, email, password} = req.body;
-        let user = await createUser(username, name, email, password, true);
+        let user = await createUser(name, email, password, true);
         let {
             token, refresh_token, userRole
         } = await createTokens(user, 'admin', req)
@@ -131,18 +131,15 @@ exports.exchangeToken = async (req, res, next) => {
 exports.refreshToken = async (req, res) => {
     try {
         const {refresh_token} = req.body;
-        let {client_id, audience} = req.headers;
 
-        if (!audience) {
-            audience = client_id
-        }
 
         if (!refresh_token) return res.error('Refresh Failed', 401, {missing: ['refreshToken']});
-        let {token, refreshToken} = await refreshTokens(refresh_token, audience, req)
+        let {token, refreshToken} = await refreshTokens(refresh_token, req)
 
         res.json({access_token: token, refresh_token: refreshToken, expires_in: 3600});
 
     } catch (e) {
+        console.log(e)
         res.error('Refresh failed', 400, e);
     }
 };

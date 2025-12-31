@@ -8,7 +8,7 @@ const bcrypt = require('bcryptjs')
 const {rolesConfig} = require("../config/roles");
 const iss = process.env.AUTH_ISSUER
 
-const DEFAULT_ACCESS_TTL = 3600; // 1 hour
+const DEFAULT_ACCESS_TTL = 60; // 1 hour
 
 async function createTokens(user, scope, req) {
     return new Promise(async (resolve, reject) => {
@@ -31,13 +31,24 @@ async function createTokens(user, scope, req) {
 }
 
 
+function getGravtarURL(email) {
+    const trimmedEmail = email.trim().toLowerCase();
+    const hash = crypto.createHash('sha256').update(trimmedEmail).digest('hex');
+    return `https://www.gravatar.com/avatar/${hash}?s=200&d=identicon`;
+}
+
 async function createAccessToken(userRole, userPermissions, user, familyId, ttl) {
     return new Promise(async (resolve, reject) => {
         try {
             let access_jti = uuidv4();
+            await user.decryptSensitiveFields();
+
+
+
             const token = await signJwt({
                 role: userRole,
                 permissions: userPermissions,
+                avatar:getGravtarURL(user.email),
                 jti: access_jti,
                 familyId,
                 tokenVersion: user.tokenVersion
@@ -91,7 +102,7 @@ async function createRefreshToken(user, access_jti, familyId, parent, req, scope
     })
 }
 
-async function refreshTokens(refreshToken, audience, req) {
+async function refreshTokens(refreshToken, req) {
     return new Promise(async (resolve, reject) => {
         try {
             const splitToken = refreshToken.split(":");
@@ -126,7 +137,7 @@ async function refreshTokens(refreshToken, audience, req) {
             let userPermissions = rolesConfig[user.role].permissions;
             await revokeToken(ident, 'rotated');
             const ttl = Number(process.env.ACCESS_TTL) || DEFAULT_ACCESS_TTL;
-            let {access_jti, token} = await createAccessToken(user.role, userPermissions, user, audience,tokenFound.familyId,ttl);
+            let {access_jti, token} = await createAccessToken(user.role, userPermissions, user,tokenFound.familyId,ttl);
             let new_refresh_token = await createRefreshToken(user, access_jti, tokenFound.familyId, tokenFound._id, req, tokenFound.scopes)
 
             resolve({token, refreshToken: new_refresh_token})

@@ -18,7 +18,6 @@ const userSchema = new mongoose.Schema({
     _id: {type: mongoose.Schema.Types.ObjectId, required: true},
 
     // User Info
-    username: {type: String, required: true, unique: true},
     name: {type: String, required: true},
     email_enc: {type: Buffer, select: false},
     email_bidx: {type: String, index: true},
