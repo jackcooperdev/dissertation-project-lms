@@ -18,6 +18,7 @@ router.delete('/',authenticate(),authorizePermissions(['delete:course']), course
 router.post('/join',authenticate(), courseManager.joinCourseByCode);
 
 router.post('/module',authenticate(),moduleManager.createModule);
+router.put('/module/:id/content',authenticate(),moduleManager.updateContent);
 router.post('/module/category',authenticate(),moduleManager.createCat);
 router.get('/module/:course',authenticate(),moduleManager.getModules);
 

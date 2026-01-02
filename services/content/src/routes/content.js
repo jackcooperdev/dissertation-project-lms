@@ -7,6 +7,6 @@ const upload = multer({dest: 'uploads/'})
 
 router.post('/', authenticate(), authorizePermissions(['upload:content']),upload.single('content'), content.handleContentUpload);
 router.post('/generate-links', authenticate(), authorizePermissions(['get:content']), content.getContent);
-
+router.get('/:id', authenticate(),content.getContent);
 
 module.exports = router;

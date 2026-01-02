@@ -1,6 +1,7 @@
 const courseSchema = require('@shared/config/models/course')
 const categorySchema = require('@shared/config/models/category');
 const moduleSchema = require('@shared/config/models/module')
+const fileSchema = require('@shared/config/models/file');
 const mongoose = require('mongoose');
 
 
@@ -31,7 +32,9 @@ exports.getModules = async (req, res, next) => {
                 filter = {_id: specPage};
             }
 
-            let foundMod = await moduleSchema.findOne(filter);
+            let foundMod = await moduleSchema.findOne(filter).lean();
+
+            foundMod['files'] = await fileSchema.find({module: foundMod._id});
 
             if (!foundMod) return res.status(400).json({error: 'Module not found'});
 
@@ -64,7 +67,21 @@ exports.getModules = async (req, res, next) => {
 
 }
 
+exports.updateContent =  async (req, res, next) => {
+    let {pageContent} = req.body;
+    let {id}  = req.params;
 
+    let foundModule = await moduleSchema.findOne({_id:id});
+
+    if (!foundModule) return res.status(400).json({error: 'Module not found'});
+
+    foundModule.pageContent = pageContent;
+
+    foundModule.save();
+
+    res.status(200).json({message: 'updated'});
+
+}
 exports.createModule = async (req, res) => {
     const {title, pageContent, category, afterId, beforeId, course} = req.body;
 
