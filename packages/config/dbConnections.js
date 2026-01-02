@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 // Database Access
 
 function buildConnectionString(dbName) {
-    return `${process.env.MONGO_INITIAL_STRING}/${dbName}${process.env.MONGO_END_STRING}`;
+    return `${process.env.MONGO_INITIAL_STRING}/${dbName}?appName=Cluster0`;
 }
 
 const keyVaultConn = mongoose.createConnection(buildConnectionString('lms-keystore'));

@@ -73,6 +73,27 @@ app.get('/.well-known/jwks.json', async(req, res) => {
     }
 })
 
+app.get('/.well-known/openid-configuration', async(req, res) => {
+    try {
+         const base = routeConfig.services['auth'];
+         const targetUrl = `${base}/.well-known/openid-configuration`;
+        let req_config = {
+            method: 'GET',
+            headers: {"Content-Type": "application/json"},
+            data: ["GET", "HEAD"].includes(req.method)
+                ? undefined
+                : JSON.stringify(req.body),
+            url: targetUrl,
+        }
+        const response = await axios(req_config);
+        console.log(response.status);
+        const data = await response.data;
+        res.status(response.status).json(data);
+    } catch (err) {
+        res.status(err.status).json(err.response.data);
+    }
+})
+
 
 app.all(/^\/api\/([^/]+)\/?(.*)?$/, async (req, res) => {
   const service = req.params[0];

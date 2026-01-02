@@ -4,6 +4,7 @@ const {S3Client, PutObjectCommand} = require('@aws-sdk/client-s3');
 const {getSignedUrl} = require('@aws-sdk/cloudfront-signer');
 const {uploadFile, generateURL} = require("../services/s3");
 const mongoose = require('mongoose');
+const axios = require('axios');
 const courseModel = require("@shared/config/models/course");
 const assignmentModel = require("@shared/config/models/assignment");
 const fileModel = require("@shared/config/models/file");
@@ -11,7 +12,7 @@ const fileModel = require("@shared/config/models/file");
 exports.handleContentUpload = async (req, res) => {
 
     try {
-        let {course, type} = req.body;
+        let {course, type, module} = req.body;
         if (!req.file) return res.status(400).json({error: 'No file uploaded'});
 
         let processedPath = req.file.path;
@@ -28,11 +29,11 @@ exports.handleContentUpload = async (req, res) => {
             key = `${course}/course_content/${unique_key}`;
 
             let user = new mongoose.Types.ObjectId(req.user._id);
-
             if (courseInfo.owner.toString() !== user.toString() && !courseInfo.instructors.includes(user)) {
                 return res.status(401).send({message: 'Not Authorized'});
             }
         } else if (type === 'submission') {
+            module = 'assignment'
             // Assume Assignment Upload
             assignment = req.body.assignment;
             version = 1;
@@ -72,13 +73,14 @@ exports.handleContentUpload = async (req, res) => {
         let entryData = new fileModel({
             _id: fileID,
             key: key,
+            module: module,
             friendlyName: req.file.originalname,
             uploader: req.user._id,
             course: course
         })
 
         await entryData.save();
-        //await uploadFile(key, processedPath,req.file);
+        await uploadFile(key, processedPath, req.file);
         //let signedUrl = "";
         let signedUrl = await generateURL(key);
         // Generate CloudFront signed URL (valid 1 hour)
@@ -86,38 +88,31 @@ exports.handleContentUpload = async (req, res) => {
 
 
     } catch (e) {
+        console.log(e)
         console.log('catch')
         return res.error(e)
     }
 }
 
 exports.getContent = async (req, res) => {
-    let {content} = req.body;
+    let {id} = req.params;
 
 
     try {
-        let output = [];
-        for (let con of content) {
-            // S3 Key
-            const key = `${process.env.NODE_ENV}/${con}`;
-
-            // Generate CloudFront signed URL (valid 1 hour)
-            const signedUrl = getSignedUrl({
-                url: `https://${CLOUDFRONT_DOMAIN}/${key}`,
-                keyPairId: KEY_PAIR_ID,
-                privateKey: PRIVATE_KEY,
-                dateLessThan: new Date(Date.now() + 3600 * 1000), // 1 hour
-            });
-
-            output.push({url: signedUrl, actualPath: key, path: con});
-        }
-        if (output.length === 1) {
-            output = output[0];
+        let foundFile = await fileModel.findOne({_id: id});
+        if (!foundFile) {
+            return res.status(404).json({error: 'File not found'});
         }
 
-        res.json(output);
-    } catch (e) {
-        console.error(e);
-        return res.status(400).json({error: 'Server Error'});
+        const key = `${process.env.NODE_ENV}/${foundFile.key}`;
+
+        const signedUrl = await generateURL(foundFile.key)
+
+
+        res.json({url:signedUrl, meta: key});
+
+    } catch (err) {
+         console.error("Asset proxy error:", err.message);
+    res.status(500).json({ error: "Unable to stream asset" });
     }
 };

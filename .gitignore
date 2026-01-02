@@ -31,3 +31,6 @@ coverage/
 # Docker
 **/.docker/
 docker-data/
+
+services/auth/vault-agent/role_id
+services/auth/vault-agent/creds/*

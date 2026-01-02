@@ -18,7 +18,7 @@ exports.getCourse = type => async (req, res) => {
     }
 
 
-    const allCourses = await courseModel.find(courseGetTypes[type], undefined, undefined).select("-joinCode");
+    const allCourses = await courseModel.find(courseGetTypes[type], undefined, undefined);
     res.json({courses:allCourses});
 }
 
@@ -50,7 +50,7 @@ exports.createCourse = async (req, res) => {
 
         let joinCode = '';
 
-        if (joinFromCode) {
+        if (true) {
             joinCode = generateRandomAlphanumericCode(6);
         }
         let internalIdent = generateRandomAlphanumericCode(5);
@@ -64,7 +64,7 @@ exports.createCourse = async (req, res) => {
             owner: req.user._id,
             internalIdent,
             hideFromGlobal: hideFromGlobal || false,
-            joinFromCode: joinFromCode || false,
+            joinFromCode: true,
         });
 
         await newCourse.save();
@@ -191,7 +191,7 @@ exports.joinCourseByCode = async (req, res) => {
                     await foundCourse.save();
                 }
             }
-            res.sendStatus(200);
+            res.status(200).json({message: 'success'});
         }
     } catch (e) {
         res.error(e)

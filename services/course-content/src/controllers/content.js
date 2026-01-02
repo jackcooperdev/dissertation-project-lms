@@ -20,7 +20,16 @@ exports.getAssignments = async (req, res) => {
         let assignments = await assignment.findOne({course: courseId, _id: assignmentId})
         res.status(200).json({assignment: assignments});
     } else {
-        let assignments = await assignment.find({course: courseId}).select("_id title dueDate unlockAt");
+        let assignments = await assignment.find({course: courseId}).select("_id title dueDate unlockAt").lean();
+        for (let assignment of assignments) {
+            let subFound = false;
+            let hasSub = await submissionModel.findOne({assignment:assignment._id,student:req.user._id});
+            if (hasSub)  {
+                subFound = true;
+            }
+            assignment['submitted'] = subFound;
+        }
+
         res.status(200).json({assignments: assignments});
     }
 
@@ -40,7 +49,7 @@ exports.createSubmission = async (req, res) => {
         })
 
         await newSub.save();
-        res.sendStatus(200);
+        res.status(200).json({message: 'Submission created successfully'});
 
     } else {
         res.status(400).json({message: 'Invalid user'});

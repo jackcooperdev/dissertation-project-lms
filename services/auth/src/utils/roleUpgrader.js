@@ -1,5 +1,6 @@
 const {predefinedRoles} = require("../config/predefinedRoles");
-const LocalAccount = require("../models/local_login_method");
+const userItems = require('../models/user_item');
+
 
 async function upgradeRoles(user, overrideEmail) {
     let email;
@@ -11,7 +12,7 @@ async function upgradeRoles(user, overrideEmail) {
     const predefinedRole = predefinedRoles[email];
 
     // Handle Local Accounts
-    let localAccount = await LocalAccount.findOne({account: user._id});
+    let localAccount = await userItems.findOne({account: user._id});
 
     if (localAccount) {
         if (predefinedRole && user.role !== predefinedRole) {

@@ -1,8 +1,6 @@
 packages:
   - "services/*"
   - "packages/*"
-  - "frontend"
-  - "frontend-angular"
 onlyBuiltDependencies:
   - esbuild
   - '@tailwindcss/oxide'

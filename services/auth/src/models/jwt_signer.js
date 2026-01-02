@@ -1,78 +1,96 @@
 // noinspection JSCheckFunctionSignatures
-
-const mongoose = require('mongoose');
-const {keyVaultConn} = require("@shared/config");
+const mongoose = require("mongoose");
+const { keyVaultConn } = require("@shared/config");
 
 const {
-    encryptRandomized,
-    decryptRandomized,
-    encryptDEK,
-    decryptDEK
-} = require("../utils/dataEncryption");
-const {initVault} = require("../classes/vaultClient");
-const crypto = require("crypto");
-// Sub-schema for encrypted data
-const TRANSIT_KEY = "jwt-signer";
+  encryptRandomized,
+  decryptRandomized,
+} = require("../security/fieldCrypto");
 
-// Sub-schema for the JWK object
-const jwkSchema = new mongoose.Schema({
-    kid: {type: String, required: true},
-    privateJwk: {type: Buffer, select: true},
+const {
+  generateDEK,
+  decryptDEK,
+} = require("../security/dekService");
+
+const jwkSchema = new mongoose.Schema(
+  {
+    kid: { type: String, required: true },
+
+    privateJwk: { type: Buffer, select: true },
+
     publicJwk: {
-        kty: {type: String, required: true},
-        n: {type: String, required: true},
-        e: {type: String, required: true},
-        kid: {type: String, required: true},
-        use: {type: String, required: true},
-        alg: {type: String, required: true},
-        createdAt: {type: Number, required: true}
+      kty: { type: String, required: true },
+      n: { type: String, required: true },
+      e: { type: String, required: true },
+      kid: { type: String, required: true },
+      use: { type: String, required: true },
+      alg: { type: String, required: true },
+      createdAt: { type: Number, required: true },
     },
-    retiredAt: {type: Date, default: null},
 
-    // Encryption metadata
-    dataKeyEncrypted: {type: String, required: false, select: true},
-    dataKeyVersion: {type: String, required: false, index: true, select: true},
+    retiredAt: { type: Date, default: null },
 
-}, {_id: false});
+    // Envelope encryption metadata
+    dataKeyEncrypted: { type: String, required: true, select: true },
+    dataKeyVersion: { type: String, default: "v1", index: true },
+  },
+  { _id: false }
+);
 
-// Handle encryption before saving
-jwkSchema.pre('save', async function () {
-    const vault = await initVault();
-
-    // Generate DEK if new
-    if (!this.dataKeyEncrypted) {
-        const dek = crypto.randomBytes(32); // 256-bit AES key
-        this.dataKeyEncrypted = await encryptDEK(dek, vault, TRANSIT_KEY);
-        this.dataKeyVersion = 'v1';
-    }
-    const DATA_KEY = await decryptDEK(this.dataKeyEncrypted, vault, TRANSIT_KEY);
-
-    if (this._plainPrivateJwk) {
-        this.privateJwk = encryptRandomized(
-            JSON.stringify(this._plainPrivateJwk),
-            DATA_KEY
-        );
-    }
+jwkSchema.pre("validate", async function () {
+  if (!this.dataKeyEncrypted) {
+    const { plaintext, encrypted } = await generateDEK();
+    this.dataKeyEncrypted = encrypted;
+    this._dek = plaintext; // cache for save
+  }
 });
 
-// Handle decryption after initialization
-jwkSchema.post('init', async function () {
-    if (!this.dataKeyEncrypted) return;
-    const vault = await initVault();
-    const DATA_KEY = await decryptDEK(this.dataKeyEncrypted, vault, TRANSIT_KEY);
-    if (this.privateJwk) this.privateJwk_dec = JSON.parse(decryptRandomized(this.privateJwk, DATA_KEY));
+
+jwkSchema.pre("save", async function () {
+  const dek = this._dek || (await decryptDEK(this.dataKeyEncrypted));
+
+  if (this._plainPrivateJwk) {
+    this.privateJwk = encryptRandomized(
+      JSON.stringify(this._plainPrivateJwk),
+      dek
+    );
+  }
 });
 
-// Virtuals for clean assignment
-jwkSchema.virtual('plainPrivateJwk').set(function (v) {
-    this._plainPrivateJwk = v;
+
+jwkSchema.methods.decryptPrivate = async function () {
+  if (!this.privateJwk) return;
+
+  const dek = await decryptDEK(this.dataKeyEncrypted);
+  this.privateJwk_dec = JSON.parse(
+    decryptRandomized(this.privateJwk, dek)
+  );
+};
+
+
+jwkSchema.virtual("plainPrivateJwk").set(function (v) {
+  this._plainPrivateJwk = v;
 });
 
-// Main Keystore schema
-const KeystoreSchema = new mongoose.Schema({
-    activeKid: {type: String, required: false, select: true},
-    friendly: {type: String, required: true, unique: true},
-    keys: {type: [jwkSchema], required: false, select: true},
-}, {timestamps: true});
 
-module.exports = keyVaultConn.model('jwt_signer', KeystoreSchema);
+const KeystoreSchema = new mongoose.Schema(
+  {
+    activeKid: { type: String, required: false },
+
+    friendly: { type: String, required: true, unique: true },
+
+    keys: { type: [jwkSchema], select: false },
+  },
+  { timestamps: true }
+);
+
+
+KeystoreSchema.methods.getActiveSigningKey = async function () {
+  const key = this.keys.find(k => k.kid === this.activeKid);
+  if (!key) return null;
+
+  await key.decryptPrivate();
+  return key;
+};
+
+module.exports = keyVaultConn.model("jwt_signer", KeystoreSchema);

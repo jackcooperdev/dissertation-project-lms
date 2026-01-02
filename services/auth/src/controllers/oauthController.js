@@ -4,7 +4,7 @@ const path = require("node:path");
 const crypto = require("crypto");
 const oAuthTrans = require("../models/transaction")
 const axios = require("axios");
-const user_model = require("../models/accountData");
+const userItem = require('../models/user_item');
 const {createUser} = require("../services/userCreator");
 
 
@@ -24,6 +24,7 @@ exports.localLogin = async (req, res, next) => {
                 return res.error('Invalid Credentials', 401, info);
             }
             const user = result.user || result;
+            console.log(user)
             let {
                 token, refresh_token, userRole, expires_in
             } = await createTokens(user, 'admin', req)
@@ -50,7 +51,7 @@ exports.localLogin = async (req, res, next) => {
 exports.localSignup = async (req, res) => {
     try {
         const {username, name, email, password} = req.body;
-        let user = await createUser(username, name, email, password, true);
+        let user = await createUser(name, email, password, true);
         let {
             token, refresh_token, userRole
         } = await createTokens(user, 'admin', req)
@@ -106,7 +107,7 @@ exports.exchangeToken = async (req, res, next) => {
             console.error('invalid_grant')
             return res.status(400).json({error: 'invalid_grant'});
         }
-        let user = await user_model.findOne({_id: authCode.userId}, undefined, undefined)
+        let user = await userItem.findOne({_id: authCode.userId}, undefined, undefined)
 
         let {
             token, refresh_token, userRole
@@ -131,18 +132,15 @@ exports.exchangeToken = async (req, res, next) => {
 exports.refreshToken = async (req, res) => {
     try {
         const {refresh_token} = req.body;
-        let {client_id, audience} = req.headers;
 
-        if (!audience) {
-            audience = client_id
-        }
 
         if (!refresh_token) return res.error('Refresh Failed', 401, {missing: ['refreshToken']});
-        let {token, refreshToken} = await refreshTokens(refresh_token, audience, req)
+        let {token, refreshToken} = await refreshTokens(refresh_token, req)
 
         res.json({access_token: token, refresh_token: refreshToken, expires_in: 3600});
 
     } catch (e) {
+        console.log(e)
         res.error('Refresh failed', 400, e);
     }
 };
