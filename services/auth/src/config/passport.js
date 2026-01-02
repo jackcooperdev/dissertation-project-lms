@@ -7,19 +7,20 @@ const JwtStrategy = require('passport-jwt').Strategy;
 const ExtractJwt = require('passport-jwt').ExtractJwt;
 const bcrypt = require('bcryptjs');
 const speakeasy = require('speakeasy');
-const user_model = require('../models/accountData');
-const localAccount = require("../models/local_login_method");
+
 const RefreshToken = require('../models/refresh_token');
 const jwksRsa = require('jwks-rsa');
 const {rolesConfig} = require("./roles");
 const {AUTH_ISSUER} = process.env;
+const userItem = require('../models/user_item')
 
 // Local Strategy (for username/password login)
 Passport.use(new LocalStrategy({
     usernameField: 'email', passwordField: 'password', passReqToCallback: true,
 }, async (req, email, password, done) => {
     try {
-        let user = await user_model.findByEmail(email, "+email_enc");
+        let user = await userItem.findByEmail(email, "+email_enc +password");
+        console.log(user)
 
         if (!user) {
             console.log('No user found');
@@ -27,9 +28,7 @@ Passport.use(new LocalStrategy({
         }
 
         // Search For User in localAccounts
-
-        let loginInfo = await localAccount.findOne({account: user._id}, undefined, undefined).select("+password +twoFactorSecret +recoveryCodes");
-
+        let loginInfo = user;
 
         if (!loginInfo) {
             return done(null, false);
@@ -73,7 +72,7 @@ Passport.use(new LocalStrategy({
 },),);
 
 Passport.serializeUser((user, done) => done(null, user._id)); // expects user object
-Passport.deserializeUser((id, done) => user_model.findById(id).then(u => done(null, u)));
+Passport.deserializeUser((id, done) => userItem.findById(id).then(u => done(null, u)));
 
 
 // Helper function to handle backup code login logic
@@ -119,7 +118,7 @@ if (process.env.NODE_ENV === 'test') {
 Passport.use(new JwtStrategy(jwtOptions, async (jwt_payload, done) => {
     try {
         // Look for the user ID in the 'sub' claim instead of 'userData'
-        const user = await user_model.findById(jwt_payload.sub, undefined, undefined);
+        const user = await userItem.findById(jwt_payload.sub, undefined, undefined);
 
         if (user) {
             // AutoUpdate Perms if development

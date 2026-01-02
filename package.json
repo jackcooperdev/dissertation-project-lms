@@ -10,8 +10,8 @@
     "dev:course": "pnpm --filter course dev",
     "dev:content": "pnpm --filter content dev",
     "dev:course-content": "pnpm --filter course-content dev",
-    "encrypt:env": "dotenvx encrypt -f packages/config/.env",
-    "decrypt:env": "dotenvx decrypt -f packages/config/.env"
+    "encrypt:env": "dotenvx encrypt -f packages/config/.env.development",
+    "decrypt:env": "dotenvx decrypt -f packages/config/.env.development"
   },
   "repository": {
     "type": "git",

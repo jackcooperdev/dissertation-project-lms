@@ -4,7 +4,7 @@ const path = require("node:path");
 const crypto = require("crypto");
 const oAuthTrans = require("../models/transaction")
 const axios = require("axios");
-const user_model = require("../models/accountData");
+const userItem = require('../models/user_item');
 const {createUser} = require("../services/userCreator");
 
 
@@ -24,6 +24,7 @@ exports.localLogin = async (req, res, next) => {
                 return res.error('Invalid Credentials', 401, info);
             }
             const user = result.user || result;
+            console.log(user)
             let {
                 token, refresh_token, userRole, expires_in
             } = await createTokens(user, 'admin', req)
@@ -106,7 +107,7 @@ exports.exchangeToken = async (req, res, next) => {
             console.error('invalid_grant')
             return res.status(400).json({error: 'invalid_grant'});
         }
-        let user = await user_model.findOne({_id: authCode.userId}, undefined, undefined)
+        let user = await userItem.findOne({_id: authCode.userId}, undefined, undefined)
 
         let {
             token, refresh_token, userRole

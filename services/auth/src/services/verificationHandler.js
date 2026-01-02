@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const localAccount = require('../models/local_login_method');
+const userItems = require('../models/user_item');
 const {Types} = require("mongoose");
 
 async function createVerificationPayload(localAccount, payload_data) {
@@ -10,8 +10,8 @@ async function createVerificationPayload(localAccount, payload_data) {
             const secretKeyIdent = new Types.ObjectId();
 
             // Save Secret Key
-            localAccount.plainVerificationToken =secretKeyString;
-            localAccount.verificationIdentifier = secretKeyIdent;
+            userItems.plainVerificationToken =secretKeyString;
+            userItems.verificationIdentifier = secretKeyIdent;
 
             await localAccount.save();
 
@@ -49,7 +49,7 @@ async function verifyVerificationPayload(token) {
             const encryptedPayload_hex = parts[1];
             const identifier = parts[2];
 
-            let foundAccount = await localAccount.findOne({verificationIdentifier: identifier},undefined,undefined).select("+verificationToken");
+            let foundAccount = await userItems.findOne({verificationIdentifier: identifier},undefined,undefined).select("+verificationToken");
             await foundAccount.decryptSensitiveFields();
             if (!foundAccount) {
                 reject('Invalid token provided');

@@ -1,5 +1,5 @@
 const path = require('path');
-require('@dotenvx/dotenvx').config({ path: __dirname + "/.env" })
+require('@dotenvx/dotenvx').config({ path: __dirname + "/.env.development" });
 //require("dotenv").config({ path: __dirname + "/.env" });
 const {keyVaultConn, appDbConn} = require('./dbConnections')
 

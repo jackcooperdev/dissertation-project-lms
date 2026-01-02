@@ -1,6 +1,6 @@
 const {verifyVerificationPayload, createVerificationPayload} = require("../services/verificationHandler");
-const user_model = require("../models/accountData");
-const localAccount = require("../models/local_login_method");
+
+const userItem = require("../models/user_item");
 const {sendEmail} = require("../utils/mailTransporter");
 exports.verifyEmail = async (req, res) => {
     try {
@@ -21,10 +21,10 @@ exports.verifyEmail = async (req, res) => {
 
 exports.startEmailVerification = async (req, res) => {
     try {
-        let user = await user_model.findOne({_id: req.user._id}, undefined, undefined).select("+email_enc");
+        let user = await userItem.findOne({_id: req.user._id}, undefined, undefined).select("+email_enc");
         await user.decryptSensitiveFields();
         let {username, email} = user;
-        let localAccountInfo = await localAccount.findOne({account: user._id});
+        let localAccountInfo = await userItem.findOne({_id: user._id});
         if (localAccountInfo.verified) {
             return res.status(401).json({message: 'User already verified'});
         }
@@ -53,7 +53,7 @@ exports.upgradeRole = async (req, res) => {
         let {role} = req.params;
 
         // Find User
-        let user = await user_model.findByEmail(email);
+        let user = await userItem.findByEmail(email);
         if (user) {
             user.role = role;
             user.tokenVersion += 1;

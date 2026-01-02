@@ -2,24 +2,28 @@ const {generateKeyPair} = require('jose');
 const {exportJWK, importJWK, SignJWT} = require('jose');
 const {v4: uuid} = require('uuid');
 const jwtHandler = require('../models/jwt_signer')
-const {initVault} = require("../classes/vaultClient");
-const {decryptDEK, decryptRandomized} = require("../utils/dataEncryption");
 // configurable timings
 const ACCESS_TOKEN_TTL_SEC = 15 * 60;      // 15m
 const ROTATION_GRACE_SEC = ACCESS_TOKEN_TTL_SEC + 60; // keep old keys at least this long
 
-async function loadStore(friendly = 'main_keys') {
-    const selectedStore = await jwtHandler.findOne({ friendly }, { projection: { keys: 1 } });
-    if (!selectedStore) {
-        let newKeyStore = new jwtHandler({
-            friendly,
-            activeKid: null, keys: []
-        })
+async function loadStore(friendly = "main_keys") {
+  const selectedStore = await jwtHandler
+    .findOne({ friendly })
+    .select("+keys +activeKid");
 
-        return await newKeyStore.save();
-    }
-    return selectedStore;
+  if (!selectedStore) {
+    const newKeyStore = new jwtHandler({
+      friendly,
+      activeKid: null,
+      keys: [],
+    });
+    return await newKeyStore.save();
+  }
+  if (!Array.isArray(selectedStore.keys)) selectedStore.keys = [];
+
+  return selectedStore;
 }
+
 
 
 async function saveStore(store) {
@@ -63,15 +67,13 @@ async function getStore(friendly = 'main_keys') {
 }
 
 
-async function getActiveKey(friendly = 'main_keys') {
-    const s = await getStore(friendly);
-    const rec = s.keys.find(k => k.kid === s.activeKid);
-    if (!rec) throw new Error('No active signing key');
+async function getActiveKey(friendly = "main_keys") {
+  const s = await getStore(friendly);
+  const rec = s.keys.find(k => k.kid === s.activeKid);
+  if (!rec) throw new Error("No active signing key");
 
-    const vault = await initVault();
-    const DATA_KEY = await decryptDEK(rec.dataKeyEncrypted, vault, 'jwt-signer');
-    rec.privateJwk_dec = JSON.parse(decryptRandomized(rec.privateJwk, DATA_KEY));
-    return rec;
+  await rec.decryptPrivate(); // KMS unwrap + AES decrypt
+  return rec;
 }
 
 
@@ -87,17 +89,34 @@ async function getJWKS(friendly = 'main_keys') {
 }
 
 async function getAllJWKS() {
-    const stores = await jwtHandler.find({}, '+keys.publicJwk');
-    // Flatten all keys into one array, annotate with group if you want
-    let keys = [];
-    for (const store of stores) {
-        for (const k of store.keys) {
-            const {kid, publicJwk} = k;
-            const {kty, n, e, alg, use} = publicJwk;
-            keys.push({kid, kty, n, e, alg, use, group: store.friendly});
-        }
+  const stores = await jwtHandler
+    .find({})
+    .select("+keys"); // <-- THIS is the important part
+
+  let keys = [];
+
+  for (const store of stores) {
+    if (!Array.isArray(store.keys)) continue;
+
+    for (const k of store.keys) {
+      if (!k.publicJwk) continue;
+
+      const { kid, publicJwk } = k;
+      const { kty, n, e, alg, use } = publicJwk;
+
+      keys.push({
+        kid,
+        kty,
+        n,
+        e,
+        alg,
+        use,
+        group: store.friendly,
+      });
     }
-    return {keys};
+  }
+
+  return { keys };
 }
 
 

@@ -1,7 +1,7 @@
 const bcrypt = require("bcryptjs");
 const {Types} = require("mongoose");
-const user_model = require("../models/accountData");
-const localAccount = require("../models/local_login_method");
+const userItem = require('../models/user_item');
+
 const {createVerificationPayload} = require("./verificationHandler");
 const {sendEmail} = require("../utils/mailTransporter");
 const {upgradeRoles} = require("../utils/roleUpgrader");
@@ -15,8 +15,7 @@ async function createUser(name, email, password, isLocal = true) {
 
             // Check Email
 
-            let foundAccount = await user_model.findByEmail(email)
-
+            let foundAccount = await userItem.findByEmail(email)
             if (foundAccount) {
                 reject({code: 409, message: 'EMAIL_TAKEN'})
                 return;
@@ -28,28 +27,19 @@ async function createUser(name, email, password, isLocal = true) {
             let userInfoID = new Types.ObjectId();
             let userAccountInfoID = new Types.ObjectId();
             let verified = false;
-            await user_model.syncIndexes()
-            const newLocalUser = new localAccount({
+            const newUser = new userItem({
                 _id: userAccountInfoID,
                 account: userInfoID,
                 password: hashedPassword,
-                verified,
-            });
-            await newLocalUser.save();
-
-            // Create User
-            const newUser = new user_model({
-                _id: userInfoID,
                 name,
                 plainEmail: email,
-            })
-
-            // Save User
+                verified,
+            });
             await newUser.save();
 
             let user = await upgradeRoles(newUser, email);
 
-            let verificationToken = await createVerificationPayload(newLocalUser, email);
+            let verificationToken = await createVerificationPayload(newUser, email);
             const currentURL = `${process.env.AUTH_ISSUER}/api/account/verify-email?token=${verificationToken}`;
 
        /*     // Send Email
