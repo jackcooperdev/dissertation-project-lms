@@ -6,12 +6,21 @@ const oAuthTrans = require("../models/transaction")
 const axios = require("axios");
 const userItem = require('../models/user_item');
 const {createUser} = require("../services/userCreator");
-
+const courseItem = require("@shared/config/models/course");
 
 /*
     Local Accounts
  */
+exports.grabUsersFromExternal = async (req, res, next) => {
+    let  {users} = req.body;
+    let userData = []
+    for (let extUser of users) {
+        let userInfo = await userItem.findOne({_id:extUser}).select("_id name")
+        userData.push(userInfo)
+    }
 
+    res.json({users: userData});
+}
 exports.localLogin = async (req, res, next) => {
     Passport.authenticate('local', async (err, result, info) => {
         try {
@@ -51,10 +60,18 @@ exports.localLogin = async (req, res, next) => {
 exports.localSignup = async (req, res) => {
     try {
         const {username, name, email, password} = req.body;
+        const { autoJoin } = req.query;
         let user = await createUser(name, email, password, true);
         let {
             token, refresh_token, userRole
         } = await createTokens(user, 'admin', req)
+
+        if (autoJoin) {
+            let foundCourse = await courseItem.findOne({_id: autoJoin});
+            foundCourse.students.push(user.id);
+            await foundCourse.save();
+        }
+
         res.json({
             success: true,
             access_token: `${token}`,

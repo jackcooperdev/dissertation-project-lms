@@ -12,6 +12,7 @@ const fileModel = require("@shared/config/models/file");
 exports.handleContentUpload = async (req, res) => {
 
     try {
+        console.log('STARTING UPLOAD PROC')
         let {course, type, module} = req.body;
         if (!req.file) return res.status(400).json({error: 'No file uploaded'});
 
@@ -30,10 +31,11 @@ exports.handleContentUpload = async (req, res) => {
 
             let user = new mongoose.Types.ObjectId(req.user._id);
             if (courseInfo.owner.toString() !== user.toString() && !courseInfo.instructors.includes(user)) {
+                console.log('failed at owner')
                 return res.status(401).send({message: 'Not Authorized'});
             }
         } else if (type === 'submission') {
-            module = 'assignment'
+            module = new mongoose.Types.ObjectId();
             // Assume Assignment Upload
             assignment = req.body.assignment;
             version = 1;
@@ -44,15 +46,18 @@ exports.handleContentUpload = async (req, res) => {
             let courseInfo = await courseModel.findOne({_id: course, students: req.user._id});
 
             if (!courseInfo) {
+                console.log('failed at course')
+                console.log(req.body)
                 return res.sendStatus(401)
             }
             let assignmentInfo = await assignmentModel.findOne({_id: assignment});
             let fileMimeType = req.file.mimetype;
 
-            // Validate Mime Type
-            if (assignmentInfo.submissionMetaData.mimeTypesAllowed && !assignmentInfo.submissionMetaData.mimeTypesAllowed.includes(fileMimeType)) {
+            // Validate Mime Type (DEBUG Disabled For Now)
+         /*   if (assignmentInfo.submissionMetaData.mimeTypesAllowed && !assignmentInfo.submissionMetaData.mimeTypesAllowed.includes(fileMimeType)) {
+                console.log('mime issue')
                 return res.status(400).json({error: 'Invalid File Type'});
-            }
+            }*/
 
             let alreadySubbed = await fileModel.findOne({assignment: assignment, uploader: req.user._id});
 
