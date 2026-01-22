@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {authenticate, authorizePermissions} = require('@shared/middleware')
-const content = require('../controllers/content');
+const content = require('../controllers/assignment-routes');
 
 router.post('/assignment', authenticate(),authorizePermissions(['create:assignments']), content.createAssignment)
 router.post('/assignment/submission', authenticate(), authorizePermissions(['upload:content']), content.createSubmission);

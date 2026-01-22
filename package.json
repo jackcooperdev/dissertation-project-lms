@@ -16,5 +16,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/jackcooperdev/csc3002-lms.git"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.0.17"
   }
 }

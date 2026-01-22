@@ -13,7 +13,7 @@ const adminPerms = [
     "test:admin",
     "promote:user"
 ]
-
+console.log('ROLES LOADED')
 const rolesConfig = {
     student: {
         permissions: [

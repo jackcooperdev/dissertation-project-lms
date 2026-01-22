@@ -16,7 +16,6 @@ require('./config/passport');
 // Routes
 
 const oauthRoute = require('./routes/oauth');
-const accountRoute = require('./routes/account');
 const wellKnownRoute = require('./routes/well-known');
 const {buildConnectionString} = require("@shared/config");
 
@@ -82,7 +81,6 @@ app.get('/api/hello', (req, res) => {
 })
 
 app.use('/oauth', oauthRoute)
-app.use('/account', accountRoute)
 app.use('/.well-known', wellKnownRoute)
 
 module.exports = app;

@@ -1,8 +1,8 @@
 const path = require('path');
 require('@dotenvx/dotenvx').config({ path: __dirname + "/.env.development" });
 //require("dotenv").config({ path: __dirname + "/.env" });
-const {keyVaultConn, appDbConn} = require('./dbConnections')
-
+const dbs = require('./dbConnections')
+const {keyVaultConn,appDbConn} = dbs
 module.exports = {
     nodeEnv: process.env.NODE_ENV || 'development',
     db: process.env.MONGO_URI,

@@ -1,5 +1,5 @@
 const express = require('express');
-const oauthController = require("../controllers/oauthController");
+const oauthController = require("../controllers/authController");
 const Passport = require("passport");
 const {authorizePermissions} = require("@shared/middleware");
 //const sessionController = require("../controllers/session");
