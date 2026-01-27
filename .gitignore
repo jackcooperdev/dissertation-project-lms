@@ -1,36 +1,9 @@
-# Node & dependencies
-node_modules/
-**/node_modules/
-
-# Logs
-logs
-*.log
-npm-debug.log*
-pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Environment files
-#.env
-.env.keys
-**/.env.keys
-!.env.example
-
-# OS & editor files
+node_modules
+dist
+coverage
+.env
 .DS_Store
-Thumbs.db
-.idea/
-.vscode/
-*.swp
-
-# Build output
-dist/
-build/
-coverage/
-
-# Docker
-**/.docker/
-docker-data/
-
-services/auth/vault-agent/role_id
-services/auth/vault-agent/creds/*
+.angular
+cypress/videos
+cypress/screenshots
+services/*/.env
