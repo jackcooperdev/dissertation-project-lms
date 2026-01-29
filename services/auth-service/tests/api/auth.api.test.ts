@@ -1,8 +1,9 @@
+// @ts-ignore
 import request from "supertest";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { MongoMemoryServer } from "mongodb-memory-server";
 import mongoose from "mongoose";
-import { createApp } from "../../src/api/app.js";
+import { createApp } from "../../src/api/app";
 
 let mongod: MongoMemoryServer;
 

@@ -7,7 +7,7 @@ export class TokenService {
   ) {}
 
   issueAccessToken(payload: object) {
-    return jwt.sign(payload, this.accessSecret, { expiresIn: "15m" });
+    return jwt.sign(payload, this.accessSecret, { expiresIn: "1y" });
   }
 
   issueRefreshToken(payload: object) {

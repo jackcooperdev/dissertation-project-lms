@@ -1,4 +1,4 @@
-import { EmailSender } from "../../src/infrastructure/email/EmailSender.js";
+import { EmailSender } from "../../src/infrastructure/email/EmailSender";
 
 export class FakeEmailSender implements EmailSender {
   sent: { to: string; token: string }[] = [];

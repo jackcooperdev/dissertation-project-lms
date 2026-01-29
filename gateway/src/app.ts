@@ -1,70 +1,74 @@
 import express from "express";
-import { createProxyMiddleware } from "http-proxy-middleware";
-import { createAuthMiddleware } from "./middleware/require-auth.js";
-import { requireRole } from "./middleware/require-role.js";
+import {createProxyMiddleware} from "http-proxy-middleware";
+import {createAuthMiddleware} from "./middleware/require-auth.js";
+import {requireRole} from "./middleware/require-role.js";
 import {createServiceProxy} from "./proxy.js";
+import {loadServices} from "./config/services.js"
 
 export function createGatewayApp(cfg: {
-  authServiceUrl: string;
-  jwtAccessSecret: string;
+    authServiceUrl: string;
+    jwtAccessSecret: string;
 }) {
-  const app = express();
+    const app = express();
+    const services = loadServices();
 
-  const requireAuth = createAuthMiddleware({
-    jwtAccessSecret: cfg.jwtAccessSecret
-  });
+    const requireAuth = createAuthMiddleware({
+        jwtAccessSecret: cfg.jwtAccessSecret
+    });
 
-  app.get("/health", (_req, res) => res.status(200).json({ ok: true }));
+    app.get("/health", (_req, res) => res.status(200).json({ok: true}));
 
-  // Public routes
-  app.use(
-    "/api/auth",
-    createProxyMiddleware({
-      target: cfg.authServiceUrl,
-      changeOrigin: true,
-      pathRewrite: { "^/api/auth": "" },
-      on: {
-        error(_err, _req, res) {
-          // @ts-ignore
-            res.status(502).json({ message: "Auth service unavailable" });
-        }
-      }
-    })
-  );
+    // Public routes
+    app.use(
+        "/api/auth",
+        createProxyMiddleware({
+            target: services.auth,
+            changeOrigin: true,
+            pathRewrite: {"^/api/auth": ""},
+            on: {
+                error(_err, _req, res) {
+                    // @ts-ignore
+                    res.status(502).json({message: "Auth service unavailable"});
+                }
+            }
+        })
+    );
 
-  app.use(
-  "/api/courses",
-  requireAuth,
-  requireRole("instructor", "admin"),
-  createServiceProxy({
-    mountPath: "/api/courses",
-    target: "http://course-service:3000",
-    rewritePrefix: "/api/courses"
-  })
-);
+    app.use(
+        "/api/courses",
+        requireAuth,
+        //requireRole("instructor", "admin"),
+        createServiceProxy({
+            mountPath: "/api/courses",
+            target: services.course,
+            rewritePrefix: "/api/courses",
+            serviceName: "course-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
 
-/*  // Example: instructor/admin-only route
-  app.use(
-    "/api/courses",
-    requireAuth,
-    requireRole("instructor", "admin"),
-    createProxyMiddleware({
-      target: "http://course-service:3000",
-      changeOrigin: true,
-      pathRewrite: { "^/api/courses": "" }
-    })
-  );
+    /*  // Example: instructor/admin-only route
+      app.use(
+        "/api/courses",
+        requireAuth,
+        requireRole("instructor", "admin"),
+        createProxyMiddleware({
+          target: "http://course-service:3000",
+          changeOrigin: true,
+          pathRewrite: { "^/api/courses": "" }
+        })
+      );
 
-  // Example: any authenticated user
-  app.use(
-    "/api/submissions",
-    requireAuth,
-    createProxyMiddleware({
-      target: "http://submission-service:3000",
-      changeOrigin: true,
-      pathRewrite: { "^/api/submissions": "" }
-    })
-  );*/
+      // Example: any authenticated user
+      app.use(
+        "/api/submissions",
+        requireAuth,
+        createProxyMiddleware({
+          target: "http://submission-service:3000",
+          changeOrigin: true,
+          pathRewrite: { "^/api/submissions": "" }
+        })
+      );*/
 
-  return app;
+    return app;
 }

@@ -1,0 +1,20 @@
+import mongoose from 'mongoose';
+
+const CourseSchema = new mongoose.Schema(
+   {
+    title: { type: String, required: true },
+    courseCode: { type: String, required: true, unique: true },
+    description: { type: String, required: true },
+    owner: { type: mongoose.Schema.Types.ObjectId, required: true },
+    instructors: [{ type: mongoose.Schema.Types.ObjectId }],
+    hideFromGlobal: { type: Boolean, default: false },
+    joinFromCode: { type: Boolean, default: false },
+    joinCode: { type: String, required: false },
+
+    students: [{ type: mongoose.Schema.Types.ObjectId }],
+
+},
+    {timestamps:true}
+);
+
+export const CourseModel = mongoose.model("Course", CourseSchema);

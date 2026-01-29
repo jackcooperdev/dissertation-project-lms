@@ -1,0 +1,15 @@
+export interface ServiceMap {
+  auth: string;
+  course: string;
+  content: string;
+  submission: string;
+}
+
+export function loadServices(): ServiceMap {
+  return {
+    auth: process.env.SVC_AUTH_URL || "http://localhost:3000",
+    course: process.env.SVC_COURSE_URL || "http://localhost:4000",
+    content: process.env.SVC_CONTENT_URL || "http://localhost:5000",
+    submission: process.env.SVC_SUBMISSION_URL || "http://localhost:6000"
+  };
+}
