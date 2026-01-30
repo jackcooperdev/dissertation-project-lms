@@ -7,13 +7,18 @@ export function courseRouter(course: CourseService) {
     const r = Router();
 
     r.get("/", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
-        let courses = await course.getCourses('all', req.headers['x-user-id']);
+        if (req.query.course) {
+            let courses = await course.getCourses('spec', req.headers['x-user-id'],req.query.course);
+            return res.status(200).json(courses.courses[0]);
+        } else {
+            let courses = await course.getCourses('all', req.headers['x-user-id'],null);
+            return res.status(200).json(courses);
+        }
 
-        return res.status(200).json(courses);
     })
 
     r.get("/assigned", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
-        let courses = await course.getCourses('assigned', req.headers['x-user-id']);
+        let courses = await course.getCourses('assigned', req.headers['x-user-id'],null);
 
         return res.status(200).json(courses);
     })
@@ -45,8 +50,8 @@ export function courseRouter(course: CourseService) {
         const {id} = req.query;
 
         try {
-            const updatedRecord = await course.deleteCourse(id,req.headers['x-user-id']);
-            return res.status(200).json({deleted:updatedRecord});
+            const updatedRecord = await course.deleteCourse(id, req.headers['x-user-id']);
+            return res.status(200).json({deleted: updatedRecord});
         } catch (err: any) {
             res.status(500).json({err: err.message});
         }

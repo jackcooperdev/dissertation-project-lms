@@ -124,19 +124,43 @@ importers:
 
   services/assignment-service:
     dependencies:
+      dotenv:
+        specifier: ^17.2.3
+        version: 17.2.3
       express:
         specifier: ^5.2.1
         version: 5.2.1
+      jsonwebtoken:
+        specifier: ^9.0.3
+        version: 9.0.3
+      mongoose:
+        specifier: ^9.1.5
+        version: 9.1.5(socks@2.8.7)
+      morgan:
+        specifier: ^1.10.1
+        version: 1.10.1
     devDependencies:
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
+      '@types/jsonwebtoken':
+        specifier: ~9.0.10
+        version: 9.0.10
+      '@types/morgan':
+        specifier: ~1.9.10
+        version: 1.9.10
       '@types/node':
         specifier: ^25.0.10
         version: 25.0.10
       '@types/supertest':
         specifier: ^6.0.3
         version: 6.0.3
+      '@vitest/coverage-v8':
+        specifier: ^4.0.18
+        version: 4.0.18(vitest@4.0.18(@types/node@25.0.10)(jsdom@27.4.0(@noble/hashes@1.8.0))(sass@1.97.1)(tsx@4.21.0))
+      mongodb-memory-server:
+        specifier: ^11.0.1
+        version: 11.0.1(socks@2.8.7)
       supertest:
         specifier: ^7.2.2
         version: 7.2.2
@@ -336,19 +360,43 @@ importers:
 
   services/submission-service:
     dependencies:
+      dotenv:
+        specifier: ^17.2.3
+        version: 17.2.3
       express:
         specifier: ^5.2.1
         version: 5.2.1
+      jsonwebtoken:
+        specifier: ^9.0.3
+        version: 9.0.3
+      mongoose:
+        specifier: ^9.1.5
+        version: 9.1.5(socks@2.8.7)
+      morgan:
+        specifier: ^1.10.1
+        version: 1.10.1
     devDependencies:
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
+      '@types/jsonwebtoken':
+        specifier: ~9.0.10
+        version: 9.0.10
+      '@types/morgan':
+        specifier: ~1.9.10
+        version: 1.9.10
       '@types/node':
         specifier: ^25.0.10
         version: 25.0.10
       '@types/supertest':
         specifier: ^6.0.3
         version: 6.0.3
+      '@vitest/coverage-v8':
+        specifier: ^4.0.18
+        version: 4.0.18(vitest@4.0.18(@types/node@25.0.10)(jsdom@27.4.0(@noble/hashes@1.8.0))(sass@1.97.1)(tsx@4.21.0))
+      mongodb-memory-server:
+        specifier: ^11.0.1
+        version: 11.0.1(socks@2.8.7)
       supertest:
         specifier: ^7.2.2
         version: 7.2.2

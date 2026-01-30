@@ -47,6 +47,32 @@ export function createGatewayApp(cfg: {
         })
     );
 
+    app.use(
+        "/api/assignment",
+        requireAuth,
+        //requireRole("instructor", "admin"),
+        createServiceProxy({
+            mountPath: "/api/assignment",
+            target: services.assignment,
+            rewritePrefix: "/api/assignment",
+            serviceName: "assignment-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
+
+    app.use(
+        "/api/submission",
+        requireAuth,
+        //requireRole("instructor", "admin"),
+        createServiceProxy({
+            mountPath: "/api/submission",
+            target: services.submission,
+            rewritePrefix: "/api/submission",
+            serviceName: "submission-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
+
     /*  // Example: instructor/admin-only route
       app.use(
         "/api/courses",

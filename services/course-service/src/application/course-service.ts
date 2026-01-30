@@ -55,9 +55,10 @@ export class CourseService {
 
     }
 
-    async getCourses(type: any, userId: any) {
+    async getCourses(type: any, userId: any,id:any) {
         const courseGetTypes: any = {
             all: {hideFromGlobal: false},
+            spec: {_id:id},
             assigned: {
                 $or: [
                     {owner: userId},

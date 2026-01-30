@@ -2,7 +2,7 @@ import express from "express";
 import morgan from "morgan"
 import {courseRouter} from "./routes.js";
 import {CourseService} from "../application/course-service.js";
-import {requireGateway} from "../security/require-gateway.js";
+import {requireInternalService} from "../security/require-gateway.js";
 import {moduleRouter} from "./module-routes.js";
 import {ModuleService} from "../application/module-service.js";
 //import { initPassport } from "../infrastructure/passport/index.js";
@@ -15,7 +15,7 @@ export function createApp() {
 
     const courseService = new CourseService();
     const moduleService = new ModuleService();
-    const requireFromGateway = requireGateway({
+    const requireFromGateway = requireInternalService({
         serviceSecret: process.env.SERVICE_JWT_SECRET!,
         serviceName: "course-service"
     });

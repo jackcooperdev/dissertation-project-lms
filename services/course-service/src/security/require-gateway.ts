@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt, { JwtPayload } from "jsonwebtoken";
 
-export function requireGateway(cfg: {
+export function requireInternalService(cfg: {
   serviceSecret: string;
   serviceName: string;
 }) {
@@ -17,26 +17,27 @@ export function requireGateway(cfg: {
       const decoded = jwt.verify(token, cfg.serviceSecret, {
         issuer: "lms-gateway",
         audience: cfg.serviceName
-      }) as JwtPayload;
-
-      if (decoded.svc !== "gateway") {
-        return res.status(401).json({ message: "Invalid service identity" });
-      }
+      }) as JwtPayload & { svc?: string };
 
       // User context must be present
       if (!req.headers["x-user-id"]) {
         return res.status(401).json({ message: "Missing user context" });
       }
 
-      // Attach trusted user to request
+      // Attach trusted service + user
+      (req as any).service = {
+        name: decoded.svc || "unknown"
+      };
+
       (req as any).user = {
         sub: req.headers["x-user-id"],
         roles: String(req.headers["x-user-roles"] || "").split(",")
       };
 
       next();
-    } catch {
+    } catch (e) {
       return res.status(401).json({ message: "Invalid service token" });
     }
   };
 }
+
