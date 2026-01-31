@@ -10,10 +10,19 @@ export class AuthService {
       public exposeVerifyToken: boolean = false
   ) {}
 
+  getGravtarURL(email:any) {
+    const trimmedEmail = email.trim().toLowerCase();
+    const hash = crypto.createHash('sha256').update(trimmedEmail).digest('hex');
+    return `https://www.gravatar.com/avatar/${hash}?s=200&d=identicon`;
+}
+
+
   async issueTokens(user: any) {
     const accessToken = this.tokens.issueAccessToken({
       sub: user.id,
       roles: user.roles,
+      role:user.roles[0],
+      avatar:this.getGravtarURL(user.email),
       tv:user.tokenVersion,
     });
 

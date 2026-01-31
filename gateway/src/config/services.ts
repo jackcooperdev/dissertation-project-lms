@@ -4,6 +4,7 @@ export interface ServiceMap {
   content: string;
   submission: string;
   assignment: string;
+  user:string
 }
 
 export function loadServices(): ServiceMap {
@@ -12,6 +13,7 @@ export function loadServices(): ServiceMap {
     course: process.env.SVC_COURSE_URL || "http://localhost:4000",
     content: process.env.SVC_CONTENT_URL || "http://localhost:7001",
     submission: process.env.SVC_SUBMISSION_URL || "http://localhost:6001",
-    assignment:process.env.SVC_ASSIGNMENT_URL || 'http://localhost:5001'
+    assignment:process.env.SVC_ASSIGNMENT_URL || 'http://localhost:5001',
+    user:process.env.SVC_ASSIGNMENT_URL || 'http://localhost:8000'
   };
 }

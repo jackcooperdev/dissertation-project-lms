@@ -1,23 +1,100 @@
 import {SubmissionService} from "../application/submission-service.js";
 import {Router} from "express";
 import {requireServiceRole} from "../security/require-role.js";
+import {createInternalClient} from "../infrastructure/internal-client.js";
 
 export function submissionRouter(sub: SubmissionService) {
     const r = Router();
 
-    r.get('/', requireServiceRole('admin', 'instructor'), async (req, res) => {
-        let subs = await sub.getSubmissions(req.query.assignmentId);
+    const callCourseService = createInternalClient({
+        serviceName: 'course-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
 
-        return res.status(200).send(subs);
+    const callAssignmentService = createInternalClient({
+        serviceName: 'assignment-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
+    const callUserService = createInternalClient({
+        serviceName: 'user-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
+    const callContentService = createInternalClient({
+        serviceName: 'content-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
+
+    r.get('/', requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const user = (req as any).user;
+        let subs = await sub.getSubmissions(req.query.assignmentId);
+        for (let sIdx of subs) {
+            let newFiles = []
+
+            for (let idx of sIdx.files) {
+                const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-file/${idx}`, user, {method: 'GET'})
+                if (!r.ok) {
+                    res.sendStatus(500);
+                }
+                let data = await r.json();
+                newFiles.push(data.file);
+            }
+            sIdx.files = newFiles;
+        }
+        console.log(subs)
+        const assignmentData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'})
+
+        if (!assignmentData.ok) {
+            return res.sendStatus(500);
+        }
+
+        let assignmentDataParsed = await assignmentData.json();
+
+        const r = await callCourseService(process.env.SVC_COURSE_URL!, `?course=${assignmentDataParsed.assignment.course}`, user, {method: 'GET'})
+
+
+        if (!r.ok) {
+            return res.sendStatus(500);
+        }
+
+        let data = await r.json();
+        let newStudentList = [];
+        for (let idx of data.students) {
+            const studentData = await callUserService(process.env.SVC_USER_URL!, `get/${idx}`, user, {method: 'GET'})
+            if (!studentData.ok) {
+                res.sendStatus(500);
+            }
+            let student = await studentData.json();
+            newStudentList.push(student);
+        }
+        data.students = newStudentList;
+
+        return res.status(200).json({submissions: subs, assignment: assignmentDataParsed.assignment, course: data});
     })
 
     r.get('/self', requireServiceRole('student'), async (req, res) => {
-        let subs:any = await sub.getStudentSubmission(req.headers['x-user-id'], req.query.assignmentId);
+        let subs: any = await sub.getStudentSubmission(req.headers['x-user-id'], req.query.assignmentId);
+        const user = (req as any).user;
         if (!subs) {
-            subs = {};
+            //subs = {};
         }
 
-        return res.status(200).send(subs);
+        let newFiles = []
+
+        for (let idx of subs.files) {
+            const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-file/${idx}`, user, {method: 'GET'})
+            if (!r.ok) {
+                res.sendStatus(500);
+            }
+            let data = await r.json();
+            newFiles.push(data.file);
+        }
+
+        subs.files = newFiles;
+
+        return res.status(200).send({submission: subs});
     })
 
     r.post('/', requireServiceRole('student'), async (req, res) => {
@@ -25,21 +102,21 @@ export function submissionRouter(sub: SubmissionService) {
         const {files} = req.body;
         let user = req.headers['x-user-id'];
 
-        let assignment:string | undefined = assignmentId?.toString()
+        let assignment: string | undefined = assignmentId?.toString()
 
         let createdSub = await sub.createSubmission(files, assignment, user);
 
         return res.status(201).send(createdSub);
     })
 
-    r.put('/:id/grade', requireServiceRole('admin','instructor'), async (req, res) => {
+    r.put('/:id/grade', requireServiceRole('admin', 'instructor'), async (req, res) => {
         const {id} = req.params;
         const {grade} = req.body;
         let user = req.headers['x-user-id'];
 
-        await sub.gradeAssignment(id,grade);
+        await sub.gradeAssignment(id, grade);
 
-        return res.status(200).json({message:'Graded'});
+        return res.status(200).json({message: 'Graded'});
     })
 
 

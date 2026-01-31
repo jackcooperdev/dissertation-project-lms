@@ -4,6 +4,7 @@ import { EmailSender } from "../infrastructure/email/EmailSender.js";
 import { generateVerificationToken } from "../domain/verification.js";
 
 export async function registerUser(
+    name:string,
   email: string,
   password: string,
   emailSender: EmailSender
@@ -17,6 +18,7 @@ export async function registerUser(
   const { token, tokenHash, expiresAt } = generateVerificationToken();
 
   await UserModel.create({
+    name,
     email,
     passwordHash,
     verified: false,

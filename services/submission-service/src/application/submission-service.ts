@@ -15,12 +15,12 @@ export class SubmissionService {
         }
 
         async getStudentSubmission(userId: string | string[] | undefined, assignment: any) {
-            return SubmissionModel.findOne({assignment, student: userId});
+            return SubmissionModel.findOne({assignment, student: userId}).lean();
         }
 
 
         async getSubmissions(assignment:any) {
-            return SubmissionModel.find({assignment})
+            return SubmissionModel.find({assignment}).lean()
         }
 
         async gradeAssignment(sub:any, grade:any) {

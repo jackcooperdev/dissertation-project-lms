@@ -1,10 +1,10 @@
 import express from 'express';
-import {ContentService} from "../application/content-service";
-import {requireInternalService} from "../security/require-gateway";
+import {ContentService} from "../application/content-service.js";
+import {requireInternalService} from "../security/require-gateway.js";
 import morgan from "morgan";
 import {S3Client, PutObjectCommand} from "@aws-sdk/client-s3";
-import {contentRouter} from "./routes";
-import {S3Service} from "../application/s3";
+import {contentRouter} from "./routes.js";
+import {S3Service} from "../application/s3.js";
 import fs from "node:fs";
 
 export function createApp() {

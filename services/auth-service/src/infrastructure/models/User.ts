@@ -8,7 +8,7 @@ const UserSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true },
     verified: { type: Boolean, default: false },
     roles: { type: [String], default: ["student"] },
-
+    name:String,
     verifyTokenHash: { type: String, default: null },
     verifyTokenExpiresAt: { type: Date, default: null },
     tokenVersion: { type: Number, default: 0 },

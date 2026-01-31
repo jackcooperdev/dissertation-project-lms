@@ -30,10 +30,12 @@ export class ModuleService {
                 let foundMod = await ModuleModel.findOne(filter).lean();
 
                 // TODO Reimplement Files
+                // @ts-ignore
+                foundMod.files = [];
 
                 if (!foundMod) throw new Error('NO_MODULE');
 
-                return foundMod;
+                return {found:foundMod};
             } else {
                 let cars = await CategoryModel.find({course: courseId}).select("_id title")
 
@@ -52,7 +54,7 @@ export class ModuleService {
                     out.push(obj);
                 }
 
-                return out;
+                return {cats:out};
 
             }
         } catch (e: any) {

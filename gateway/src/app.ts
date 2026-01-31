@@ -3,8 +3,10 @@ import {createProxyMiddleware} from "http-proxy-middleware";
 import {createAuthMiddleware} from "./middleware/require-auth.js";
 import {requireRole} from "./middleware/require-role.js";
 import {createServiceProxy} from "./proxy.js";
+import cors from "cors";
 import {loadServices} from "./config/services.js"
 import morgan from 'morgan';
+
 export function createGatewayApp(cfg: {
     authServiceUrl: string;
     jwtAccessSecret: string;
@@ -16,6 +18,15 @@ export function createGatewayApp(cfg: {
         jwtAccessSecret: cfg.jwtAccessSecret
     });
     app.use(morgan('dev'))
+
+    app.use(cors({
+        origin: "http://localhost:4200",
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"]
+    }));
+
+
     app.get("/health", (_req, res) => res.status(200).json({ok: true}));
 
     // Public routes
@@ -33,6 +44,8 @@ export function createGatewayApp(cfg: {
             }
         })
     );
+
+
 
     app.use(
         "/api/courses",
@@ -82,6 +95,19 @@ export function createGatewayApp(cfg: {
             target: services.content,
             rewritePrefix: "/api/content",
             serviceName: "content-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
+
+        app.use(
+        "/api/user",
+        requireAuth,
+        requireRole("instructor", "admin"),
+        createServiceProxy({
+            mountPath: "/api/user",
+            target: services.user,
+            rewritePrefix: "/api/user",
+            serviceName: "user-service",
             serviceSecret: process.env.SERVICE_JWT_SECRET!
         })
     );

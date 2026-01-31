@@ -1,39 +1,57 @@
 import {ModuleService} from "../application/module-service.js";
 import {Router} from "express";
 import {requireServiceRole} from "../security/require-role.js";
+import {createInternalClient} from "../infrastructure/internal-client.js";
 
 export function moduleRouter(module: ModuleService) {
     const r = Router();
 
-    r.get('/:course', requireServiceRole('admin','student','instructor'),async (req, res) => {
+    const callContentService = createInternalClient({
+        serviceName: 'content-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
+    r.get('/:course', requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         let courseId = req.params.course;
         let specPage = req.query.specPage;
+        const user = (req as any).user;
+        let out = await module.getModules(courseId, specPage);
 
-        let out = await module.getModules(courseId,specPage);
+        if (specPage) {
+            // @ts-ignore
+            const r = await callContentService(process.env.SVC_COTNENT_URL!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
+            if (!r.ok) {
+                console.log(r)
+                return res.sendStatus(400);
+            }
+            let data = await r.json();
+            // @ts-ignore
+            out.found.files = data.files;
+
+        }
 
         return res.status(200).json(out)
 
     })
 
-     r.post('/', requireServiceRole('admin','instructor'),async (req, res) => {
-            const {title,pageContent,category,course,afterId,beforeId} = req.body;
-            let out = await module.createModule(title,pageContent,category,afterId,beforeId,course);
-            return res.status(201).json(out);
+    r.post('/', requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const {title, pageContent, category, course, afterId, beforeId} = req.body;
+        let out = await module.createModule(title, pageContent, category, afterId, beforeId, course);
+        return res.status(201).json(out);
     })
 
-     r.put('/:id/content', requireServiceRole('admin','instructor'),async (req, res) => {
+    r.put('/:id/content', requireServiceRole('admin', 'instructor'), async (req, res) => {
         const id = req.params.id;
-        let out = await module.updateContent(req.body.pageContent,id);
+        let out = await module.updateContent(req.body.pageContent, id);
         return res.status(200).json(out.foundModule);
 
     })
-     r.post('/category', requireServiceRole('admin','instructor'),async (req, res) => {
-            const {course,title} = req.body;
-            let newCat = await module.createCat(course,title);
+    r.post('/category', requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const {course, title} = req.body;
+        let newCat = await module.createCat(course, title);
 
-            res.status(201).json(newCat)
+        res.status(201).json(newCat)
     })
-
 
 
     return r;

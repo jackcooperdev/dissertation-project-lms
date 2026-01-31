@@ -1,6 +1,6 @@
-import {ContentService} from "../application/content-service";
+import {ContentService} from "../application/content-service.js";
 import {Router} from "express";
-import {requireServiceRole} from "../security/require-role";
+import {requireServiceRole} from "../security/require-role.js";
 import multer from 'multer'
 
 const upload = multer({dest:'uploads/'})
@@ -12,7 +12,17 @@ export function contentRouter(contentService: ContentService) {
 
         let url = await contentService.getContent(id);
 
-        return res.status(200).send(url)
+        return res.status(200).json({url:url})
+    })
+
+    r.get('/locate-files/:course/:module', requireServiceRole('instructor','student'), async (req, res) => {
+        let {course,module} = req.params;
+        return res.status(200).json({files:await contentService.getModuleFiles(course,module)});
+    })
+
+     r.get('/locate-file/:id', requireServiceRole('instructor','student'), async (req, res) => {
+        let {id} = req.params;
+        return res.status(200).json({file:await contentService.findFile(id)});
     })
 
     r.post('/submission', requireServiceRole('student'),upload.single('content'), async (req, res) => {
@@ -21,15 +31,14 @@ export function contentRouter(contentService: ContentService) {
             return res.sendStatus(404);
         }
 
-        const uploadFile = await contentService.handleContentUpload(course,'submission',null,assignment,req.file,req.headers['x-user-id']);
-
-        console.log(uploadFile);
+        const {url,path,meta} = await contentService.handleContentUpload(course,'submission',null,assignment,req.file,req.headers['x-user-id']);
 
 
 
 
 
-        return res.sendStatus(200);
+
+        return res.status(200).json({url:url,path:path,meta:meta});
     })
 
         r.post('/course', requireServiceRole('instructor'),upload.single('content'), async (req, res) => {

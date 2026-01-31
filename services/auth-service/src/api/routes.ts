@@ -13,13 +13,13 @@ export function authRouter(auth: AuthService) {
     const emailSender = new SmtpEmailSender();
 
     r.post("/register", async (req, res) => {
-        const {email, password} = req.body ?? {};
+        const {email, password,name} = req.body ?? {};
         if (!email || !password) {
             return res.status(400).json({message: "Invalid request"});
         }
 
         try {
-            const result = await registerUser(email, password, emailSender);
+            const result = await registerUser(name,email, password, emailSender);
 
             // TEST MODE ONLY
             if (auth.exposeVerifyToken) {
@@ -72,7 +72,11 @@ export function authRouter(auth: AuthService) {
         passport.authenticate("local", {session: false}),
         async (req: any, res) => {
             const tokens = await auth.issueTokens(req.user);
-            return res.status(200).json(tokens);
+            return res.status(200).json({
+                access_token:tokens.accessToken,
+                refresh_token:tokens.refreshToken,
+                expires_in:3600
+            });
         }
     );
 

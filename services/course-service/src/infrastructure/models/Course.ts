@@ -10,7 +10,7 @@ const CourseSchema = new mongoose.Schema(
     hideFromGlobal: { type: Boolean, default: false },
     joinFromCode: { type: Boolean, default: false },
     joinCode: { type: String, required: false },
-
+       internalIdent: {type: String, unique:true, required: true },
     students: [{ type: mongoose.Schema.Types.ObjectId }],
 
 },

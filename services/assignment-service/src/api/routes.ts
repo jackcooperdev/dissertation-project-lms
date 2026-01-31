@@ -16,6 +16,7 @@ export function assignmentRouter(assignment: AssignmentService) {
         serviceSecret: process.env.SERVICE_JWT_SECRET!
     })
 
+
     r.get('/', requireServiceRole('admin', 'instructor', 'student'), async (req, res) => {
         const user = (req as any).user;
         let role = user.roles[0];
@@ -40,13 +41,13 @@ export function assignmentRouter(assignment: AssignmentService) {
                 }
             }
 
-            return res.status(200).json(allAssignments);
+            return res.status(200).json({assignments: allAssignments});
             // Grab all
         } else if (req.query.assignmentId) {
             let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString());
 
 
-            return res.status(200).json(assignmentInd);
+            return res.status(200).json({assignment:assignmentInd});
             // Grab Spec
         }
 
@@ -86,7 +87,7 @@ export function assignmentRouter(assignment: AssignmentService) {
 
         await assignment.updateAssignmentData(id,pageContent);
 
-        res.sendStatus(200);
+        res.status(200).json({message:'updated'});
     })
 
 

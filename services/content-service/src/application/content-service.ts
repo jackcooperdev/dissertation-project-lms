@@ -1,9 +1,18 @@
 import * as mongoose from "mongoose";
-import {FileModel} from "../domain/models/File";
-import {S3Service} from "./s3";
+import {FileModel} from "../domain/models/File.js";
+import {S3Service} from "./s3.js";
 
 export class ContentService {
     constructor(private s3: S3Service){}
+
+    async getModuleFiles(course:any,module:any) {
+        return FileModel.find({course,module});
+    }
+
+    async findFile(id:any) {
+        return FileModel.findOne({_id:id})
+    }
+
     async handleContentUpload(course:any,type:any,module:any,assignment:any,file:any,userId:any) {
         if (!file) {
             throw new Error('No file uploaded');
@@ -48,8 +57,8 @@ export class ContentService {
 
         await entryData.save();
         await this.s3.uploadFile(key,file.path,file);
-
-        return await this.s3.generateURL(key);
+        return {url:await this.s3.generateURL(key), path:`${this.s3.NODE_ENV}/${key}`, meta:entryData}
+        //return await this.s3.generateURL(key);
     }
 
     async getContent(id:any) {
