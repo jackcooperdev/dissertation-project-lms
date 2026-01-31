@@ -4,7 +4,7 @@ import {createAuthMiddleware} from "./middleware/require-auth.js";
 import {requireRole} from "./middleware/require-role.js";
 import {createServiceProxy} from "./proxy.js";
 import {loadServices} from "./config/services.js"
-
+import morgan from 'morgan';
 export function createGatewayApp(cfg: {
     authServiceUrl: string;
     jwtAccessSecret: string;
@@ -15,7 +15,7 @@ export function createGatewayApp(cfg: {
     const requireAuth = createAuthMiddleware({
         jwtAccessSecret: cfg.jwtAccessSecret
     });
-
+    app.use(morgan('dev'))
     app.get("/health", (_req, res) => res.status(200).json({ok: true}));
 
     // Public routes
@@ -69,6 +69,19 @@ export function createGatewayApp(cfg: {
             target: services.submission,
             rewritePrefix: "/api/submission",
             serviceName: "submission-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
+
+    app.use(
+        "/api/content",
+        requireAuth,
+        //requireRole("instructor", "admin"),
+        createServiceProxy({
+            mountPath: "/api/content",
+            target: services.content,
+            rewritePrefix: "/api/content",
+            serviceName: "content-service",
             serviceSecret: process.env.SERVICE_JWT_SECRET!
         })
     );
