@@ -1,6 +1,4 @@
 packages:
+  - "frontend"
+  - "gateway"
   - "services/*"
-  - "packages/*"
-onlyBuiltDependencies:
-  - esbuild
-  - '@tailwindcss/oxide'

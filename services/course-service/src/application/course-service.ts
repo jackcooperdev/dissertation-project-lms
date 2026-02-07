@@ -1,0 +1,161 @@
+import mongoose from "mongoose";
+import {CourseModel} from "../infrastructure/models/Course.js";
+import {ModuleModel} from "../infrastructure/models/Module.js";
+
+const DEFAULT_WELCOME_PAGE =
+    'IyBXZWxjb21lIHRvIENTQzAwMDEKClRoaXMgaXMgKipNYXJrZG93bioqIGNvbnRlbnQuCgpUaGlzIGlzIGEgZHVtbXkgd2VsY29tZSBwYWdlIHBsZWFzZSBlZGl0IGZvciB5b3VyIGNvdXJzZQ=='
+
+export class CourseService {
+
+    generateRandomCode(length: number = 4) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * chars.length);
+            result += chars[randomIndex];
+        }
+
+        return result;
+    }
+
+    async test() {
+        return {'hello': 'world'}
+    }
+
+    async createCourse(title: string, description: string, courseCode: any, userID: any) {
+        const joinCode = this.generateRandomCode(6);
+        const internalIdent = this.generateRandomCode(5);
+        const cId = new mongoose.Types.ObjectId();
+
+        const newCourse = new CourseModel({
+            _id: cId,
+            title,
+            description,
+            courseCode,
+            joinCode,
+            internalIdent,
+            owner: userID,
+            hideFromGlobal: false,
+            joinFromCode: true
+        });
+
+        await newCourse.save();
+
+        const defaultPage = new ModuleModel({
+            title: 'MAIN_PAGE',
+            pageContent: DEFAULT_WELCOME_PAGE,
+            course: cId,
+            locked: true
+        })
+
+        await defaultPage.save();
+
+        return {course: newCourse}
+
+
+    }
+
+    async getCourses(type: any, userId: any,id:any) {
+        const courseGetTypes: any = {
+            all: {hideFromGlobal: false},
+            spec: {_id:id},
+            assigned: {
+                $or: [
+                    {owner: userId},
+                    {instructors: userId},
+                    {students: userId}
+                ]
+            }
+        }
+
+        if (!courseGetTypes[type]) {
+            throw new Error('INVALID_TYPE')
+        }
+
+        const courses = await CourseModel.find(courseGetTypes[type])
+        return {courses}
+    }
+
+    async editCourse(courseID: any, title: string, description: string, courseCode: any, userID: any) {
+        try {
+
+            const course = await CourseModel.findOne({_id: courseID})
+
+            if (!course) {
+
+                throw new Error('NO_COURSE');
+            }
+
+            if (String(course.owner) !== String(userID)) {
+                throw new Error('NO_PERMISSION');
+            }
+
+            if (title !== undefined) course.title = title;
+            if (description !== undefined) course.description = description;
+            if (courseCode !== undefined) course.courseCode = courseCode;
+
+            await course.save();
+
+            return {course}
+
+        } catch (e: any) {
+            throw new Error(e.message);
+        }
+    }
+
+    async deleteCourse(courseID: any, userID: any) {
+        try {
+            const course = await CourseModel.findOne({_id: courseID})
+
+            if (!course) {
+
+                throw new Error('NO_COURSE');
+            }
+
+            if (String(course.owner) !== String(userID)) {
+                throw new Error('NO_PERMISSION');
+            }
+
+
+            await course.deleteOne();
+
+            return {courseID}
+
+        } catch (e: any) {
+            throw new Error(e.message);
+        }
+    }
+
+    async joinCourseByCode(code: any, userID: any,role: any) {
+        try {
+            const course = await CourseModel.findOne({joinCode: code})
+
+            if (!course) {
+                throw new Error('NO_COURSE');
+            }
+
+            if (String(course.owner) === String(userID)) {
+                console.log('NO_COURSE');
+                throw new Error('NO_PERMISSION');
+            }
+            if (role === 'admin' || role === 'instructor') {
+                if (!course.instructors.includes(userID)) {
+                    console.log('heere')
+                    course.instructors.push(userID);
+                    await course.save();
+                }
+            } else {
+                if (!course.students.includes(userID)) {
+                    course.students.push(userID);
+                    await course.save();
+                }
+            }
+            return {}
+
+        } catch (e: any) {
+            throw new Error(e.message);
+        }
+    }
+
+}
+

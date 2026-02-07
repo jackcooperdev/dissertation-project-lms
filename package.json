@@ -1,23 +1,23 @@
 {
   "name": "csc3002-lms",
   "version": "1.0.0",
-  "private": true,
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev:proxy": "pnpm --filter reverse_proxy dev",
-    "dev:auth": "pnpm --filter auth dev",
-    "dev:course": "pnpm --filter course dev",
-    "dev:content": "pnpm --filter content dev",
-    "dev:course-content": "pnpm --filter course-content dev",
-    "encrypt:env": "dotenvx encrypt -f packages/config/.env.development",
-    "decrypt:env": "dotenvx decrypt -f packages/config/.env.development"
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build",
+    "coverage": "pnpm -r run coverage"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/jackcooperdev/csc3002-lms.git"
-  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.28.2",
+  "private": true,
   "devDependencies": {
-    "@vitest/coverage-v8": "4.0.17"
+    "istanbul-merge": "^2.0.0",
+    "nyc": "^17.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
   }
 }
