@@ -1,0 +1,60 @@
+<div class="auth-container">
+  <mat-card appearance="outlined" class="auth-card">
+    <h1 class="title">Sign In</h1>
+
+    <form (ngSubmit)="submit()" autocomplete="off">
+      @if (error) {
+        <mat-error class="form-error">
+          {{ error }}
+        </mat-error>
+      }
+      <br>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input
+          (blur)="updateErrorMessage()"
+          [formControl]="email"
+          matInput
+          placeholder="mail@example.com"
+          required
+        />
+        @if (email.invalid) {
+          <mat-error>{{ errorMessage() }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          (blur)="updatePassMessage()"
+          [formControl]="pass"
+          matInput
+          required
+          type="password"
+        />
+        @if (pass.invalid) {
+          <mat-error>{{ passErrorMessage() }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        class="full-width sign-in-btn"
+        color="primary"
+        mat-flat-button
+        type="submit"
+      >
+        Sign In
+      </button>
+
+      <button
+        class="full-width sign-in-btn"
+        mat-stroked-button
+        routerLink="/register"
+        type="button"
+      >
+        Don't have an account?
+      </button>
+    </form>
+
+  </mat-card>
+</div>

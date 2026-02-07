@@ -1,0 +1,57 @@
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px;
+}
+
+/* Logo */
+.logo {
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Spacing */
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Avatar trigger button */
+.avatar-button {
+  all: unset;                    /* removes button quirks */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.avatar-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Avatar image */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  object-fit: cover;
+  display: block;
+}
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}

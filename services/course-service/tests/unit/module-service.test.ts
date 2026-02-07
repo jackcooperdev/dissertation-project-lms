@@ -19,6 +19,7 @@ describe("ModuleService (unit)", () => {
       _id: new mongoose.Types.ObjectId(),
       title: "Test Course",
       description: "Desc",
+      internalIdent:'INTERNAL',
       courseCode: "MOD1",
       joinCode: "JOIN01",
       owner: new mongoose.Types.ObjectId(),
@@ -82,9 +83,8 @@ describe("ModuleService (unit)", () => {
     });
 
     const res = await service.getModules(courseId, "main");
-
     // @ts-ignore
-    expect(res._id.toString()).toBe(main._id.toString());
+    expect(res.found._id.toString()).toBe(main._id.toString());
   });
 
   it("updateContent updates module content", async () => {

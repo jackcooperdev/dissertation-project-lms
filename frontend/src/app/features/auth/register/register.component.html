@@ -1,0 +1,104 @@
+<div class="auth-container">
+  <mat-card appearance="outlined" class="auth-card">
+    <h1 class="title">Create Account</h1>
+
+    <form (ngSubmit)="submit()" autocomplete="off">
+
+      @if (error) {
+        <mat-error class="form-error">
+          {{ error }}
+        </mat-error>
+      }
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input
+          [formControl]="name"
+          matInput
+          placeholder="Ryan Reynolds"
+          required
+        />
+
+        @if (email.hasError('required') && email.touched) {
+          <mat-error>name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input
+          [formControl]="email"
+          matInput
+          placeholder="mail@example.com"
+          required
+          type="email"
+        />
+
+        @if (email.hasError('required') && email.touched) {
+          <mat-error>Email is required</mat-error>
+        }
+
+        @if (email.hasError('email') && email.touched) {
+          <mat-error>Enter a valid email address</mat-error>
+        }
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          [formControl]="password"
+          matInput
+          required
+          type="password"
+        />
+
+        @if (password.hasError('required') && password.touched) {
+          <mat-error>Password is required</mat-error>
+        }
+
+        @if (password.hasError('minlength') && password.touched) {
+          <mat-error>Password must be at least 8 characters</mat-error>
+        }
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirm Password</mat-label>
+        <input
+          [formControl]="confirmPassword"
+          matInput
+          required
+          type="password"
+        />
+        @if (confirmPassword.invalid && confirmPassword.touched) {
+          <mat-error>{{ confirmPasswordErrorMessage() }}</mat-error>
+        }
+      </mat-form-field>
+
+      @if (passwordMismatch) {
+        <mat-error class="form-error">
+          Passwords do not match
+        </mat-error>
+      }
+      <br>
+      <button
+        class="full-width sign-in-btn"
+        color="primary"
+        mat-flat-button
+        type="submit"
+      >
+        Register
+      </button>
+
+      <button
+        class="full-width sign-in-btn"
+        mat-stroked-button
+        routerLink="/login"
+        type="button"
+      >
+        Already have an account?
+      </button>
+
+    </form>
+  </mat-card>
+</div>

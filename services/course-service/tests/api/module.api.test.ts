@@ -30,6 +30,7 @@ describe("Module API", () => {
       _id: new mongoose.Types.ObjectId(),
       title: "API Course",
       description: "Desc",
+      internalIdent: "INTERNAL",
       courseCode: "API1",
       joinCode: "JOIN99",
       owner: userId,
@@ -100,7 +101,8 @@ describe("Module API", () => {
       .set(auth());
 
     expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
+    console.log(res.body)
+    expect(Array.isArray(res.body.cats)).toBe(true);
   });
 
   it("blocks student from creating module", async () => {

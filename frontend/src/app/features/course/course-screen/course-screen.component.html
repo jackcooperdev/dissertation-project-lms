@@ -1,0 +1,28 @@
+<mat-tab-group [selectedIndex]="selectedIndex" (selectedIndexChange)="onTabChange($event)">
+  <mat-tab label="Main Page">
+    <div class="tab-content">
+      <ng-template matTabContent>
+            <br>
+        <app-module-display></app-module-display>
+      </ng-template>
+
+    </div>
+  </mat-tab>
+  <mat-tab label="Modules">
+    <div class="tab-content">
+      <ng-template matTabContent class="tab-content">
+            <br>
+        <app-module-list></app-module-list>
+      </ng-template>
+    </div>
+
+  </mat-tab>
+  <mat-tab label="Assignments">
+    <div class="tab-content">
+      <ng-template matTabContent class="tab-content">
+        <br>
+        <app-assignment-list></app-assignment-list>
+      </ng-template>
+    </div>
+  </mat-tab>
+</mat-tab-group>

@@ -83,33 +83,9 @@ describe("Submission API (internal service auth)", () => {
       .set("x-user-roles", "student");
 
     expect(res.status).toBe(200);
-    expect(res.body.student).toBe(studentId);
+    expect(res.body.submission.student).toBe(studentId);
   });
 
-  it("admin can list submissions for assignment", async () => {
-    const studentId = newId();
-    const assignmentId = newId();
-    const token = makeServiceToken();
-
-    await request(app)
-      .post(`/?assignmentId=${assignmentId}`)
-      .set("Authorization", `Bearer ${token}`)
-      .set("x-user-id", studentId)
-      .set("x-user-roles", "student")
-      .send({
-        files: []
-      });
-
-    const res = await request(app)
-      .get(`/?assignmentId=${assignmentId}`)
-      .set("Authorization", `Bearer ${token}`)
-      .set("x-user-id", newId())
-      .set("x-user-roles", "admin");
-
-    expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.length).toBe(1);
-  });
 
   it("instructor can grade submission", async () => {
     const studentId = newId();

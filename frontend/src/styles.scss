@@ -1,1 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f4f2f7;
+}
+:root {
+  --app-background: var(--md-sys-color-surface-container-low, #f3f1f4);
+}
+
+.app-background {
+  background-color: var(--app-background);
+  flex: 1;              /* 👈 fills remaining space */
+  overflow: auto;       /* scroll only if content overflows */
+}

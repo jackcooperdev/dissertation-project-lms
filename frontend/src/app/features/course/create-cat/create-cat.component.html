@@ -1,0 +1,33 @@
+@if (!data.isMod) {
+  <h2 mat-dialog-title>Create Category</h2>
+} @else {
+  <h2 mat-dialog-title>Create Mod</h2>
+}
+
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Name</mat-label>
+    <input matInput [formControl]="name" />
+    <mat-error *ngIf="name.invalid">Name is required</mat-error>
+  </mat-form-field>
+  @if (data.isMod) {
+     <mat-form-field appearance="outline"  style="width: 100%">
+    <mat-label>Type</mat-label>
+    <mat-select [formControl]="select">
+      <mat-option *ngFor="let opt of data.cats" [value]="opt._id">
+        {{ opt.title }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  }
+
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="submit()" [disabled]="name.invalid">
+    OK
+  </button>
+</mat-dialog-actions>

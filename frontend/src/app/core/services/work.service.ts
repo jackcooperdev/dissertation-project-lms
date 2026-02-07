@@ -1,0 +1,151 @@
+import {Injectable} from '@angular/core';
+import {map, Observable, Subject, throwError} from 'rxjs';
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import {Router} from '@angular/router';
+import {StorageService} from './storage.service';
+import {catchError, tap} from 'rxjs/operators';
+
+export interface AssignmentCreateRequest {
+  title: string;
+  description: string;
+  course: string;
+  dueDate: Date;
+  unlockDate: Date;
+
+}
+
+export interface AssignmentSubmissionResponse {
+  submission: any;
+  submissions: any[];
+  course: any;
+  assignment: any;
+}
+
+
+export interface AssignmentUpdateResponse {
+  message: string;
+  data: object;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+
+export class WorkService {
+
+  private api = 'http://localhost:8080/api/assignment';
+  private assignments: any[] = [];
+  private assignUpdated = new Subject<{ assignments: any[] }>();
+
+  constructor(private http: HttpClient) {
+  }
+
+  getAssignmentList(course: string) {
+    this.http.get<{ assignments: any }>(`http://localhost:8080/api/assignment?courseId=${course}`)
+      .subscribe(test => {
+        console.log(test);
+        this.assignments = test.assignments;
+        this.assignUpdated.next({assignments: this.assignments});
+      })
+  }
+
+  getAssignUpdateListener() {
+    return this.assignUpdated.asObservable();
+  }
+
+  getAssignment(courseId: string, assignmentId: string) {
+    return this.http.get<{ assignment: any }>(
+      `http://localhost:8080/api/assignment?assignmentId=${assignmentId}`
+    ).pipe(
+      map((res: { assignment: any; }) => res.assignment)
+    );
+  }
+
+  getFileURL(fileID: string) {
+    return this.http.get<{ url: any }>(
+      `http://localhost:8080/api/content/${fileID}`
+    ).pipe(
+      map((res: { url: any; }) => res.url)
+    );
+  }
+
+  updateContent(body: any, id: any): Observable<any> {
+    console.log('sending')
+    return this.http.put<any>(`${this.api}/${id}/content`, body).pipe(
+      tap(res => {
+        console.log(res)
+
+      }),
+      catchError((error: HttpErrorResponse) => {
+        console.log(error)
+        let message = 'Update Failed';
+
+        if (error.status === 401) {
+          message = 'Incorrect email or password';
+        } else if (error.status === 0) {
+          message = 'Unable to reach server';
+        } else if (error.error?.message) {
+          message = error.error.message;
+        }
+
+        return throwError(() => new Error(message));
+      })
+    );
+  }
+
+  sendSubmission(files: any, courseId: string, assignmentId: string) {
+    let data = {
+      files: files,
+    }
+
+    return this.http.post<{
+      message: any
+    }>(`http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`, data);
+  }
+
+  gradeSubmission(subId: string | undefined, grade: number) {
+    let data = {
+      grade: grade,
+    }
+
+    return this.http.put<{
+      message: any
+    }>(`http://localhost:8080/api/submission/${subId}/grade`, data);
+  }
+
+  getSubmission(courseId: string, assignmentId: string, userRole: string | null) {
+    if (userRole === 'instructor') {
+          return this.http.get<AssignmentSubmissionResponse>(
+      `http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`
+    )
+    } else {
+       return this.http.get<AssignmentSubmissionResponse>(
+      `http://localhost:8080/api/submission/self?courseId=${courseId}&assignmentId=${assignmentId}`
+    )
+    }
+
+  }
+
+
+  createAssignment(body: AssignmentCreateRequest): Observable<AssignmentUpdateResponse> {
+    return this.http.post<AssignmentUpdateResponse>(`${this.api}`, body).pipe(
+      tap(res => {
+        console.log(res)
+      }),
+      catchError((error: HttpErrorResponse) => {
+        console.log(error)
+        let message = 'Creation Failed';
+
+        if (error.status === 401) {
+          message = 'Incorrect email or password';
+        } else if (error.status === 0) {
+          message = 'Unable to reach server';
+        } else if (error.error?.message) {
+          message = error.error.message;
+        }
+
+        return throwError(() => new Error(message));
+      })
+    )
+  }
+}

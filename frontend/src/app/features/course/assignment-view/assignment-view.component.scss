@@ -1,0 +1,490 @@
+.assignment-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+.main {
+  max-width: 900px;
+}
+
+.title {
+  margin-bottom: 8px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 16px;
+}
+
+.instructions {
+  margin-top: 16px;
+  font-size: 1rem;
+}
+
+.sidebar mat-card {
+  padding:  10px;
+  position: sticky;
+  top: 24px;
+}
+
+.status.success {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.submitted-at {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.comments {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.drop-zone {
+  border: 2px dashed #cfd8dc;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.drop-zone:hover {
+  border-color: #1976d2;
+}
+
+mat-icon {
+  font-size: 40px;
+  color: #1976d2;
+  margin-bottom: 8px;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.size {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+mat-progress-bar {
+  margin-top: 16px;
+}
+.drop-zone {
+  border: 2px dashed #cfd8dc;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.drop-zone.dragging {
+  border-color: #1976d2;
+  background: rgba(25, 118, 210, 0.05);
+}
+.file-list {
+  margin-top: 16px;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.info .name {
+  font-weight: 500;
+}
+
+.info .size {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+mat-progress-bar {
+  grid-column: 1 / -1;
+}
+/* Drop-zone icon */
+.drop-zone mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+/* File list icon */
+.file-row mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+.status.success {
+  color: #2e7d32;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.status.error {
+  color: #d32f2f;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.markdown-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.preview {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background: #fff;
+  overflow-y: auto;
+}
+.assignment-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+.main {
+  max-width: 900px;
+}
+
+.title {
+  margin-bottom: 8px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 16px;
+}
+
+.instructions {
+  margin-top: 16px;
+  font-size: 1rem;
+}
+
+.sidebar mat-card {
+  padding:  10px;
+  position: sticky;
+  top: 24px;
+}
+
+.status.success {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.submitted-at {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+.comments {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.drop-zone {
+  border: 2px dashed #cfd8dc;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.drop-zone:hover {
+  border-color: #1976d2;
+}
+
+/*mat-icon {
+  font-size: 40px;
+  color: #1976d2;
+  margin-bottom: 8px;
+}*/
+
+.file-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.size {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+mat-progress-bar {
+  margin-top: 16px;
+}
+.drop-zone {
+  border: 2px dashed #cfd8dc;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.drop-zone.dragging {
+  border-color: #1976d2;
+  background: rgba(25, 118, 210, 0.05);
+}
+.file-list {
+  margin-top: 16px;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.info .name {
+  font-weight: 500;
+}
+
+.info .size {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+mat-progress-bar {
+  grid-column: 1 / -1;
+}
+/* Drop-zone icon */
+.drop-zone mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+/* File list icon */
+.file-row mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+.status.success {
+  color: #2e7d32;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.status.error {
+  color: #d32f2f;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+/* Wrapper */
+.table-wrapper {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px;
+  overflow-x: auto;
+}
+
+/* Table base */
+.submissions-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Header */
+.submissions-table th.mat-header-cell {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #475569; /* slate-600 */
+  background-color: #f8fafc; /* slate-50 */
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Rows */
+.submissions-table tr.mat-row {
+  transition: background-color 0.15s ease;
+}
+
+.submissions-table tr.mat-row:hover {
+  background-color: #f1f5f9; /* subtle hover */
+}
+
+/* Cells */
+.submissions-table td.mat-cell {
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: #1f2937; /* slate-800 */
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+/* Student name emphasis */
+.submissions-table td.mat-cell:first-child {
+  font-weight: 500;
+}
+
+/* Files column */
+.submissions-table td.mat-cell a[mat-button] {
+  margin-right: 8px;
+  margin-bottom: 4px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  background-color: rgba(59, 130, 246, 0.08); /* blue-500 @ 8% */
+}
+
+.submissions-table td.mat-cell a[mat-button]:hover {
+  background-color: rgba(59, 130, 246, 0.15);
+}
+
+/* Empty files state */
+.muted {
+  color: #94a3b8; /* slate-400 */
+  font-style: italic;
+}
+
+/* Responsive tightening */
+@media (max-width: 768px) {
+  .submissions-table th.mat-header-cell,
+  .submissions-table td.mat-cell {
+    padding: 10px 12px;
+  }
+
+  .submissions-table td.mat-cell a[mat-button] {
+    display: block;
+    width: fit-content;
+  }
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badge.submitted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status.submitted {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status.not-submitted {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.grade {
+  font-weight: 600;
+}
+
+.pending {
+  color: #92400e;
+  font-weight: 500;
+}
+
+.muted {
+  color: #94a3b8;
+  font-style: italic;
+}
+.submissions-table {
+  width: 100%;
+}
+
+.file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.file-link {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+.file-link:hover {
+  background-color: rgba(59, 130, 246, 0.15);
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status.submitted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.not-submitted {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.muted {
+  color: #94a3b8;
+  font-style: italic;
+}
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background-color: #f1f5f9;
+}
+.grade.editable {
+  font-weight: 600;
+  text-decoration: underline dotted;
+}

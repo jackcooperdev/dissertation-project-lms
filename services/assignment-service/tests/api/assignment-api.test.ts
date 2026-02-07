@@ -110,7 +110,8 @@ describe("Assignment API (internal service auth)", () => {
       .set("x-user-roles", "student");
 
     expect(res.status).toBe(200);
-    expect(Array.isArray(res.body)).toBe(true);
+    console.log(res.body)
+    expect(Array.isArray(res.body.assignments)).toBe(true);
   });
 
   it("can fetch single assignment", async () => {
@@ -145,7 +146,7 @@ describe("Assignment API (internal service auth)", () => {
       .set("x-user-roles", "student");
 
     expect(res.status).toBe(200);
-    expect(res.body._id).toBe(id);
+    expect(res.body.assignment._id).toBe(id);
   });
 
   it("instructor can update assignment content", async () => {

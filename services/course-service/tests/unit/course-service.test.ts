@@ -40,7 +40,7 @@ describe("CourseService (unit)", () => {
   });
 
   it("getCourses(all) returns public courses", async () => {
-    const res = await service.getCourses("all", userId);
+    const res = await service.getCourses("all", userId, null);
     expect(res.courses.length).toBeGreaterThan(0);
   });
 
