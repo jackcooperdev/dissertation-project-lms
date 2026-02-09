@@ -3,6 +3,7 @@ import { initPassport } from "../infrastructure/passport/index.js";
 import { authRouter } from "./routes.js";
 import { AuthService } from "../application/auth-service.js";
 import { TokenService } from "../application/token-service.js";
+import morgan from "morgan";
 
 export function createApp(cfg: {
   jwtAccessSecret: string;
@@ -21,7 +22,7 @@ export function createApp(cfg: {
     tokenService,
     cfg.exposeVerifyToken
   );
-
+  app.use(morgan('dev'))
   app.use("/", authRouter(authService));
 
   app.get("/health", (_req, res) => res.json({ ok: true }));

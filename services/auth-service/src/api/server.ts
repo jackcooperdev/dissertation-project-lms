@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { createApp } from "./app.js";
+import * as morgan from "morgan";
 
 dotenv.config();
 

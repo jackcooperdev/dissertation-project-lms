@@ -35,7 +35,7 @@ export function requireInternalService(cfg: {
 
       next();
     } catch (e) {
-      return res.status(401).json({ message: "Invalid service token" });
+      return res.status(401).json({ message: "Invalid service token f" });
     }
   };
 }

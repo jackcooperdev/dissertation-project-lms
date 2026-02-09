@@ -46,7 +46,6 @@ export function createGatewayApp(cfg: {
     );
 
 
-
     app.use(
         "/api/courses",
         requireAuth,
@@ -99,7 +98,7 @@ export function createGatewayApp(cfg: {
         })
     );
 
-        app.use(
+    app.use(
         "/api/user",
         requireAuth,
         requireRole("instructor", "admin"),
@@ -108,6 +107,17 @@ export function createGatewayApp(cfg: {
             target: services.user,
             rewritePrefix: "/api/user",
             serviceName: "user-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
+    app.use(
+        "/api/translate",
+        requireAuth,
+        createServiceProxy({
+            mountPath: "/api/translate",
+            target: services.local,
+            rewritePrefix: "/api/translate",
+            serviceName: "localization-service",
             serviceSecret: process.env.SERVICE_JWT_SECRET!
         })
     );
