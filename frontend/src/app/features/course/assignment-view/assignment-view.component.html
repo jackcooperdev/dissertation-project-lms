@@ -18,12 +18,12 @@
       [disabled]="!saveUnlocked"
       mat-flat-button
       type="button">
-      Save Changes
+      {{ 'GENERIC.SAVE_CHANGE' | translate }}
     </button>
   </div>
   <br>
 
-  <h1>Student Submissions</h1>
+  <h1>{{ 'SUBMISSIONS.STUDENT' | translate }}</h1>
   <div class="table-wrapper">
     <table mat-table [dataSource]="dataSource" class="submissions-table">
 
@@ -138,8 +138,8 @@
       <h1 class="title">{{ assignmentData.title }}</h1>
 
       <div class="meta">
-        <span><strong>Due</strong> {{ assignmentData.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</span>
-        <span><strong>Points</strong> {{ assignmentData.maxMarks || 100}}</span>
+        <span><strong>{{ 'GENERIC.DUE' | translate }}</strong> {{ assignmentData.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</span>
+        <span><strong>{{ 'GENERIC.MARKS' | translate }}</strong> {{ assignmentData.maxMarks || 100}}</span>
       </div>
 
       <mat-divider></mat-divider>
@@ -151,7 +151,7 @@
     @if (submissionData !== null) {
       <aside class="sidebar">
         <mat-card>
-          <mat-card-title>Submission</mat-card-title>
+          <mat-card-title>{{ 'SUBMISSIONS.SUBMISSION' | translate }}</mat-card-title>
 
           <mat-card-content>
             <p class="submitted-at">
@@ -159,18 +159,18 @@
             </p>
             @if (submissionData.graded) {
               <p class="grade">
-                <strong>Grade:</strong>
+                <strong>{{ 'GENERIC.GRADE' | translate }}:</strong>
                 {{ submissionData.grade }} / {{ assignmentData.maxMarks || 100 }}
               </p>
             } @else {
               <p class="grade">
                 <strong>Grade:</strong>
-                Not graded yet
+                {{ 'SUBMISSIONS.NO_GRADE' | translate }}
               </p>
             }
             @for (file of fileList; track file._id) {
               <a color="primary" [href]="file.key" target="_blank" rel="noopener noreferrer"
-                 mat-button>Download {{ file.friendlyName }}</a>
+                 mat-button>{{ 'FILE.DOWNLOAD' | translate }} {{ file.friendlyName }}</a>
             }
 
           </mat-card-content>
@@ -191,8 +191,8 @@
       <mat-icon>upload_file</mat-icon>
 
       <p>
-        Drag & drop PDF files here<br/>
-        or
+        {{ 'FILE.DRAG_DROP' | translate }}<br/>
+        {{ 'GENERIC.OR' | translate }}
       </p>
 
       <button
@@ -200,7 +200,7 @@
         color="primary"
         mat-stroked-button
       >
-        Browse files
+        {{ 'FILE.BROWSE' | translate }}
       </button>
 
       <input
@@ -222,12 +222,12 @@
           </div>
           @if (f.success) {
             <div class="status success">
-              ✔ Uploaded
+              ✔ {{ 'FILE.UPLOADED' | translate }}
             </div>
           }
           @if (f.error) {
             <div class="status error">
-              ✖ Failed
+              ✖ {{ 'FILE.FAILED' | translate }}
             </div>
           }
         </div>
@@ -256,7 +256,7 @@
       color="primary"
       mat-raised-button
     >
-      Upload {{ files.length }} file(s)
+      {{ 'FILE.UPLOAD' | translate }} {{ files.length }} {{ 'FILE.FILE' | translate }}({{ 'FILE.FILE_MULTIPLE' | translate }})
     </button>
     @if (files.length !== 0) {
       <button
@@ -264,7 +264,7 @@
         color="primary"
         mat-raised-button
       >
-        Submit Assignment
+       {{ 'ASSIGNMENT.SUBMIT' | translate }}
       </button>
     }
 

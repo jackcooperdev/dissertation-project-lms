@@ -3,6 +3,7 @@ import {AuthService} from '../../core/services/auth.service';
 import {Router} from '@angular/router';
 import {jwtDecode} from "jwt-decode";
 import {Subject, takeUntil} from 'rxjs';
+import {TranslateService} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-header',
@@ -20,7 +21,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   token: string | null = '';
   avatarUrl = '';
 
-  constructor(private auth: AuthService, private router: Router) {
+  constructor(private auth: AuthService, private router: Router, private translate: TranslateService) {
   }
 
   ngOnInit() {
@@ -42,6 +43,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+  setLang(lang: string) {
+  this.translate.use(lang);
+  localStorage.setItem('lang', lang);
+}
+
 
   logout() {
     this.auth.logout();

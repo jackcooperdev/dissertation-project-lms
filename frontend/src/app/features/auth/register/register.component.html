@@ -1,6 +1,6 @@
 <div class="auth-container">
   <mat-card appearance="outlined" class="auth-card">
-    <h1 class="title">Create Account</h1>
+    <h1 class="title">{{ 'AUTH.CREATE' | translate }}</h1>
 
     <form (ngSubmit)="submit()" autocomplete="off">
 
@@ -10,7 +10,7 @@
         </mat-error>
       }
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Name</mat-label>
+        <mat-label>{{ 'AUTH.NAME' | translate }}</mat-label>
         <input
           [formControl]="name"
           matInput
@@ -19,12 +19,12 @@
         />
 
         @if (email.hasError('required') && email.touched) {
-          <mat-error>name is required</mat-error>
+          <mat-error>{{ 'AUTH.NAME_REQ' | translate }}</mat-error>
         }
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Email</mat-label>
+        <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
         <input
           [formControl]="email"
           matInput
@@ -34,17 +34,17 @@
         />
 
         @if (email.hasError('required') && email.touched) {
-          <mat-error>Email is required</mat-error>
+          <mat-error>{{ 'AUTH.EMAIL_REQ' | translate }}</mat-error>
         }
 
         @if (email.hasError('email') && email.touched) {
-          <mat-error>Enter a valid email address</mat-error>
+          <mat-error>{{ 'AUTH.VALID_EMAIL' | translate }}</mat-error>
         }
       </mat-form-field>
 
 
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Password</mat-label>
+        <mat-label>{{ 'AUTH.PASSWORD' | translate }}</mat-label>
         <input
           [formControl]="password"
           matInput
@@ -53,17 +53,17 @@
         />
 
         @if (password.hasError('required') && password.touched) {
-          <mat-error>Password is required</mat-error>
+          <mat-error>{{ 'AUTH.PASS_REQ' | translate }}</mat-error>
         }
 
         @if (password.hasError('minlength') && password.touched) {
-          <mat-error>Password must be at least 8 characters</mat-error>
+          <mat-error>{{ 'AUTH.PASS_CHAR' | translate }}</mat-error>
         }
       </mat-form-field>
 
 
       <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Confirm Password</mat-label>
+        <mat-label>{{ 'AUTH.CONF_PASS' | translate }}</mat-label>
         <input
           [formControl]="confirmPassword"
           matInput
@@ -77,7 +77,7 @@
 
       @if (passwordMismatch) {
         <mat-error class="form-error">
-          Passwords do not match
+          {{ 'AUTH.PASS_NO_MATCH' | translate }}
         </mat-error>
       }
       <br>
@@ -87,7 +87,7 @@
         mat-flat-button
         type="submit"
       >
-        Register
+        {{ 'AUTH.REGISTER' | translate }}
       </button>
 
       <button
@@ -96,7 +96,7 @@
         routerLink="/login"
         type="button"
       >
-        Already have an account?
+        {{ 'AUTH.HAVE_ACCOUNT' | translate }}
       </button>
 
     </form>

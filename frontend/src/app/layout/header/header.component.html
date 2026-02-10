@@ -1,11 +1,11 @@
 <mat-toolbar color="primary" class="toolbar">
-  <span class="logo" routerLink="/">LMS Portal ({{userRole}} View)</span>
+  <span class="logo" routerLink="/">LMS Portal ({{ userRole }} View)</span>
 
   <span class="spacer"></span>
 
   <nav class="nav-links">
-    <button mat-button routerLink="/dashboard">Dashboard</button>
-    <button mat-button routerLink="/courses" disabled>Courses</button>
+    <button mat-button routerLink="/dashboard">{{ 'GENERIC.DASHBOARD' | translate }}</button>
+    <!-- <button mat-button routerLink="/courses" disabled>Courses</button> -->
   </nav>
 
   <span class="spacer"></span>
@@ -17,18 +17,21 @@
       aria-label="Account menu"
     >
       <!--suppress AngularNgOptimizedImage -->
-      <img [src]="avatarUrl" class="avatar" alt="" />
+      <img [src]="avatarUrl" class="avatar" alt=""/>
     </button>
 
     <mat-menu #userMenu="matMenu">
-     <!-- <button mat-menu-item routerLink="/account">Account Settings</button> -->
-      <button mat-menu-item (click)="logout()">Logout</button>
+      <button (click)="setLang('en')">EN</button>
+      <button (click)="setLang('fr')">FR</button>
+
+      <!-- <button mat-menu-item routerLink="/account">Account Settings</button> -->
+      <button mat-menu-item (click)="logout()">{{ 'AUTH.LOGOUT' | translate }}</button>
     </mat-menu>
   } @else {
     <div class="auth-buttons">
-      <button mat-button routerLink="/login">Login</button>
+      <button mat-button routerLink="/login">{{ 'AUTH.LOGIN' | translate }}</button>
       <button mat-flat-button color="accent" routerLink="/register">
-        Sign up
+        {{ 'AUTH.REGISTER' | translate }}
       </button>
     </div>
   }

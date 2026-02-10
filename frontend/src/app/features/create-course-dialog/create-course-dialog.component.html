@@ -1,38 +1,38 @@
-<h2 mat-dialog-title>Create Course</h2>
+<h2 mat-dialog-title>{{ 'COURSE.CREATE' | translate }}</h2>
 
 <mat-dialog-content>
 
   <form [formGroup]="form">
 
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Course Title</mat-label>
+      <mat-label>{{ 'COURSE.TITLE' | translate }}</mat-label>
       <input matInput formControlName="title" />
       <mat-error *ngIf="form.controls.title.hasError('required')">
-        Title is required
+        {{ 'COURSE.TITLE_REQ' | translate }}
       </mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Description</mat-label>
+      <mat-label>{{ 'COURSE.DESC' | translate }}</mat-label>
       <textarea
         matInput
         rows="4"
         formControlName="description"
       ></textarea>
       <mat-error *ngIf="form.controls.description.hasError('required')">
-        Description is required
+        {{ 'COURSE.DESC_REQ' | translate }}
       </mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
-      <mat-label>Course Code</mat-label>
+      <mat-label>{{ 'COURSE.COURSE_CODE' | translate }}</mat-label>
       <input matInput formControlName="courseCode" />
-      <mat-hint>Example: CSC3002</mat-hint>
+      <mat-hint>{{ 'GENERIC.EXAMPLE' | translate }}: CSC3002</mat-hint>
       <mat-error *ngIf="form.controls.courseCode.hasError('required')">
-        Course code is required
+        {{ 'COURSE.COURSE_CODE_REQ' | translate }}
       </mat-error>
       <mat-error *ngIf="form.controls.courseCode.hasError('pattern')">
-        Use uppercase letters, numbers, or dashes
+         {{ 'COURSE.COURSE_CODE_REQ_CASE' | translate }}
       </mat-error>
     </mat-form-field>
 
@@ -41,13 +41,13 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-button (click)="cancel()">  {{ 'GENERIC.CANCEL' | translate }}</button>
   <button
     mat-flat-button
     color="primary"
     [disabled]="form.invalid"
     (click)="submit()"
   >
-    Create
+      {{ 'COURSE.CREATE' | translate }}
   </button>
 </mat-dialog-actions>

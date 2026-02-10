@@ -1,0 +1,76 @@
+{
+  "AUTH": {
+    "SIGN_IN": "Sign In",
+    "LOGIN": "Login",
+    "LOGOUT": "Logout",
+    "REGISTER": "Register",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "NO_ACCOUNT": "Don't have an account?",
+    "CREATE": "Create Account",
+    "NAME": "Name",
+    "CONF_PASS": "Confirm Password",
+    "NAME_REQ": "Name is required",
+    "EMAIL_REQ": "Email is required",
+    "HAVE_ACCOUNT": "Already have an account?",
+    "PASS_CHAR": "Password needs to be 8 characters or more",
+    "PASS_NO_MATCH": "Passwords do not match"
+  },
+  "GENERIC": {
+    "DASHBOARD": "Dashboard",
+    "MODULES": "Modules",
+    "ASSIGNMENTS": "Assignments",
+    "CANCEL": "Cancel",
+    "JOIN": "Join",
+    "EXAMPLE": "Example",
+    "MAIN_PAGE": "Main Page",
+    "SAVE_CHANGE": "Save Changes",
+    "TYPE": "Type",
+    "OR": "Or",
+    "STUDENT": "Student",
+    "OK": "Ok",
+    "GRADE": "Grade",
+    "DUE": "Due",
+    "MARKS": "Marks"
+  },
+  "FILE": {
+    "DRAG_DROP": "Drag & drop PDF files here",
+    "BROWSE": "Browse Files",
+    "UPLOAD": "Upload",
+    "FAILED": "Failed",
+    "UPLOADED": "Uploaded",
+    "FILE": "File",
+    "FILE_MULTIPLE": "s",
+    "IN_MOD": "Files In Module",
+    "DOWNLOAD": "Download"
+  },
+  "MODULE": {
+    "CREATE_CAT": "Create Category",
+    "CREATE_MODULE": "Create Module"
+
+  },
+  "SUBMISSIONS": {
+    "STUDENT": "Student Submissions",
+    "SUBMISSION": "Submission",
+    "NO_GRADE": "Not Graded Yet"
+  },
+  "ASSIGNMENT" : {
+    "ACTIVE": "Active Assignments",
+    "OVERDUE": "Overdue Assignments",
+    "PAST": "Past Assignments",
+    "CREATE": "Create Assignment",
+    "SUBMIT": "Submit Assignment"
+  },
+  "COURSE": {
+    "CREATE": "Create Course",
+    "JOIN": "Join Course",
+    "JOIN_CODE" : "Join Code",
+    "COURSE_CODE_REQ_CASE": "Use uppercase letters, numbers, or dashes",
+    "TITLE": "Course Title",
+    "TITLE_REQ": "Title required",
+    "DESC": "Description",
+    "DESC_REQ": "Description is required",
+    "COURSE_CODE": "Course Code",
+    "COURSE_CODE_REQ": "Course Code is required"
+  }
+}

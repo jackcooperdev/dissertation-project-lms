@@ -1,5 +1,5 @@
 <mat-tab-group [selectedIndex]="selectedIndex" (selectedIndexChange)="onTabChange($event)">
-  <mat-tab label="Main Page">
+  <mat-tab label="{{ 'GENERIC.MAIN_PAGE' | translate }}">
     <div class="tab-content">
       <ng-template matTabContent>
             <br>
@@ -8,7 +8,7 @@
 
     </div>
   </mat-tab>
-  <mat-tab label="Modules">
+  <mat-tab label="{{ 'GENERIC.MODULES' | translate }}">
     <div class="tab-content">
       <ng-template matTabContent class="tab-content">
             <br>
@@ -17,7 +17,7 @@
     </div>
 
   </mat-tab>
-  <mat-tab label="Assignments">
+  <mat-tab label="{{ 'GENERIC.ASSIGNMENTS' | translate }}">
     <div class="tab-content">
       <ng-template matTabContent class="tab-content">
         <br>

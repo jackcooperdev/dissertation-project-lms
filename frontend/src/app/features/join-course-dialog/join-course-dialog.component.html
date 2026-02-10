@@ -1,8 +1,8 @@
-<h2 mat-dialog-title>Join Course</h2>
+<h2 mat-dialog-title>{{ 'COURSE.JOIN' | translate }}</h2>
 
 <mat-dialog-content>
   <mat-form-field appearance="outline" style="width: 100%;">
-    <mat-label>Course code</mat-label>
+    <mat-label>{{ 'COURSE.JOIN_CODE' | translate }}</mat-label>
     <input
       matInput
       [(ngModel)]="courseCode"
@@ -13,13 +13,13 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-button (click)="cancel()">{{ 'GENERIC.CANCEL' | translate }}</button>
   <button
     mat-raised-button
     color="primary"
     (click)="join()"
     [disabled]="!courseCode.trim()"
   >
-    Join
+    {{ 'GENERIC.JOIN' | translate }}
   </button>
 </mat-dialog-actions>

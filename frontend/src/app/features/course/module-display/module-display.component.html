@@ -22,7 +22,7 @@
       [disabled]="!saveUnlocked"
       mat-flat-button
       type="button">
-      Save Changes
+      {{ 'GENERIC.SAVE_CHANGE' | translate }}
     </button>
   </div>
   <br>
@@ -36,8 +36,9 @@
     <mat-icon>upload_file</mat-icon>
 
     <p>
-      Drag & drop PDF files here<br/>
-      or
+      {{ 'FILE.DRAG_DROP' | translate }}
+      <br/>
+      {{ 'GENERIC.OR' | translate }}
     </p>
 
     <button
@@ -45,7 +46,7 @@
       color="primary"
       mat-stroked-button
     >
-      Browse files
+      {{ 'FILE.BROWSE' | translate }}
     </button>
 
     <input
@@ -68,12 +69,12 @@
         </div>
         @if (f.success) {
           <div class="status success">
-            ✔ Uploaded
+            ✔ {{ 'FILE.UPLOADED' | translate }}
           </div>
         }
         @if (f.error) {
           <div class="status error">
-            ✖ Failed
+            ✖ {{ 'FILE.FAILED' | translate }}
           </div>
         }
       </div>
@@ -102,17 +103,17 @@
     color="primary"
     mat-raised-button
   >
-    Upload {{ files.length }} file(s)
+    {{ 'FILE.UPLOAD' | translate }} {{ files.length }} {{ 'FILE.FILE' | translate }}({{ 'FILE.FILE_MULTIPLE' | translate }})
   </button>
 
   <br>
-  <h2>Student View:</h2>
+  <h2>{{ 'GENERIC.STUDENT' | translate }} View:</h2>
 }
 <markdown [data]="markdownContent"></markdown>
 <mat-divider></mat-divider>
 <mat-nav-list>
   @if (moduleFiles.length !== 0) {
-    <div mat-subheader>Files In Module</div>
+    <div mat-subheader>{{ 'FILE.IN_MOD' | translate }}</div>
     @for (file of moduleFiles; track file) {
       <mat-list-item (click)="openURL(file.key)">
         <mat-icon matListItemIcon>file_present</mat-icon>

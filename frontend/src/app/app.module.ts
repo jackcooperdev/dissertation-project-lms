@@ -44,6 +44,8 @@ import {
   MatRow, MatRowDef,
   MatTable
 } from "@angular/material/table";
+import {provideTranslateService, TranslateModule, TranslatePipe} from '@ngx-translate/core';
+import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 
 
 
@@ -93,9 +95,18 @@ import {
     MatCellDef,
     MatHeaderRowDef,
     MatRowDef,
+    TranslatePipe,
   ],
   providers: [
     provideAnimationsAsync(),provideNativeDateAdapter(),{provide:HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},ToolbarService,LinkService,ImageService,HtmlEditorService,
+    provideTranslateService({
+      lang:'en',
+      fallbackLang:'en',
+      loader: provideTranslateHttpLoader({
+        prefix:'./assets/i18n/',
+        suffix:'.json'
+      })
+    })
   ],
   bootstrap: [AppComponent]
 })
