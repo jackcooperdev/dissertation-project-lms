@@ -1,36 +1,33 @@
-import express from 'express';
+import express from "express";
+import { LocalizationService } from "../application/localization-service.js";
+import { requireInternalService } from "../security/require-gateway.js";
 
-import {requireInternalService} from "../security/require-gateway.js";
-import morgan from "morgan";
-import {localizationRouter} from "./routes.js";
-import {LocalizationService} from "../application/localization-service.js";
+export function createApp(opts?: { localizationService?: LocalizationService }) {
+  const app = express();
+  app.use(express.json());
 
-export function createApp() {
-    const app = express();
+  app.use(
+    requireInternalService({
+      serviceSecret: process.env.SERVICE_JWT_SECRET!,
+      serviceName: "localization-service"
+    })
+  );
 
-    const submissionService = new LocalizationService();
+  const localization =
+    opts?.localizationService ?? new LocalizationService();
 
-    const requireFromGateway = requireInternalService({
-        serviceSecret: process.env.SERVICE_JWT_SECRET!,
-        serviceName: "localization-service"
-    });
+  app.post("/", async (req, res) => {
+    const { text, targetLang } = req.body;
+    console.log("BODY:", req.body);
 
-    app.use(requireFromGateway);
+    try {
+      const result = await localization.translate(text, targetLang);
+      res.json(result);
+    } catch (e: any) {
+        console.log(e)
+      res.status(400).json({ message: e.message });
+    }
+  });
 
-    app.use(express.json());
-    app.use(morgan("dev"));
-
-    app.use("/", localizationRouter(submissionService));
-    app.get("/health", (_req, res) => res.json({ok: true}));
-    // TEMP DEBUG — show real error instead of silent 500
-    app.use((err: any, _req: any, res: any, _next: any) => {
-        console.error("API ERROR:", err);
-        res.status(500).json({
-            message: err?.message || "Internal error",
-            name: err?.name
-        });
-    });
-
-
-    return app;
+  return app;
 }
