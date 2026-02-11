@@ -16,6 +16,11 @@ export function assignmentRouter(assignment: AssignmentService) {
         serviceSecret: process.env.SERVICE_JWT_SECRET!
     })
 
+    const callTranslateService = createInternalClient({
+        serviceName: 'localization-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
 
     r.get('/', requireServiceRole('admin', 'instructor', 'student'), async (req, res) => {
         const user = (req as any).user;
@@ -45,9 +50,27 @@ export function assignmentRouter(assignment: AssignmentService) {
             // Grab all
         } else if (req.query.assignmentId) {
             let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString());
+            let original = assignmentInd?.description;
 
+            if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
+                const t = await callTranslateService(process.env.SVC_TRANSLATE_URL!, `/`, user, {
+                    method: 'POST', body: JSON.stringify({
+                        //@ts-ignore
+                        text: original,
+                        targetLang: req.headers['x-user-lang']
+                    }), headers: {"Content-Type": "application/json"}
+                })
 
-            return res.status(200).json({assignment:assignmentInd});
+                if (!t.ok) {
+                    return res.sendStatus(400);
+                }
+                let tData = await t.json();
+                //@ts-ignore
+                assignmentInd.description = tData.text;
+            }
+             console.log(assignmentInd);
+
+            return res.status(200).json({assignment: assignmentInd});
             // Grab Spec
         }
 
@@ -85,12 +108,10 @@ export function assignmentRouter(assignment: AssignmentService) {
         let {id} = req.params;
         let {pageContent} = req.body;
 
-        await assignment.updateAssignmentData(id,pageContent);
+        await assignment.updateAssignmentData(id, pageContent);
 
-        res.status(200).json({message:'updated'});
+        res.status(200).json({message: 'updated'});
     })
-
-
 
 
     return r;

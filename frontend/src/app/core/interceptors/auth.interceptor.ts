@@ -37,7 +37,7 @@ export class AuthInterceptor implements HttpInterceptor {
   private addAuth(req: HttpRequest<any>) {
     const token = this.auth.token;
     return token
-      ? req.clone({setHeaders: {Authorization: `Bearer ${token}`}})
+      ? req.clone({setHeaders: {Authorization: `Bearer ${token}`,'x-user-lang':localStorage.getItem('lang') || 'en'}})
       : req;
   }
 

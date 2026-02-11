@@ -11,6 +11,11 @@ export function moduleRouter(module: ModuleService) {
         serviceSecret: process.env.SERVICE_JWT_SECRET!
     })
 
+    const callTranslateService = createInternalClient({
+        serviceName:'localization-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
     r.get('/:course', requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         let courseId = req.params.course;
         let specPage = req.query.specPage;
@@ -27,8 +32,29 @@ export function moduleRouter(module: ModuleService) {
             let data = await r.json();
             // @ts-ignore
             out.found.files = data.files;
+            // @ts-ignore
+             console.log(out.found.pageContent)
+            // Translate
+            if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
+                const t = await callTranslateService(process.env.SVC_TRANSLATE_URL!, `/`, user, {method: 'POST',body:JSON.stringify({
+                        //@ts-ignore
+                        text:out.found.pageContent,
+                        targetLang:req.headers['x-user-lang']
+                    }),headers: { "Content-Type": "application/json" }})
+
+                if (!t.ok) {
+                    return res.sendStatus(400);
+                }
+                let tData = await t.json();
+                //@ts-ignore
+                out.found.pageContent = tData.text;
+            }
+
 
         }
+
+
+
 
         return res.status(200).json(out)
 

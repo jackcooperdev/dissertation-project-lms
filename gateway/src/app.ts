@@ -23,7 +23,7 @@ export function createGatewayApp(cfg: {
         origin: "http://localhost:4200",
         credentials: true,
         methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Authorization"]
+        allowedHeaders: ["Content-Type", "Authorization","x-user-lang"]
     }));
 
 

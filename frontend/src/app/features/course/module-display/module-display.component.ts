@@ -84,9 +84,17 @@ export class ModuleDisplayComponent implements OnInit {
         console.log(module);
         if (module.mod) {
           console.log(module.mod);
-          this.realModId = module.mod._id
-          this.markdownContent = atob(module.mod.pageContent);
-          this.markdownPreview = atob(module.mod.pageContent);
+          this.realModId = module.mod._id;
+          let binaryString = atob(module.mod.pageContent);
+
+          const bytes = new Uint8Array(binaryString.length);
+          for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+          }
+          const decodedText = new TextDecoder().decode(bytes);
+
+          this.markdownContent = decodedText;
+          this.markdownPreview = decodedText;
           this.currentSendValue = module.mod.pageContent;
 
           for (let file of module.mod.files) {
@@ -108,7 +116,7 @@ export class ModuleDisplayComponent implements OnInit {
     }
   }
 
-  openURL(url:string) {
+  openURL(url: string) {
     //console.log(url)
     window.open(url, "_blank");
   }
