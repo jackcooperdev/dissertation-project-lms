@@ -46,6 +46,7 @@ import {
 } from "@angular/material/table";
 import {provideTranslateService, TranslateModule, TranslatePipe} from '@ngx-translate/core';
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
+import { ManageComponent } from './features/course/manage/manage.component';
 
 
 
@@ -66,6 +67,7 @@ import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
     CreateCourseDialogComponent,
     CreateCatComponent,
     CreateAssignmentComponent,
+    ManageComponent,
 
   ],
   imports: [

@@ -7,6 +7,7 @@ passport.use(
   new LocalStrategy(
     { usernameField: "email", passwordField: "password", session: false },
     async (email, password, done) => {
+
       try {
         const user = await UserModel.findOne({ email });
         if (!user) return done(null, false, { message: "Invalid credentials" });
@@ -19,6 +20,7 @@ passport.use(
 
         return done(null, user);
       } catch (err) {
+          console.log(err)
         return done(err);
       }
     }

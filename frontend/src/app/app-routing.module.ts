@@ -11,6 +11,7 @@ import {ModuleDisplayComponent} from './features/course/module-display/module-di
 import {ModuleListComponent} from './features/course/module-list/module-list.component';
 import {AssignmentListComponent} from './features/course/assignment-list/assignment-list.component';
 import {AssignmentViewComponent} from './features/course/assignment-view/assignment-view.component';
+import {ManageComponent} from './features/course/manage/manage.component';
 
 const routes: Routes = [
   {path: '', component: DashboardComponent, canActivate: [AuthGuard]},
@@ -23,7 +24,8 @@ const routes: Routes = [
     path: 'course/:id', component: CourseScreenComponent, canActivate: [AuthGuard], children: [
       {path: 'main', component: ModuleDisplayComponent},
       {path: 'modules', component: ModuleListComponent},
-      {path:'assignments', component: AssignmentListComponent}
+      {path:'assignments', component: AssignmentListComponent},
+       {path:'manage', component: ManageComponent},
     ]
   },
   {path: '**', redirectTo: 'dashboard'}

@@ -11,7 +11,7 @@ import {CourseService} from '../../../core/services/course.service';
 export class CourseScreenComponent implements  OnInit {
 
   constructor(private route: ActivatedRoute,private courseService:CourseService, private router:Router) {}
-  tabRoutes = ['main', 'modules','assignments'];
+  tabRoutes = ['main', 'modules','assignments','manage'];
   selectedIndex = 0;
 
   courseIdent:any = "";
@@ -43,6 +43,7 @@ export class CourseScreenComponent implements  OnInit {
      case 'main': return 0;
      case 'modules':return 1;
      case 'assignments':return 2;
+     case 'manage':return 3;
      default:return 0;
    }
  }

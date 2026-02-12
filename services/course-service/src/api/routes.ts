@@ -13,7 +13,7 @@ export function courseRouter(course: CourseService) {
     })
 
     r.get("/", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
-         const user = (req as any).user;
+        const user = (req as any).user;
         if (req.query.course) {
             let courses = await course.getCourses('spec', req.headers['x-user-id'], req.query.course);
             if (req.headers['x-user-roles'] !== 'instructor') {
@@ -49,8 +49,27 @@ export function courseRouter(course: CourseService) {
     })
 
     r.get("/assigned", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
+         const user = (req as any).user;
         let courses = await course.getCourses('assigned', req.headers['x-user-id'], null);
+        if (req.headers['x-user-roles'] !== 'instructor') {
+            // @ts-ignore
+            delete courses.courses[0].students
+        } else {
+            let studentArray = courses.courses[0].students;
+            let replicaStudents = []
+            for (let student of studentArray) {
+                const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.toString()}`, user, {method: 'GET'})
+                if (!r.ok) {
+                    console.log(r)
+                    return res.sendStatus(400);
+                }
+                let data = await r.json();
+                replicaStudents.push(data)
+                console.log(data);
+            }
 
+            courses.courses[0].students = replicaStudents;
+        }
         return res.status(200).json(courses);
     })
 
