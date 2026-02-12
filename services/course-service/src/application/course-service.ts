@@ -72,7 +72,7 @@ export class CourseService {
             throw new Error('INVALID_TYPE')
         }
 
-        const courses = await CourseModel.find(courseGetTypes[type])
+        const courses = await CourseModel.find(courseGetTypes[type]).lean();
         return {courses}
     }
 

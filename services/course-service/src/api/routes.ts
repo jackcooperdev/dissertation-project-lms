@@ -1,24 +1,55 @@
 import {Router} from "express";
 import {CourseService} from "../application/course-service.js";
 import {requireServiceRole} from "../security/require-role.js";
+import {createInternalClient} from "../infrastructure/internal-client.js";
 
 
 export function courseRouter(course: CourseService) {
     const r = Router();
 
+    const callUserService = createInternalClient({
+        serviceName: 'user-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
     r.get("/", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
+         const user = (req as any).user;
         if (req.query.course) {
-            let courses = await course.getCourses('spec', req.headers['x-user-id'],req.query.course);
+            let courses = await course.getCourses('spec', req.headers['x-user-id'], req.query.course);
+            if (req.headers['x-user-roles'] !== 'instructor') {
+                // @ts-ignore
+                delete courses.courses[0].students
+            } else {
+                let studentArray = courses.courses[0].students;
+                let replicaStudents = []
+                for (let student of studentArray) {
+                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.toString()}`, user, {method: 'GET'})
+                    if (!r.ok) {
+                        console.log(r)
+                        return res.sendStatus(400);
+                    }
+                    let data = await r.json();
+                    replicaStudents.push(data)
+                    console.log(data);
+                }
+
+                courses.courses[0].students = replicaStudents;
+            }
+
             return res.status(200).json(courses.courses[0]);
         } else {
-            let courses = await course.getCourses('all', req.headers['x-user-id'],null);
+            if (req.headers['x-user-roles'] !== 'instructor') {
+                return res.status(401).json({})
+            }
+            let courses = await course.getCourses('all', req.headers['x-user-id'], null);
+
             return res.status(200).json(courses);
         }
 
     })
 
     r.get("/assigned", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
-        let courses = await course.getCourses('assigned', req.headers['x-user-id'],null);
+        let courses = await course.getCourses('assigned', req.headers['x-user-id'], null);
 
         return res.status(200).json(courses);
     })
