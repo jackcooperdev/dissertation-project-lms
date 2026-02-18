@@ -2,7 +2,7 @@
   <mat-tab label="{{ 'GENERIC.MAIN_PAGE' | translate }}">
     <div class="tab-content">
       <ng-template matTabContent>
-            <br>
+        <br>
         <app-module-display></app-module-display>
       </ng-template>
 
@@ -11,7 +11,7 @@
   <mat-tab label="{{ 'GENERIC.MODULES' | translate }}">
     <div class="tab-content">
       <ng-template matTabContent class="tab-content">
-            <br>
+        <br>
         <app-module-list></app-module-list>
       </ng-template>
     </div>
@@ -25,11 +25,19 @@
       </ng-template>
     </div>
   </mat-tab>
-    <mat-tab label="{{ 'GENERIC.MANAGE_COURSE' | translate }}">
+  <mat-tab label="{{ 'GENERIC.QUIZZES' | translate }}">
     <div class="tab-content">
       <ng-template matTabContent class="tab-content">
         <br>
-       <app-manage></app-manage>
+       <app-quiz-list></app-quiz-list>
+      </ng-template>
+    </div>
+  </mat-tab>
+  <mat-tab label="{{ 'GENERIC.MANAGE_COURSE' | translate }}">
+    <div class="tab-content">
+      <ng-template matTabContent class="tab-content">
+        <br>
+        <app-manage></app-manage>
       </ng-template>
     </div>
   </mat-tab>

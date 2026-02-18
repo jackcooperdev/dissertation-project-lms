@@ -1,0 +1,108 @@
+@if (userRole === 'instructor') {
+  edit stuff
+} @else {
+  <div class="quiz-layout">
+
+    <div class="actual-quiz">
+      <div class="quiz-wrapper">
+
+        <h2 class="quiz-title">Quiz: {{ quizData.title }}</h2>
+        <div class="quiz-subtitle meta">
+          <span><strong>{{ 'GENERIC.DUE' | translate }}</strong> {{ quizData.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</span>
+          <span><strong>{{ 'GENERIC.MARKS' | translate }}</strong> {{ quizData.maxMarks || 100 }}</span>
+          <span><strong>{{ 'QUIZ.TIME_LIMIT' | translate }}</strong> {{ formattedTime || 100 }}</span>
+        </div>
+        <p class="quiz-subtitle">
+          <markdown [data]="markdownContent"></markdown>
+        </p>
+        @if (!quizStarted && !submitted) {
+          <div class="quiz-start-wrapper">
+            <button class="start-quiz-btn" (click)="startQuiz()">
+              Start Quiz
+            </button>
+          </div>
+        }
+
+
+        @if (quizStarted && !submitted) {
+          <div class="quiz-timer" [class.warning]="isWarning">
+            <span class="timer-label">Time Remaining:</span>
+            <span class="timer-value">{{ formattedTime }}</span>
+          </div>
+          <form [formGroup]="quizForm" (ngSubmit)="submit()">
+
+            @for (q of questions; track q._id) {
+              <div class="question-card">
+
+                <div class="question-header">
+                  <h3>{{ q.question }}</h3>
+                  <div class="question-meta">
+                    <span class="marks">{{ q.marks }} {{ 'GENERIC.MARKS' | translate }}</span>
+                    <button type="button" class="mark-btn"
+                            (click)="markForLater(q._id)">{{ 'QUIZ.MARK_LATER' | translate }}
+                    </button>
+                  </div>
+                </div>
+
+
+                <!-- SHORT -->
+                @if (q.type === 'short') {
+                  <input
+                    type="text"
+                    class="text-answer"
+                    [formControlName]="q._id"
+                    placeholder="{{'QUIZ.TYPE_ANSWER' | translate}}"/>
+                  @if (quizForm.get(q._id)?.invalid && (quizForm.get(q._id)?.touched || submitted)) {
+                    <div class="error">
+                      {{ 'QUIZ.REQUIRED' | translate }}
+                    </div>
+                  }
+                } @else if (q.type === 'long') {
+                  <textarea
+                    class="text-answer long"
+                    [formControlName]="q._id" placeholder="{{'QUIZ.TYPE_ANSWER_LONG' | translate}}"></textarea>
+                  @if (quizForm.get(q._id)?.invalid && (quizForm.get(q._id)?.touched || submitted)) {
+                    <div class="error">
+                      {{ 'QUIZ.REQUIRED' | translate }}
+                    </div>
+                  }
+
+                } @else if (q.type === 'mcq') {
+                  <div class="options">
+                    @for (opt of q.mcq_answers; track opt) {
+                      <label class="option">
+                        <input type="radio"
+                               [value]="opt"
+                               [formControlName]="q._id"/>
+                        {{ opt }}
+                      </label>
+
+                    }
+                    @if (quizForm.get(q._id)?.invalid && (quizForm.get(q._id)?.touched || submitted)) {
+                      <div class="error">
+                        {{ 'QUIZ.REQUIRED' | translate }}
+                      </div>
+                    }
+
+                  </div>
+                } @else {
+                  invalid
+                }
+              </div>
+
+            }
+
+            <div class="submit-section">
+              <button type="submit" class="submit-btn">
+                Submit Quiz
+              </button>
+            </div>
+          </form>
+        }
+
+
+      </div>
+
+    </div>
+  </div>
+}

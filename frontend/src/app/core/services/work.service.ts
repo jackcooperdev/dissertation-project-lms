@@ -35,17 +35,18 @@ export class WorkService {
 
   private api = 'http://localhost:8080/api/assignment';
   private assignments: any[] = [];
-  private assignUpdated = new Subject<{ assignments: any[] }>();
+  private quizzes:any[] [];
+  private assignUpdated = new Subject<{ assignments: any[], quizzes:any[] }>();
 
   constructor(private http: HttpClient) {
   }
 
   getAssignmentList(course: string) {
-    this.http.get<{ assignments: any }>(`http://localhost:8080/api/assignment?courseId=${course}`)
+    this.http.get<{ assignments: any, quizzes:any }>(`http://localhost:8080/api/assignment?courseId=${course}`)
       .subscribe(test => {
-        console.log(test);
         this.assignments = test.assignments;
-        this.assignUpdated.next({assignments: this.assignments});
+        this.quizzes = test.quizzes
+        this.assignUpdated.next({assignments: this.assignments, quizzes: this.quizzes});
       })
   }
 

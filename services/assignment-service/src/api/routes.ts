@@ -21,6 +21,19 @@ export function assignmentRouter(assignment: AssignmentService) {
         serviceSecret: process.env.SERVICE_JWT_SECRET!
     })
 
+     r.post('/quiz', requireServiceRole('admin', 'instructor'), async (req, res) => {
+         let {type,id,question,marks,answers,answerIdx,answer,autoMark} = req.body;
+
+         if (type === 'mcq') {
+             await assignment.addMCQ(id, question, marks, answers, answerIdx);
+         } else {
+             console.log('hello')
+            await assignment.addShort(id,question,marks,autoMark,answer,type);
+         }
+
+         return res.status(200).json({message:'added'})
+     })
+
 
     r.get('/', requireServiceRole('admin', 'instructor', 'student'), async (req, res) => {
         const user = (req as any).user;
@@ -45,11 +58,21 @@ export function assignmentRouter(assignment: AssignmentService) {
                     }
                 }
             }
+            let assignmentList = [];
+            let quizList = [];
+            for (let index of allAssignments) {
+                console.log(index);
+                if (index.type === 'quiz') {
+                    quizList.push(index);
+                } else {
+                    assignmentList.push(index);
+                }
+            }
 
-            return res.status(200).json({assignments: allAssignments});
+            return res.status(200).json({assignments: assignmentList, quizzes: quizList});
             // Grab all
         } else if (req.query.assignmentId) {
-            let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString());
+            let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString(),role);
             let original = assignmentInd?.description;
 
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
@@ -68,7 +91,6 @@ export function assignmentRouter(assignment: AssignmentService) {
                 //@ts-ignore
                 assignmentInd.description = tData.text;
             }
-             console.log(assignmentInd);
 
             return res.status(200).json({assignment: assignmentInd});
             // Grab Spec
@@ -79,10 +101,15 @@ export function assignmentRouter(assignment: AssignmentService) {
     })
 
     r.post('/', requireServiceRole('admin', 'instructor'), async (req, res) => {
-        const {course, title, description, dueDate, unlockAt, content, submissionMetaData, maxMarks} = req.body;
+        let {course, title, description, dueDate, unlockAt, content, submissionMetaData, maxMarks, type} = req.body;
         const user = (req as any).user;
         try {
             const userId = user.sub;
+
+            if (type === 'quiz') {
+                maxMarks = 0;
+            }
+
             const r = await callCourseService(process.env.SVC_COURSE_URL!, `?course=${course}`, user, {method: 'GET'});
 
             if (!r.ok) {
@@ -92,11 +119,12 @@ export function assignmentRouter(assignment: AssignmentService) {
             let data = await r.json()
 
             // Create Assignment
-            let newAssignment = await assignment.createAssignment(data, title, description, dueDate, maxMarks, content, unlockAt, submissionMetaData, userId);
+            let newAssignment = await assignment.createAssignment(data, title, description, dueDate, maxMarks, content, unlockAt, submissionMetaData, userId, type);
 
             return res.status(201).json(newAssignment);
 
         } catch (e) {
+            console.log('dd')
             console.log(e)
             return res.sendStatus(400);
         }

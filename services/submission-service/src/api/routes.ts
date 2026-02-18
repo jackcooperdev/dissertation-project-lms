@@ -43,7 +43,6 @@ export function submissionRouter(sub: SubmissionService) {
             }
             sIdx.files = newFiles;
         }
-        console.log(subs)
         const assignmentData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'})
 
         if (!assignmentData.ok) {
@@ -78,21 +77,23 @@ export function submissionRouter(sub: SubmissionService) {
         let subs: any = await sub.getStudentSubmission(req.headers['x-user-id'], req.query.assignmentId);
         const user = (req as any).user;
         if (!subs) {
-            //subs = {};
+            subs = {};
         }
 
         let newFiles = []
-
-        for (let idx of subs.files) {
-            const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-file/${idx}`, user, {method: 'GET'})
-            if (!r.ok) {
-                res.sendStatus(500);
+        if (subs.files) {
+            for (let idx of subs.files) {
+                const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-file/${idx}`, user, {method: 'GET'})
+                if (!r.ok) {
+                    res.sendStatus(500);
+                }
+                let data = await r.json();
+                newFiles.push(data.file);
             }
-            let data = await r.json();
-            newFiles.push(data.file);
+
+            subs.files = newFiles;
         }
 
-        subs.files = newFiles;
 
         return res.status(200).send({submission: subs});
     })

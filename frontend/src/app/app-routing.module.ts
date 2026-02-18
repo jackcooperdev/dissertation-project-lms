@@ -12,6 +12,8 @@ import {ModuleListComponent} from './features/course/module-list/module-list.com
 import {AssignmentListComponent} from './features/course/assignment-list/assignment-list.component';
 import {AssignmentViewComponent} from './features/course/assignment-view/assignment-view.component';
 import {ManageComponent} from './features/course/manage/manage.component';
+import {QuizListComponent} from './features/course/quiz-list/quiz-list.component';
+import {QuizViewComponent} from './features/course/quiz-view/quiz-view.component';
 
 const routes: Routes = [
   {path: '', component: DashboardComponent, canActivate: [AuthGuard]},
@@ -20,11 +22,13 @@ const routes: Routes = [
   {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: 'course/:id/module/:modId', component: ModuleDisplayComponent},
   {path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent},
+   {path: 'course/:id/quiz/:assignID', component: QuizViewComponent},
   {
     path: 'course/:id', component: CourseScreenComponent, canActivate: [AuthGuard], children: [
       {path: 'main', component: ModuleDisplayComponent},
       {path: 'modules', component: ModuleListComponent},
       {path:'assignments', component: AssignmentListComponent},
+      {path:'quizzes', component: QuizListComponent},
        {path:'manage', component: ManageComponent},
     ]
   },

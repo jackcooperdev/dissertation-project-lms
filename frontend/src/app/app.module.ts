@@ -47,6 +47,8 @@ import {
 import {provideTranslateService, TranslateModule, TranslatePipe} from '@ngx-translate/core';
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import { ManageComponent } from './features/course/manage/manage.component';
+import { QuizListComponent } from './features/course/quiz-list/quiz-list.component';
+import { QuizViewComponent } from './features/course/quiz-view/quiz-view.component';
 
 
 
@@ -68,6 +70,8 @@ import { ManageComponent } from './features/course/manage/manage.component';
     CreateCatComponent,
     CreateAssignmentComponent,
     ManageComponent,
+    QuizListComponent,
+    QuizViewComponent,
 
   ],
   imports: [
