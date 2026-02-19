@@ -10,7 +10,7 @@
         <div class="quiz-subtitle meta">
           <span><strong>{{ 'GENERIC.DUE' | translate }}</strong> {{ quizData.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</span>
           <span><strong>{{ 'GENERIC.MARKS' | translate }}</strong> {{ quizData.maxMarks || 100 }}</span>
-          <span><strong>{{ 'QUIZ.TIME_LIMIT' | translate }}</strong> {{ formattedTime || 100 }}</span>
+          <span><strong>{{ 'QUIZ.TIME_LIMIT' | translate }}</strong> {{ formattedStaticTime || 100 }}</span>
         </div>
         <p class="quiz-subtitle">
           <markdown [data]="markdownContent"></markdown>
@@ -29,10 +29,11 @@
             <span class="timer-label">Time Remaining:</span>
             <span class="timer-value">{{ formattedTime }}</span>
           </div>
+
           <form [formGroup]="quizForm" (ngSubmit)="submit()">
 
             @for (q of questions; track q._id) {
-              <div class="question-card">
+              <div class="question-card"   [id]="'question-' + $index">
 
                 <div class="question-header">
                   <h3>{{ q.question }}</h3>

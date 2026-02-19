@@ -1,6 +1,5 @@
 import {AssignmentModel} from "../infrastructure/models/Assignment.js";
 import mongoose from "mongoose";
-import {QuizModel} from "../infrastructure/models/Quiz.js";
 import {QuestionModel} from "../infrastructure/models/Question.js";
 
 export class AssignmentService {
@@ -18,7 +17,7 @@ export class AssignmentService {
         if (assignment.type === 'quiz') {
             let select = "";
             if (role === 'student') {
-                select = "-mcq_answer -short_answer"
+                select = "-mcq_answer -short_answers"
             }
 
             // @ts-ignore
@@ -33,21 +32,7 @@ export class AssignmentService {
         return AssignmentModel.find({course: courseId}).select("_id title dueDate unlockAt type").lean();
     }
 
-    async createQuiz(assignmentId: unknown, randomOrder: boolean) {
-        try {
-            let newQuiz = new QuizModel({
-                assignmentId: assignmentId,
-                randomOrder: randomOrder,
-                questions: []
-            })
 
-            await newQuiz.save();
-
-            return newQuiz;
-        } catch (error) {
-            return error;
-        }
-    }
 
     async updateAssignmentData(id: any, pageContent: any) {
         const foundAssignment = await AssignmentModel.findOne({_id: id});
@@ -85,7 +70,7 @@ export class AssignmentService {
         return;
     }
 
-       async addShort(id: any, question:string, marks: any, autoMark: boolean, answer:string,type:string) {
+       async addShort(id: any, question:string, marks: any, autoMark: boolean, answer:string[],type:string) {
         let quiz = await AssignmentModel.findOne({_id: id});
         if (!quiz) {
             throw new Error('ASSIGNMENT_NOT_FOUND');
@@ -96,7 +81,7 @@ export class AssignmentService {
             type,
             autoMark,
             marks,
-            short_answer:answer
+            short_answers:answer
         })
 
 

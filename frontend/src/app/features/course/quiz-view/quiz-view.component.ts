@@ -39,8 +39,8 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   quizForm!: FormGroup;
   private destroy$ = new Subject<void>();
 
-  totalSeconds = 60 * 1; // 10 minutes (change dynamically later)
-  remainingSeconds = this.totalSeconds;
+  totalSeconds: any;
+  remainingSeconds: any;
 
   markdownContent = '';
 
@@ -65,6 +65,9 @@ export class QuizViewComponent implements OnInit, OnDestroy {
       this.questions.forEach(question => {
         group[question._id] = ['', Validators.required]
       })
+
+      this.totalSeconds = this.quizData.timeLimit;
+      this.remainingSeconds = this.totalSeconds;
 
       this.quizForm = this.fb.group(group);
 
@@ -122,25 +125,60 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
 
+  get formattedStaticTime(): string {
+    const minutes = Math.floor(this.totalSeconds / 60);
+    const seconds = this.totalSeconds % 60;
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  }
+
   get isWarning(): boolean {
     return this.remainingSeconds <= 60; // last 60 seconds
   }
 
 
   submit(override: boolean = false) {
-    this.submitted = true;
     if (this.quizForm.invalid && !override) {
       this.quizForm.markAllAsTouched();
       let confirmInvalid = confirm(this.translate.instant('QUIZ.SUBMIT_INCOMPLETE'));
       if (!confirmInvalid) {
         return;
+      } else {
+        this.submitted = true;
       }
+    } else {
+      this.submitted = true;
     }
     console.log('Form Value:', this.quizForm.value);
   }
 
-  markForLater(question: string) {
-    console.log(`Marked ${question} for review`);
+
+
+  markedForReview = new Set<string>();
+  currentQuestionIndex = 0;
+
+  isAnswered(q: any): boolean {
+    const value = this.quizForm.get(q.id)?.value;
+    return value !== null && value !== undefined && value !== '';
+  }
+
+  isMarked(q: any): boolean {
+    return this.markedForReview.has(q._id);
+  }
+
+  markForLater(id: string) {
+    if (this.markedForReview.has(id)) {
+      this.markedForReview.delete(id);
+    } else {
+      this.markedForReview.add(id);
+    }
+  }
+
+  goToQuestion(index: number) {
+    this.currentQuestionIndex = index;
+
+    // Optional smooth scroll
+    const el = document.getElementById('question-' + index);
+    el?.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
 
