@@ -6,7 +6,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {TranslateService} from '@ngx-translate/core';
-import {interval, Subject, takeUntil} from 'rxjs';
+import {Subject} from 'rxjs';
 
 export interface QuizQuestion {
   _id: string;
@@ -14,6 +14,8 @@ export interface QuizQuestion {
   question: string;
   marks: number;
   mcq_answers?: string[];
+  mcq_answer?:number;
+  short_answers?: string[];
 }
 
 @Component({
@@ -22,29 +24,60 @@ export interface QuizQuestion {
   templateUrl: './quiz-view.component.html',
   styleUrl: './quiz-view.component.scss',
 })
-
-
 export class QuizViewComponent implements OnInit, OnDestroy {
   courseIdent: any;
   quizId: any;
   userRole: any;
   quizData: any;
   private timerInterval: any;
+  markdownPreview = '';
+
+
+  toolbarSettings = {
+    items: [
+      'Bold', 'Italic', 'StrikeThrough',
+      '|',
+      'Formats',
+      'OrderedList', 'UnorderedList',
+      '|',
+      'CreateLink', 'Image',
+      '|',
+      'Undo', 'Redo'
+    ]
+  };
 
   courseId: any;
   quizStarted: boolean = false;
-  submitted: boolean;
-  questions: any[]
-  timer: any;
+  submitted: boolean = false;
+  marked: boolean = false;
+  subData: any = null;
+  questions: QuizQuestion[] = [];
   quizForm!: FormGroup;
+  finalGrade!: number;
   private destroy$ = new Subject<void>();
-
-  totalSeconds: any;
-  remainingSeconds: any;
-
+  answerKey: any
+  totalSeconds: number = 0;
+  currentSendValue = '';
+  remainingSeconds: number = 0;
+  testSub: any;
   markdownContent = '';
+  submissions: any = [];
+  studentsInCourse: any;
+  saveUnlocked: boolean = false;
 
-  constructor(private http: HttpClient, private translate: TranslateService, private workService: WorkService, private auth: AuthService, private router: Router, private route: ActivatedRoute, private courseService: CourseService, private fb: FormBuilder) {
+  markedForReview = new Set<string>();
+  currentQuestionIndex = 0;
+
+  constructor(
+    private http: HttpClient,
+    private translate: TranslateService,
+    private workService: WorkService,
+    private auth: AuthService,
+    private router: Router,
+    private route: ActivatedRoute,
+    private courseService: CourseService,
+    private fb: FormBuilder
+  ) {
   }
 
   ngOnInit() {
@@ -57,32 +90,116 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
 
     this.workService.getAssignment(this.courseId, this.quizId).subscribe(data => {
+      console.log(data);
       this.quizData = data;
       this.questions = this.quizData.questions;
 
       const group: any = {};
+      this.questions.forEach(q => {
+        group[q._id] = ['', Validators.required];
+      });
 
-      this.questions.forEach(question => {
-        group[question._id] = ['', Validators.required]
-      })
+      this.quizForm = this.fb.group(group);
+      if (this.submitted) {
+        this.handleSubmittedQuiz()
+      }
+      //this.handleSubmittedQuiz();
 
       this.totalSeconds = this.quizData.timeLimit;
       this.remainingSeconds = this.totalSeconds;
 
-      this.quizForm = this.fb.group(group);
+      this.markdownContent = atob(this.quizData.description);
+      this.markdownPreview = atob(this.quizData.description);
+    });
+    this.workService.getSubmission(this.courseId, this.quizId, this.userRole).subscribe(data => {
+      console.log(data.submissions);
+      if (data.submission && data.submission._id) {
+        console.log(data.submission);
+        console.log('FOUND')
+        this.submitted = true;
+        this.subData = data.submission;
+        this.finalGrade = Math.round(this.subData.grade / this.quizData.maxMarks)
+      } else if (data.submissions) {
+        let studentTemp = data.course.students;
 
-      console.log(this.quizForm)
+          for (let students of studentTemp) {
+            let obj = {
+              student:students,
+              exists:false,
+              subData:{},
+              assignmentData:data.assignment
+            }
+
+            for (let sub of data.submissions) {
+              if (sub.student === obj.student._id) {
+                obj.subData = sub;
+                obj.exists = true;
+              }
+            }
+            console.log(obj)
+            this.submissions.push(obj)
+          }
 
 
-      this.markdownContent = atob(this.quizData.description)
+        console.log(this.submissions)
+
+        this.testSub = data.submissions[0];
+
+      }
     })
+  }
+
+  changeMarks(qId: any) {
+    console.log(this.testSub)
+    let newGrade = prompt("Enter Grade:")
+    this.workService.gradeQuizQuestion(this.testSub._id,qId,newGrade).subscribe(data => {
+      this.testSub.answers[qId].marks = newGrade
+      console.log(data);
+      this.reloadRoute()
+    })
+  }
+
+  handleStudentQuiz(answers: any) {
+    this.quizForm.disable()
+    console.log(answers)
+    for (let ques of Object.keys(answers.answers)) {
+      console.log(ques)
+      let quesData = answers[ques]
+      this.quizForm.get(ques)?.setValue(answers.answers[ques].answer)
+    }
+    //this.quizForm.get('6994e95529e896fa2e0f313f')?.setValue('test');
+    //this.quizForm.get('6994e7fb304bc4f1f4adda55')?.setValue('a car');
+  }
+    onEditorChange(event: any) {
+    const value = event.target?.value ?? '';
+    this.markdownPreview = value;
+    this.currentSendValue = btoa(value);
+    this.saveUnlocked = btoa(this.markdownContent) !== this.currentSendValue;
+  }
+
+
+  handleSubmittedQuiz() {
+    this.quizForm.disable()
+    for (let ques of Object.keys(this.subData.answers)) {
+      console.log(ques)
+      let quesData = this.subData.answers[ques]
+
+      this.quizForm.get(ques)?.setValue(this.subData.answers[ques].answer)
+      console.log(this.quizForm.get(ques)?.value);
+    }
+    //this.quizForm.get('6994e95529e896fa2e0f313f')?.setValue('test');
+    //this.quizForm.get('6994e7fb304bc4f1f4adda55')?.setValue('a car');
+  }
+
+  startQuiz() {
+    this.quizStarted = true;
+    this.startTimer(this.totalSeconds);
   }
 
   startTimer(durationSeconds: number) {
     let remaining = durationSeconds;
 
     this.timerInterval = setInterval(() => {
-
       if (remaining <= 0) {
         this.stopTimer();
         this.autoSubmit();
@@ -91,8 +208,21 @@ export class QuizViewComponent implements OnInit, OnDestroy {
 
       remaining--;
       this.remainingSeconds = remaining;
-
     }, 1000);
+  }
+    saveModule() {
+    console.log(this.currentSendValue)
+    this.workService.updateContent({pageContent: this.currentSendValue}, this.quizId)
+      .subscribe({
+        next: () => {
+          console.log('saved')
+          this.markdownContent = atob(this.currentSendValue);
+          this.saveUnlocked = false;
+        },
+        error: (err: Error) => {
+          console.error(err);
+        }
+      });
   }
 
   stopTimer() {
@@ -102,22 +232,85 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     }
   }
 
-
-  startQuiz() {
-    this.quizStarted = true;
-    this.startTimer(this.totalSeconds)
-
-  }
-
-  ngOnDestroy() {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
   autoSubmit() {
-    console.log('Time up — auto submitting');
+    if (this.submitted) return;
     this.submit(true);
   }
+
+  /* ================= SUBMIT ================= */
+
+  submit(override: boolean = false) {
+    if (this.submitted) return;
+
+    if (this.quizForm.invalid && !override) {
+      this.quizForm.markAllAsTouched();
+      const confirmInvalid = confirm(
+        this.translate.instant('QUIZ.SUBMIT_INCOMPLETE')
+      );
+      if (!confirmInvalid) return;
+    }
+
+    this.submitted = true;
+    this.stopTimer();
+    this.quizForm.disable();
+
+    console.log('Form Value:', this.quizForm.value);
+    this.workService.sendQuiz(this.quizForm.value,this.quizData._id).subscribe(out => {
+      console.log('RAN')
+      this.reloadRoute();
+    })
+  }
+
+    reloadRoute() {
+    const url = this.router.url;
+    this.router.navigateByUrl('/', {skipLocationChange: true}).then(() => {
+      this.router.navigate([url]);
+    });
+  }
+
+
+  isAnswered(q: QuizQuestion): boolean {
+    const value = this.quizForm.get(q._id)?.value;
+    return value !== null && value !== undefined && value !== '';
+  }
+
+  isMarked(q: QuizQuestion): boolean {
+    return this.markedForReview.has(q._id);
+  }
+
+  markForLater(id: string) {
+    if (this.markedForReview.has(id)) {
+      this.markedForReview.delete(id);
+    } else {
+      this.markedForReview.add(id);
+    }
+  }
+
+  goToQuestion(index: number) {
+    this.currentQuestionIndex = index;
+    const el = document.getElementById('question-' + index);
+    el?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  get progressPercent(): number {
+    if (!this.questions.length) return 0;
+    const answered = this.questions.filter(q => this.isAnswered(q)).length;
+    return (answered / this.questions.length) * 100;
+  }
+
+  get quizPercent(): number {
+    const score= this.subData.grade;
+    const max = this.quizData.maxMarks;
+
+    return Math.floor(score/max*100)
+  }
+
+  quizPercentTeacher(score:number,max:number): number {
+
+    return Math.floor(score/max*100)
+  }
+
+
 
   get formattedTime(): string {
     const minutes = Math.floor(this.remainingSeconds / 60);
@@ -132,54 +325,13 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   }
 
   get isWarning(): boolean {
-    return this.remainingSeconds <= 60; // last 60 seconds
+    return this.remainingSeconds <= 60;
   }
 
-
-  submit(override: boolean = false) {
-    if (this.quizForm.invalid && !override) {
-      this.quizForm.markAllAsTouched();
-      let confirmInvalid = confirm(this.translate.instant('QUIZ.SUBMIT_INCOMPLETE'));
-      if (!confirmInvalid) {
-        return;
-      } else {
-        this.submitted = true;
-      }
-    } else {
-      this.submitted = true;
-    }
-    console.log('Form Value:', this.quizForm.value);
+  ngOnDestroy() {
+    this.stopTimer();
+    this.destroy$.next();
+    this.destroy$.complete();
   }
-
-
-
-  markedForReview = new Set<string>();
-  currentQuestionIndex = 0;
-
-  isAnswered(q: any): boolean {
-    const value = this.quizForm.get(q.id)?.value;
-    return value !== null && value !== undefined && value !== '';
-  }
-
-  isMarked(q: any): boolean {
-    return this.markedForReview.has(q._id);
-  }
-
-  markForLater(id: string) {
-    if (this.markedForReview.has(id)) {
-      this.markedForReview.delete(id);
-    } else {
-      this.markedForReview.add(id);
-    }
-  }
-
-  goToQuestion(index: number) {
-    this.currentQuestionIndex = index;
-
-    // Optional smooth scroll
-    const el = document.getElementById('question-' + index);
-    el?.scrollIntoView({behavior: 'smooth', block: 'start'});
-  }
-
 
 }

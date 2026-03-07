@@ -35,14 +35,14 @@ export class WorkService {
 
   private api = 'http://localhost:8080/api/assignment';
   private assignments: any[] = [];
-  private quizzes:any[] [];
-  private assignUpdated = new Subject<{ assignments: any[], quizzes:any[] }>();
+  private quizzes: any[] [];
+  private assignUpdated = new Subject<{ assignments: any[], quizzes: any[] }>();
 
   constructor(private http: HttpClient) {
   }
 
   getAssignmentList(course: string) {
-    this.http.get<{ assignments: any, quizzes:any }>(`http://localhost:8080/api/assignment?courseId=${course}`)
+    this.http.get<{ assignments: any, quizzes: any }>(`http://localhost:8080/api/assignment?courseId=${course}`)
       .subscribe(test => {
         this.assignments = test.assignments;
         this.quizzes = test.quizzes
@@ -104,6 +104,35 @@ export class WorkService {
     }>(`http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`, data);
   }
 
+  sendQuiz(answers: any, assignmentId: string) {
+
+    let answerKeys = Object.keys(answers);
+    console.log(answerKeys);
+
+    let newObj: any = {};
+
+    for (let a of answerKeys) {
+      console.log('loop');
+      console.log(answers[a]);
+
+      newObj[a] = {
+        answer: answers[a]
+      };
+
+      console.log('final');
+    }
+
+    console.log('hello????')
+
+    let data = {
+      answers:newObj
+    };
+    return this.http.post<{
+      message: any
+    }>(`http://localhost:8080/api/submission?&assignmentId=${assignmentId}`, data);
+
+  }
+
   gradeSubmission(subId: string | undefined, grade: number) {
     let data = {
       grade: grade,
@@ -114,15 +143,25 @@ export class WorkService {
     }>(`http://localhost:8080/api/submission/${subId}/grade`, data);
   }
 
+  gradeQuizQuestion(subId: string | undefined, question: string | undefined, grade: string | null) {
+    let data = {
+      grade: grade,
+    }
+
+    return this.http.put<{
+      message: any
+    }>(`http://localhost:8080/api/submission/changeQMark?id=${subId}&question=${question}`, data);
+  }
+
   getSubmission(courseId: string, assignmentId: string, userRole: string | null) {
     if (userRole === 'instructor') {
-          return this.http.get<AssignmentSubmissionResponse>(
-      `http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`
-    )
+      return this.http.get<AssignmentSubmissionResponse>(
+        `http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`
+      )
     } else {
-       return this.http.get<AssignmentSubmissionResponse>(
-      `http://localhost:8080/api/submission/self?courseId=${courseId}&assignmentId=${assignmentId}`
-    )
+      return this.http.get<AssignmentSubmissionResponse>(
+        `http://localhost:8080/api/submission/self?courseId=${courseId}&assignmentId=${assignmentId}`
+      )
     }
 
   }

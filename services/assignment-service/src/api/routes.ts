@@ -21,18 +21,37 @@ export function assignmentRouter(assignment: AssignmentService) {
         serviceSecret: process.env.SERVICE_JWT_SECRET!
     })
 
-     r.post('/quiz', requireServiceRole('admin', 'instructor'), async (req, res) => {
-         let {type,id,question,marks,answers,answerIdx,answer,autoMark} = req.body;
+    r.post('/quiz', requireServiceRole('admin', 'instructor'), async (req, res) => {
+        let {type, id, question, marks, answers, answerIdx, short_answers, autoMark} = req.body;
 
-         if (type === 'mcq') {
-             await assignment.addMCQ(id, question, marks, answers, answerIdx);
-         } else {
-             console.log('hello')
-            await assignment.addShort(id,question,marks,autoMark,answer,type);
-         }
+        if (type === 'mcq') {
+            await assignment.addMCQ(id, question, marks, answers, answerIdx);
+        } else {
+            console.log('hello')
+            await assignment.addShort(id, question, marks, autoMark, short_answers, type);
+        }
 
-         return res.status(200).json({message:'added'})
-     })
+        return res.status(200).json({message: 'added'})
+    })
+
+    r.post('/auto-grade/:assignment', requireServiceRole('student'), async (req, res) => {
+        const user = (req as any).user;
+        const r = await callSubmissionService(process.env.SVC_SUBMISSION_URL!, `self?assignmentId=${req.params.assignment}`, user, {method: 'GET'});
+        if (!r.ok) {
+            console.log(r)
+            return res.sendStatus(400);
+        }
+        let data = await r.json();
+
+        if (!data.submission.answers) {
+            return res.sendStatus(400);
+        }
+
+        let answerPacket = data.submission.answers;
+        let {finalPacket, fullyMarked} = await assignment.autoMarkQuiz(answerPacket, data);
+
+        return res.status(200).json({message: 'added', answers: finalPacket, fullyMarked});
+    })
 
 
     r.get('/', requireServiceRole('admin', 'instructor', 'student'), async (req, res) => {
@@ -52,7 +71,7 @@ export function assignmentRouter(assignment: AssignmentService) {
                         }
                         let data = await r.json();
                         // @ts-ignore
-                        ind_assignment['submitted'] = !!data._id;
+                        ind_assignment['submitted'] = !!data.submission._id;
                     } catch (e: any) {
                         console.log(e)
                     }
@@ -61,7 +80,6 @@ export function assignmentRouter(assignment: AssignmentService) {
             let assignmentList = [];
             let quizList = [];
             for (let index of allAssignments) {
-                console.log(index);
                 if (index.type === 'quiz') {
                     quizList.push(index);
                 } else {
@@ -72,7 +90,7 @@ export function assignmentRouter(assignment: AssignmentService) {
             return res.status(200).json({assignments: assignmentList, quizzes: quizList});
             // Grab all
         } else if (req.query.assignmentId) {
-            let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString(),role);
+            let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString(), role);
             let original = assignmentInd?.description;
 
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
@@ -90,6 +108,25 @@ export function assignmentRouter(assignment: AssignmentService) {
                 let tData = await t.json();
                 //@ts-ignore
                 assignmentInd.description = tData.text;
+            }
+
+            if (assignmentInd.type === 'quiz' && role === 'student') {
+                const r = await callSubmissionService(process.env.SVC_SUBMISSION_URL!, `self?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'});
+                if (!r.ok) {
+                    console.log(r)
+                    return res.sendStatus(400);
+                }
+                let data = await r.json();
+
+                if (data.submission.answers) {
+                    let answerPacket = data.submission.answers;
+                    let {finalPacket, fullyMarked} = await assignment.autoMarkQuiz(answerPacket, data);
+
+                    // @ts-ignore
+                    assignmentInd['answers'] = finalPacket;
+                    //@ts-ignore
+                    assignmentInd['fullyMarked'] = fullyMarked;
+                }
             }
 
             return res.status(200).json({assignment: assignmentInd});

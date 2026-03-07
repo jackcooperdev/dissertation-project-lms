@@ -7,9 +7,8 @@ export class AssignmentService {
         return 'hello'
     }
 
-    async getSingleAssignment(assignmentId: string,role:string) {
-        let assignment = await AssignmentModel.findOne({_id:assignmentId}).lean();
-
+    async getSingleAssignment(assignmentId: string, role: string) {
+        let assignment = await AssignmentModel.findOne({_id: assignmentId}).lean();
         if (!assignment) {
             throw new Error('Not found');
         }
@@ -21,7 +20,16 @@ export class AssignmentService {
             }
 
             // @ts-ignore
-            assignment['questions'] = await QuestionModel.find({quizId: assignmentId}).select(select);
+            assignment['questions'] = await QuestionModel.find({quizId: assignmentId}).select(select).lean();
+
+            let actualMarks = 0;
+
+            // @ts-ignore
+            for (let ques of assignment['questions']) {
+                actualMarks += ques.marks;
+            }
+
+            assignment['maxMarks'] = actualMarks;
 
         }
 
@@ -31,7 +39,6 @@ export class AssignmentService {
     async getAssignments(courseId: string) {
         return AssignmentModel.find({course: courseId}).select("_id title dueDate unlockAt type").lean();
     }
-
 
 
     async updateAssignmentData(id: any, pageContent: any) {
@@ -48,7 +55,42 @@ export class AssignmentService {
         return;
     }
 
-    async addMCQ(id: any, question:string, marks: any, answers: any[], answerIndex: number) {
+    async autoMarkQuiz(answerPacket: any, subData: any) {
+        let answerKeys = Object.keys(answerPacket);
+        let fullyMarked = false;
+        for (let answer of answerKeys) {
+            let temp = answerPacket[answer].answer;
+            let ansData= answerPacket[answer];
+            answerPacket[answer] = await QuestionModel.findOne({_id: answer}).lean();
+
+            if (!subData.graded) {
+                if (answerPacket[answer].autoMark && !ansData.marked) {
+                    let correctAnswer;
+                    // Check if answer is correct
+                    if (answerPacket[answer].type === 'mcq') {
+                        correctAnswer = [answerPacket[answer].mcq_answers[answerPacket[answer].mcq_answer]];
+                    } else {
+                        correctAnswer = answerPacket[answer].short_answers;
+                    }
+                    let isAnswerCorrect = correctAnswer.includes(temp);
+                    if (isAnswerCorrect) {
+                        answerPacket[answer].marksAwarded = answerPacket[answer].marks;
+                    } else {
+                        answerPacket[answer].marksAwarded = 0
+                    }
+                } else {
+                    answerPacket[answer].marksAwarded = ansData.marks;
+                }
+            } else {
+                fullyMarked = true;
+            }
+
+        }
+
+        return {finalPacket:answerPacket, fullyMarked};
+    }
+
+    async addMCQ(id: any, question: string, marks: any, answers: any[], answerIndex: number) {
         let quiz = await AssignmentModel.findOne({_id: id});
         if (!quiz) {
             throw new Error('ASSIGNMENT_NOT_FOUND');
@@ -57,11 +99,11 @@ export class AssignmentService {
         let newQues = new QuestionModel({
             quizId: id,
             question,
-            type:'mcq',
-            autoMark:true,
+            type: 'mcq',
+            autoMark: true,
             marks,
-            mcq_answers:answers,
-            mcq_answer:answerIndex
+            mcq_answers: answers,
+            mcq_answer: answerIndex
         })
 
 
@@ -70,18 +112,18 @@ export class AssignmentService {
         return;
     }
 
-       async addShort(id: any, question:string, marks: any, autoMark: boolean, answer:string[],type:string) {
+    async addShort(id: any, question: string, marks: any, autoMark: boolean, answer: string[], type: string) {
         let quiz = await AssignmentModel.findOne({_id: id});
         if (!quiz) {
             throw new Error('ASSIGNMENT_NOT_FOUND');
         }
-        let newQues =new QuestionModel( {
+        let newQues = new QuestionModel({
             quizId: id,
             question,
             type,
             autoMark,
             marks,
-            short_answers:answer
+            short_answers: answer
         })
 
 

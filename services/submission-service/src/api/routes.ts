@@ -36,7 +36,7 @@ export function submissionRouter(sub: SubmissionService) {
             for (let idx of sIdx.files) {
                 const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-file/${idx}`, user, {method: 'GET'})
                 if (!r.ok) {
-                    res.sendStatus(500);
+                    return res.sendStatus(502);
                 }
                 let data = await r.json();
                 newFiles.push(data.file);
@@ -46,7 +46,7 @@ export function submissionRouter(sub: SubmissionService) {
         const assignmentData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'})
 
         if (!assignmentData.ok) {
-            return res.sendStatus(500);
+            return res.sendStatus(503);
         }
 
         let assignmentDataParsed = await assignmentData.json();
@@ -55,15 +55,16 @@ export function submissionRouter(sub: SubmissionService) {
 
 
         if (!r.ok) {
-            return res.sendStatus(500);
+            return res.sendStatus(504);
         }
 
         let data = await r.json();
         let newStudentList = [];
         for (let idx of data.students) {
-            const studentData = await callUserService(process.env.SVC_USER_URL!, `get/${idx}`, user, {method: 'GET'})
+            console.log(idx)
+            const studentData = await callUserService(process.env.SVC_USER_URL!, `get/${idx._id}`, user, {method: 'GET'})
             if (!studentData.ok) {
-                res.sendStatus(500);
+                return res.sendStatus(502);
             }
             let student = await studentData.json();
             newStudentList.push(student);
@@ -100,12 +101,39 @@ export function submissionRouter(sub: SubmissionService) {
 
     r.post('/', requireServiceRole('student'), async (req, res) => {
         const {assignmentId} = req.query;
-        const {files} = req.body;
+        const {files, answers} = req.body;
+        console.log(req.body)
         let user = req.headers['x-user-id'];
+        const user_obj = (req as any).user;
 
         let assignment: string | undefined = assignmentId?.toString()
 
-        let createdSub = await sub.createSubmission(files, assignment, user);
+
+        let createdSub = await sub.createSubmission(files, assignment, user, answers);
+
+        if (answers) {
+            // Handle AutoMark
+            const assignmentData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `auto-grade/${req.query.assignmentId}`, user_obj, {method: 'POST'})
+
+            if (!assignmentData.ok) {
+                return res.sendStatus(500);
+            }
+
+            let data = await assignmentData.json();
+            let answers_marked = data.answers;
+
+            let answerKeys = Object.keys(answers_marked);
+
+            for (let idx of answerKeys) {
+                if (answers_marked[idx].autoMark) {
+                    answers[idx]['marked'] = true;
+                    answers[idx]['marks'] = answers_marked[idx]['marksAwarded'];
+                }
+            }
+            console.log(answers)
+            await sub.updateSubAnswers(createdSub._id, answers)
+
+        }
 
         return res.status(201).send(createdSub);
     })
@@ -116,6 +144,15 @@ export function submissionRouter(sub: SubmissionService) {
         let user = req.headers['x-user-id'];
 
         await sub.gradeAssignment(id, grade);
+
+        return res.status(200).json({message: 'Graded'});
+    })
+
+    r.put('/changeQMark', requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const {id,question} = req.query;
+        const {grade} = req.body;
+
+        await sub.updateGrade(id,question, grade);
 
         return res.status(200).json({message: 'Graded'});
     })
