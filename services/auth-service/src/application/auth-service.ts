@@ -33,6 +33,8 @@ export class AuthService {
     user.refreshTokenHash = await bcrypt.hash(refreshToken, 10);
     await user.save();
 
+    // TestCh
+
     return { accessToken, refreshToken };
   }
 }

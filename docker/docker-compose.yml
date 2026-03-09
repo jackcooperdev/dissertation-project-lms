@@ -1,37 +1,115 @@
+version: '3.9'
+
 services:
   mongo:
     image: mongo:7
-    container_name: lms-mongo
     ports:
       - "27017:27017"
-    environment:
-      MONGO_INITDB_DATABASE: admin
     volumes:
       - mongo_data:/data/db
+    command: ["mongod", "--quiet"]
 
-#  auth:
-#    build:
-#      context: ../services/auth-service
-#      dockerfile: Dockerfile
-#    ports:
-#      - "3000:3000"
-#    environment:
-#      - MONGODB_URI=mongodb://mongo:27017/auth
-#      - JWT_ACCESS_SECRET=dev_access_secret
-#      - JWT_REFRESH_SECRET=dev_refresh_secret
-#
-#
-#
-#  gateway:
-#    build:
-#      context: ../gateway
-#      dockerfile: Dockerfile
-#    ports:
-#      - "8080:8080"
-#    environment:
-#      - JWT_ACCESS_SECRET=dev_access_secret
-#      - AUTH_SERVICE_URL=http://auth:3000
-#
+  auth:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/auth-service
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+
+  assignment:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/assignment-service
+    ports:
+      - "3001:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/assignment
+    env_file:
+      - ../.env
+
+  content:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/content-service
+    ports:
+      - "3002:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/content
+    env_file:
+      - ../.env
+
+  course:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/course-service
+    ports:
+      - "3003:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/course
+    env_file:
+      - ../.env
+
+  translate:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/localization-service
+    ports:
+      - "3004:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/translate
+    env_file:
+      - ../.env
+
+  submission:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/submission-service
+    ports:
+      - "3005:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/submission
+    env_file:
+      - ../.env
+
+  user:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/user-service
+    ports:
+      - "3006:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+
+  gateway:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: gateway
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
 
 volumes:
   mongo_data:

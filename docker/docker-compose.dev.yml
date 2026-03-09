@@ -1,0 +1,153 @@
+version: '3.9'
+
+services:
+  auth:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/auth-service
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../services/auth-service:/app/services/auth-service
+      - auth_node_modules:/app/services/auth-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  assignment:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/assignment-service
+    ports:
+      - "3001:3000"
+    volumes:
+      - ../services/assignment-service:/app/services/assignment-service
+      - assignment_node_modules:/app/services/assignment-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/assignment
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  content:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/content-service
+    ports:
+      - "3002:3000"
+    volumes:
+      - ../services/content-service:/app/services/content-service
+      - content_node_modules:/app/services/content-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/content
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  course:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/course-service
+    ports:
+      - "3003:3000"
+    volumes:
+      - ../services/course-service:/app/services/course-service
+      - course_node_modules:/app/services/course-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/course
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  translate:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/localization-service
+    ports:
+      - "3004:3000"
+    volumes:
+      - ../services/localization-service:/app/services/localization-service
+      - translate_node_modules:/app/services/localization-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/translate
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  submission:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/submission-service
+    ports:
+      - "3005:3000"
+    volumes:
+      - ../services/submission-service:/app/services/submission-service
+      - submission_node_modules:/app/services/submission-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/submission
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  user:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/user-service
+    ports:
+      - "3006:3000"
+    volumes:
+      - ../services/user-service:/app/services/user-service
+      - user_node_modules:/app/services/user-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+    command: pnpm run dev
+
+  gateway:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: gateway
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../gateway:/app/gateway
+      - gateway_node_modules:/app/gateway/node_modules
+    environment:
+      - NODE_ENV=development
+    command: pnpm run dev
+
+volumes:
+  auth_node_modules:
+  assignment_node_modules:
+  content_node_modules:
+  course_node_modules:
+  translate_node_modules:
+  submission_node_modules:
+  user_node_modules:
+  gateway_node_modules:

@@ -24,7 +24,7 @@ export function moduleRouter(module: ModuleService) {
 
         if (specPage) {
             // @ts-ignore
-            const r = await callContentService(process.env.SVC_COTNENT_URL!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
+            const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
             if (!r.ok) {
                 console.log(r)
                 return res.sendStatus(400);
