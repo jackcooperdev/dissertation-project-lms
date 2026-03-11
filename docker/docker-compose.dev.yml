@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   auth:
     build:
@@ -14,10 +12,11 @@ services:
       - auth_node_modules:/app/services/auth-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
 
   assignment:
     build:
@@ -32,10 +31,11 @@ services:
       - assignment_node_modules:/app/services/assignment-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/assignment
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
 
   content:
     build:
@@ -50,10 +50,11 @@ services:
       - content_node_modules:/app/services/content-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/content
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
 
   course:
     build:
@@ -68,10 +69,11 @@ services:
       - course_node_modules:/app/services/course-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/course
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
 
   translate:
     build:
@@ -86,10 +88,11 @@ services:
       - translate_node_modules:/app/services/localization-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/translate
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
 
   submission:
     build:
@@ -104,10 +107,11 @@ services:
       - submission_node_modules:/app/services/submission-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/submission
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
 
   user:
     build:
@@ -122,10 +126,30 @@ services:
       - user_node_modules:/app/services/user-service/node_modules
     environment:
       - NODE_ENV=development
+      - CI=true
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
       - ../.env
-    command: pnpm run dev
+    command: sh -c "pnpm install && pnpm run dev"
+
+  notify:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/notification-service
+    ports:
+      - "3007:3000"
+    volumes:
+      - ../services/notification-service:/app/services/notification-service
+      - notification_node_modules:/app/services/notification-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - CI=true
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+    command: sh -c "pnpm install && pnpm run dev"
 
   gateway:
     build:
@@ -140,7 +164,8 @@ services:
       - gateway_node_modules:/app/gateway/node_modules
     environment:
       - NODE_ENV=development
-    command: pnpm run dev
+      - CI=true
+    command: sh -c "pnpm install && pnpm run dev"
 
 volumes:
   auth_node_modules:
@@ -151,3 +176,4 @@ volumes:
   submission_node_modules:
   user_node_modules:
   gateway_node_modules:
+  notification_node_modules:

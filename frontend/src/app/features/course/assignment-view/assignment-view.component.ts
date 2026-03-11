@@ -110,44 +110,51 @@ export class AssignmentViewComponent implements OnInit {
       this.markdownPreview = atob(this.assignmentData.description);
     });
     this.workService.getSubmission(this.courseId, this.assignmentId,this.userRole).subscribe(data => {
+      console.log(data);
       this.submissionData = data.submission;
       //this.fileList = data.files;
       console.log(this.submissionData);
+      if (!this.submissionData._id) {
+        this.submissionData = null;
+      } else {
       if (this.userRole === 'instructor') {
         // Assume
         let studentList = data.course.students;
-          let finalUserList = studentList;
-          for (let user of finalUserList) {
-            this.addStudentRow(user.name, user._id);
+        let finalUserList = studentList;
+        for (let user of finalUserList) {
+          this.addStudentRow(user.name, user._id);
 
-            let foundSub = data.submissions.find(u => u.student === user._id);
-            console.log(foundSub);
-            if (foundSub) {
-              for (let file of foundSub.files) {
-                this.workService.getFileURL(file._id).subscribe(data2 => {
-                  file.key = data2;
-                })
-              }
-              this.updateSubmission(user.name, foundSub.files, foundSub.createdAt, foundSub._id);
-              if (foundSub.graded) {
-                this.updateGrade(user.name, foundSub.grade)
-              }
+          let foundSub = data.submissions.find(u => u.student === user._id);
+          console.log(foundSub);
+          if (foundSub) {
+            for (let file of foundSub.files) {
+              this.workService.getFileURL(file._id).subscribe(data2 => {
+                file.key = data2;
+              })
+            }
+            this.updateSubmission(user.name, foundSub.files, foundSub.createdAt, foundSub._id);
+            if (foundSub.graded) {
+              this.updateGrade(user.name, foundSub.grade)
             }
           }
+        }
       } else {
         console.log('HELLOWORLD')
         console.log(this.submissionData)
         this.fileList = this.submissionData.files;
-        for (let file of this.fileList) {
-          this.workService.getFileURL(file._id).subscribe(data2 => {
-            console.log(data2);
-            console.log('key above')
-            file.key = data2;
-          })
+        if (this.fileList && this.fileList.length > 0) {
+          for (let file of this.fileList) {
+            this.workService.getFileURL(file._id).subscribe(data2 => {
+              console.log(data2);
+              console.log('key above')
+              file.key = data2;
+            })
+          }
         }
 
-      }
 
+      }
+    }
     });
   }
 

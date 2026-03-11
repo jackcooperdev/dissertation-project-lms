@@ -109,14 +109,14 @@ export function courseRouter(course: CourseService) {
     })
 
     r.post("/", requireServiceRole('admin', 'instructor'), async (req, res) => {
-        const {title, description, courseCode} = req.body;
+        const {title, description, courseCode, notifications} = req.body;
 
         if (!title || !description || !courseCode) {
             return res.status(400).json({message: 'Invalid request'});
         }
 
         try {
-            const result = await course.createCourse(title, description, courseCode, req.headers['x-user-id']);
+            const result = await course.createCourse(title, description, courseCode, req.headers['x-user-id'],notifications);
 
             return res.status(201).json({out: result});
 

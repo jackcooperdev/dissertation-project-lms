@@ -90,7 +90,13 @@ export function assignmentRouter(assignment: AssignmentService) {
             return res.status(200).json({assignments: assignmentList, quizzes: quizList});
             // Grab all
         } else if (req.query.assignmentId) {
+
             let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString(), role);
+            let specCourseInfo = await callCourseService(process.env.SVC_COURSE_URL!,`/?course=${assignmentInd.course}`,user, {method:'GET'});
+            if (!specCourseInfo.ok) {
+                return res.sendStatus(400);
+            }
+            assignmentInd.course = await specCourseInfo.json();
             let original = assignmentInd?.description;
 
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {

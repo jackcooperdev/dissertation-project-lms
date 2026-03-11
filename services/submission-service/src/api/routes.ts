@@ -108,6 +108,13 @@ export function submissionRouter(sub: SubmissionService) {
 
         let assignment: string | undefined = assignmentId?.toString()
 
+        const asData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${assignment}`, user_obj, {method: 'GET'});
+        if (!asData.ok) {
+            return res.sendStatus(502);
+        }
+
+        let asDataP = await asData.json();
+        let courseInstructors = asDataP.assignment.course.instructors
 
         let createdSub = await sub.createSubmission(files, assignment, user, answers);
 
@@ -135,7 +142,19 @@ export function submissionRouter(sub: SubmissionService) {
 
         }
 
-        return res.status(201).send(createdSub);
+        // Send Notifications
+
+        let notification_data = {
+            type: 'submission',
+            student: user,
+            payload: {
+                sub: createdSub,
+                assignment: asDataP.assignment
+            }
+
+        }
+
+        return res.status(201).send(notification_data);
     })
 
     r.put('/:id/grade', requireServiceRole('admin', 'instructor'), async (req, res) => {
@@ -149,10 +168,10 @@ export function submissionRouter(sub: SubmissionService) {
     })
 
     r.put('/changeQMark', requireServiceRole('admin', 'instructor'), async (req, res) => {
-        const {id,question} = req.query;
+        const {id, question} = req.query;
         const {grade} = req.body;
 
-        await sub.updateGrade(id,question, grade);
+        await sub.updateGrade(id, question, grade);
 
         return res.status(200).json({message: 'Graded'});
     })

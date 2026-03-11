@@ -22,15 +22,21 @@ export class CourseService {
         return {'hello': 'world'}
     }
 
-    async createCourse(title: string, description: string, courseCode: any, userID: any) {
+    async createCourse(title: string, description: string, courseCode: any, userID: any, wantNotifications:any) {
         const joinCode = this.generateRandomCode(6);
         const internalIdent = this.generateRandomCode(5);
         const cId = new mongoose.Types.ObjectId();
+
+        let instructors = [{
+            instructor:userID,
+            notifications:wantNotifications
+        }]
 
         const newCourse = new CourseModel({
             _id: cId,
             title,
             description,
+            instructors,
             courseCode,
             joinCode,
             internalIdent,
@@ -62,7 +68,7 @@ export class CourseService {
             assigned: {
                 $or: [
                     {owner: userId},
-                    {instructors: userId},
+                    {"instructors.instructor": userId},
                     {students: userId}
                 ]
             }

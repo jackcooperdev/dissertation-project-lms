@@ -121,6 +121,17 @@ export function createGatewayApp(cfg: {
             serviceSecret: process.env.SERVICE_JWT_SECRET!
         })
     );
+    app.use(
+        "/api/notify",
+        requireAuth,
+        createServiceProxy({
+            mountPath: "/api/notify",
+            target: services.notify,
+            rewritePrefix: "/api/notify",
+            serviceName: "notification-service",
+            serviceSecret: process.env.SERVICE_JWT_SECRET!
+        })
+    );
 
     /*  // Example: instructor/admin-only route
       app.use(

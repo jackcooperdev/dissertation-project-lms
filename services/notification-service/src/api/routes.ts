@@ -1,13 +1,12 @@
-import {UserService} from "../application/user-service.js";
+import {NotificationService} from "../application/notification-service.js";
 import {Router} from "express";
 import {requireServiceRole} from "../security/require-role.js";
 
-export function userRouter(user:UserService) {
+export function userRouter(user:NotificationService) {
     const r = Router();
 
-    r.get("/get/:id",requireServiceRole('admin','instructor'),async (req: any, res: any) => {
-        let userData = await user.getUserData(req.params.id);
-        return res.status(200).json(userData);
+    r.post("/",requireServiceRole('admin','instructor'),async (req: any, res: any) => {
+        return res.status(200).json(req.body);
     })
 
     return r

@@ -2,16 +2,16 @@ import express from 'express';
 import {requireInternalService} from "../security/require-gateway.js";
 import morgan from "morgan";
 import { userRouter} from "./routes.js";
-import {UserService} from "../application/user-service.js";
+import {NotificationService} from "../application/notification-service.js";
 
 export function createApp() {
     const app = express();
 
-    const userService = new UserService();
+    const userService = new NotificationService();
 
     const requireFromGateway = requireInternalService({
         serviceSecret: process.env.SERVICE_JWT_SECRET!,
-        serviceName: "user-service"
+        serviceName: "notification-service"
     });
 
     app.use(requireFromGateway);

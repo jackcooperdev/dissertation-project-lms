@@ -6,7 +6,10 @@ const CourseSchema = new mongoose.Schema(
     courseCode: { type: String, required: true, unique: true },
     description: { type: String, required: true },
     owner: { type: mongoose.Schema.Types.ObjectId, required: true },
-    instructors: [{ type: mongoose.Schema.Types.ObjectId }],
+    instructors: [{
+        instructor: {type: mongoose.Schema.Types.ObjectId},
+        notifications:{type:Boolean, required:true, default: false},
+    }],
     hideFromGlobal: { type: Boolean, default: false },
     joinFromCode: { type: Boolean, default: false },
     joinCode: { type: String, required: false },

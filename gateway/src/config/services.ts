@@ -5,7 +5,8 @@ export interface ServiceMap {
   submission: string;
   assignment: string;
   user:string;
-  local:string
+  local:string;
+  notify:string;
 }
 
 export function loadServices(): ServiceMap {
@@ -16,6 +17,7 @@ export function loadServices(): ServiceMap {
     submission: process.env.SVC_SUBMISSION_URL || "http://localhost:6001",
     assignment:process.env.SVC_ASSIGNMENT_URL || 'http://localhost:5001',
     user:process.env.SVC_ASSIGNMENT_URL || 'http://localhost:8000',
-    local:process.env.SVC_LOCAL_URL || 'http://localhost:9001'
+    local:process.env.SVC_LOCAL_URL || 'http://localhost:9001',
+    notify:process.env.SVC_NOTIFY_URL || 'http://localhost:9002',
   };
 }

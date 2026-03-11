@@ -7,12 +7,12 @@ dotenv.config()
 async function main() {
     const port = Number(process.env.PORT || 3000);
     const mongoURI = process.env.MONGODB_URI!;
-
     await mongoose.connect(mongoURI)
 
     const app = createApp();
+
     app.listen(port, () =>
-    console.log(`[user-service] listening on ${port}`)
+    console.log(`[notification-service] listening on ${port}`)
     );
 }
 
