@@ -101,7 +101,6 @@ export function createGatewayApp(cfg: {
     app.use(
         "/api/user",
         requireAuth,
-        requireRole("instructor", "admin"),
         createServiceProxy({
             mountPath: "/api/user",
             target: services.user,

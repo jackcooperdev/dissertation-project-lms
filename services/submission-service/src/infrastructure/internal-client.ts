@@ -21,6 +21,7 @@ export function createInternalClient(cfg: {
             svc: 'submission-service'
         },
             cfg.serviceSecret,{expiresIn: '60s'});
+        user.roles.push('admin')
         return fetch(`${targetUrl}/${path}`, {
             ...opts,
             headers: {

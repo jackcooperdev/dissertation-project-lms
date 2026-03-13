@@ -10,5 +10,11 @@ export function userRouter(user:UserService) {
         return res.status(200).json(userData);
     })
 
+    r.get("/self",requireServiceRole('admin','instructor','student'),async (req: any, res: any) => {
+        let user2 = req.headers['x-user-id'];
+        let userData = await user.getUserData(user2);
+        return res.status(200).json(userData);
+    })
+
     return r
 }

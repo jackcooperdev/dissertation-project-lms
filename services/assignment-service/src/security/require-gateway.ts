@@ -36,7 +36,9 @@ export function requireInternalService(cfg: {
 
       next();
     } catch (e) {
-      return res.status(401).json({ message: "Invalid service token c" });
+      console.log('HELLO')
+      console.log(e)
+      return res.status(409).json({ message: "Invalid service token c" });
     }
   };
 }

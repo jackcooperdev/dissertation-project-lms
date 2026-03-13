@@ -18,7 +18,7 @@ export class SubmissionService {
             student: userId
         });
 
-        //await newSub.save();
+        await newSub.save();
         return newSub;
     }
 

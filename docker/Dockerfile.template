@@ -12,7 +12,7 @@ COPY ${SERVICE_PATH}/package.json ./
 COPY ${SERVICE_PATH}/pnpm-lock.yaml* ./
 
 # Install dependencies
-RUN pnpm install
+RUN pnpm install --no-frozen-lockfile
 
 # Copy the rest of the service
 COPY ${SERVICE_PATH} ./

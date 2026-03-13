@@ -26,6 +26,11 @@ export function submissionRouter(sub: SubmissionService) {
         serviceSecret: process.env.SERVICE_JWT_SECRET!
     })
 
+    const callNotifyService = createInternalClient({
+        serviceName: 'notification-service',
+        serviceSecret: process.env.SERVICE_JWT_SECRET!
+    })
+
 
     r.get('/', requireServiceRole('admin', 'instructor'), async (req, res) => {
         const user = (req as any).user;
@@ -108,13 +113,6 @@ export function submissionRouter(sub: SubmissionService) {
 
         let assignment: string | undefined = assignmentId?.toString()
 
-        const asData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${assignment}`, user_obj, {method: 'GET'});
-        if (!asData.ok) {
-            return res.sendStatus(502);
-        }
-
-        let asDataP = await asData.json();
-        let courseInstructors = asDataP.assignment.course.instructors
 
         let createdSub = await sub.createSubmission(files, assignment, user, answers);
 
@@ -149,12 +147,17 @@ export function submissionRouter(sub: SubmissionService) {
             student: user,
             payload: {
                 sub: createdSub,
-                assignment: asDataP.assignment
             }
 
         }
 
-        return res.status(201).send(notification_data);
+        const sendNotifs = await callNotifyService(process.env.SVC_NOTIFY_URL!, ``, user_obj, {method: 'POST',body:JSON.stringify(notification_data),headers: { "Content-Type": "application/json" } });
+
+        if (!sendNotifs.ok) {
+            console.log('fail')
+        }
+
+        return res.status(201).send(createdSub);
     })
 
     r.put('/:id/grade', requireServiceRole('admin', 'instructor'), async (req, res) => {
