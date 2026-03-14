@@ -18,7 +18,6 @@ export function createGatewayApp(cfg: {
         jwtAccessSecret: cfg.jwtAccessSecret
     });
     app.use(morgan('dev'))
-
     app.use(cors({
         origin: "http://localhost:4200",
         credentials: true,
@@ -28,6 +27,7 @@ export function createGatewayApp(cfg: {
 
 
     app.get("/health", (_req, res) => res.status(200).json({ok: true}));
+    app.get("/api/config", (_req, res) => res.status(200).json({name: process.env.APP_NAME}));
 
     // Public routes
     app.use(
