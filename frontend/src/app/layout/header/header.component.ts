@@ -1,9 +1,9 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {AuthService} from '../../core/services/auth.service';
 import {Router} from '@angular/router';
 import {jwtDecode} from "jwt-decode";
 import {Subject, takeUntil} from 'rxjs';
 import {TranslateService} from '@ngx-translate/core';
+import {OAuthWrapperService} from '../../core/services/oauth.service';
 
 @Component({
   selector: 'app-header',
@@ -15,26 +15,26 @@ import {TranslateService} from '@ngx-translate/core';
 export class HeaderComponent implements OnInit, OnDestroy {
   isLoggedIn$: any = false;
   isLoggedIn: any = false;
-  userRole: string = "Student";
+  userRole: string = "default";
   jwt: any = {};
   private destroy$ = new Subject<void>();
   token: string | null = '';
-  avatarUrl = '';
+  avatarUrl:any = '';
 
-  constructor(private auth: AuthService, private router: Router, private translate: TranslateService) {
+  constructor( private router: Router, private translate: TranslateService,private oauth:OAuthWrapperService) {
   }
 
   ngOnInit() {
-    this.auth.isLoggedIn$
+    this.oauth.isLoggedIn$
       .pipe(takeUntil(this.destroy$))
       .subscribe(isLoggedIn => {
         this.isLoggedIn = isLoggedIn;
-        if (this.auth.userRole) {
-          let t1 = this.auth.userRole;
+        console.log(isLoggedIn);
+        if (this.oauth.userRole) {
+          let t1 = this.oauth.userRole;
           this.userRole = t1.charAt(0).toUpperCase() + t1.slice(1);
         }
-
-        this.aquireGrav()
+        this.avatarUrl = this.oauth.userGrav;
       });
 
   }
@@ -48,18 +48,21 @@ export class HeaderComponent implements OnInit, OnDestroy {
   this.translate.use(lang);
   localStorage.setItem('lang', lang);
 }
-
+login() {
+    this.oauth.login();
+}
 
   logout() {
-    this.auth.logout();
-    this.router.navigate(['/login']);
+    this.oauth.logout();
   }
 
   aquireGrav() {
-    this.token = this.auth.token;
+    //this.token = this.auth.token;
     if (this.token) {
       this.jwt = jwtDecode(this.token);
       this.avatarUrl = this.jwt?.avatar;
+    } else {
+      alert('no')
     }
   }
 

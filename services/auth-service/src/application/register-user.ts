@@ -14,21 +14,45 @@ export async function registerUser(
     throw new Error("USER_EXISTS");
   }
 
+  // Check if Email is in allowed domains.
+  let allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
+
+  const regex = /^([A-Za-z0-9._%+-]+)(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
+
+  const match = email.match(regex);
+
+  if (match) {
+    const head = match[1];
+    const domain = match[2];
+
+    if (!allowed_emails.includes(domain)) {
+      throw new Error("INVALID_EMAIL");
+    }
+
+
+  } else {
+    throw new Error("INVALID_EMAIL");
+  }
+
   const passwordHash = await bcrypt.hash(password, 10);
   const { token, tokenHash, expiresAt } = generateVerificationToken();
 
-  await UserModel.create({
+  let newUser = new UserModel({
     name,
     email,
     passwordHash,
     verified: false,
-    roles: ["student"],
+    roles: ["unverified"],
     verifyTokenHash: tokenHash,
     verifyTokenExpiresAt: expiresAt
-  });
+  })
+
+  await newUser.save();
 
   // Only plaintext ever leaves the system via email
-  await emailSender.sendVerificationEmail(email, token);
+  emailSender.sendVerificationEmail(email, token).then(r => {
+    console.log('Sent verification email');
+  });
 
-  return { verifyToken: token, expiresAt };
+  return { verifyToken: token, expiresAt,user:newUser };
 }

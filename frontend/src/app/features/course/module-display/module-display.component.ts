@@ -5,7 +5,6 @@ import {ModuleService} from '../../../core/services/module.service';
 import {CourseService} from '../../../core/services/course.service';
 import {Subscription} from 'rxjs';
 import {FormControl} from '@angular/forms';
-import {AuthService} from '../../../core/services/auth.service';
 import {CreateCourseData} from '../../create-course-dialog/create-course-dialog.component';
 import {WorkService} from '../../../core/services/work.service';
 
@@ -59,12 +58,13 @@ export class ModuleDisplayComponent implements OnInit {
   private modSub: Subscription;
   private courseSub: Subscription;
 
-  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private authService: AuthService, private workService: WorkService) {
+  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private workService: WorkService) {
   }
 
   ngOnInit() {
     console.log('INITIT')
-    this.userRole = this.authService.userRole;
+    //this.userRole = this.authService.userRole;
+    this.userRole = 'CHANGE_ME'
     this.route.paramMap.subscribe(params => {
       this.courseId = params.get("id");
       this.modID = params.get("modId");
@@ -243,7 +243,7 @@ export class ModuleDisplayComponent implements OnInit {
     };
 
     xhr.open('POST', 'http://localhost:8080/api/content/course', true);
-    xhr.setRequestHeader('Authorization', `Bearer ${this.authService.token}`);
+    //xhr.setRequestHeader('Authorization', `Bearer ${this.authService.token}`);
     xhr.send(formData);
   }
 }

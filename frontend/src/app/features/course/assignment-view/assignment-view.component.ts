@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {HttpClient, HttpEventType} from '@angular/common/http';
 import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import {WorkService} from '../../../core/services/work.service';
-import {AuthService} from '../../../core/services/auth.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 import {MatTableDataSource} from '@angular/material/table';
@@ -93,7 +92,7 @@ export class AssignmentViewComponent implements OnInit {
   // @ts-ignore
   dataSource = new MatTableDataSource<AssignmentSubmission>([]);
 
-  constructor(private http: HttpClient, private workService: WorkService, private auth: AuthService, private router: Router, private route: ActivatedRoute, private courseService: CourseService) {
+  constructor(private http: HttpClient, private workService: WorkService, private router: Router, private route: ActivatedRoute, private courseService: CourseService) {
   }
 
   ngOnInit() {
@@ -101,7 +100,8 @@ export class AssignmentViewComponent implements OnInit {
       console.log(params);
       this.courseIdent = params.get('id');
       this.assignmentId = params.get('assignID');
-      this.userRole = this.auth.userRole;
+      //this.userRole = this.auth.userRole;
+      this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
     this.workService.getAssignment(this.courseId, this.assignmentId).subscribe(data => {
@@ -403,7 +403,7 @@ export class AssignmentViewComponent implements OnInit {
     };
 
     xhr.open('POST', 'http://localhost:8080/api/content/submission', true);
-    xhr.setRequestHeader('Authorization', `Bearer ${this.auth.token}`);
+    //xhr.setRequestHeader('Authorization', `Bearer ${this.auth.token}`);
     xhr.send(formData);
   }
 

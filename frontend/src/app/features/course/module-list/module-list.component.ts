@@ -6,7 +6,6 @@ import {CourseService} from '../../../core/services/course.service';
 import {Subscription} from 'rxjs';
 import {CreateCatComponent} from '../create-cat/create-cat.component';
 import {MatDialog} from '@angular/material/dialog';
-import {AuthService} from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-module-list',
@@ -28,7 +27,7 @@ export class ModuleListComponent implements OnInit {
   private courseSub: Subscription;
 
 
-  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog,private auth: AuthService ) {
+  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
   }
 
   ngOnInit() {
@@ -42,7 +41,8 @@ export class ModuleListComponent implements OnInit {
     this.moduleService.getModules(this.courseId);
     this.modSub = this.moduleService.getModulesUpdateListener().subscribe(module => {
       this.module = module.mods;
-      this.userRole = this.auth.userRole;
+      //this.userRole = this.auth.userRole;
+      this.userRole = 'CHANGE_ME'
     })
   }
 

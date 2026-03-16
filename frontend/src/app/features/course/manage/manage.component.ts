@@ -4,7 +4,6 @@ import {HttpClient} from '@angular/common/http';
 import {CourseService} from '../../../core/services/course.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {MatDialog} from '@angular/material/dialog';
-import {AuthService} from '../../../core/services/auth.service';
 import {Subscription} from 'rxjs';
 import {AssignmentSubmission} from '../assignment-view/assignment-view.component';
 
@@ -48,14 +47,15 @@ export class ManageComponent {
   // @ts-ignore
   dataSource = new MatTableDataSource<StudentList>([]);
 
-  constructor(private http: HttpClient, private route: ActivatedRoute, private courseService: CourseService, private router: Router, private dialog: MatDialog, private auth: AuthService) {
+  constructor(private http: HttpClient, private route: ActivatedRoute, private courseService: CourseService, private router: Router, private dialog: MatDialog) {
   }
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       console.log(params);
       this.courseIdent = params.get('id');
-      this.userRole = this.auth.userRole
+      //this.userRole = this.auth.userRole
+      this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
     this.courseSub = this.courseService.getCourseUpdateListener().subscribe((courseData: { courses: any[] }) => {

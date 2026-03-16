@@ -1,5 +1,4 @@
 import {Component} from '@angular/core';
-import {AuthService} from '../../../core/services/auth.service';
 import {Router} from '@angular/router';
 import {FormControl, Validators} from '@angular/forms';
 
@@ -12,7 +11,7 @@ import {FormControl, Validators} from '@angular/forms';
 export class RegisterComponent {
 
 
-  constructor(private auth: AuthService, private router: Router) {
+  constructor( private router: Router) {
   }
 
   name = new FormControl('', [Validators.required]);
@@ -51,7 +50,7 @@ export class RegisterComponent {
       return;
     }
 
-    this.auth.register({
+/*    this.auth.register({
       email: this.email.value!,
       name: this.name.value!,
       password: this.password.value!,
@@ -63,7 +62,7 @@ export class RegisterComponent {
       error: (err: Error) => {
         this.error = err.message;
       }
-    });
+    });*/
   }
 
 }

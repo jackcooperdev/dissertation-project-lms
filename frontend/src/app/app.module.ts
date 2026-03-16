@@ -49,6 +49,10 @@ import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import { ManageComponent } from './features/course/manage/manage.component';
 import { QuizListComponent } from './features/course/quiz-list/quiz-list.component';
 import { QuizViewComponent } from './features/course/quiz-view/quiz-view.component';
+import { VerifyEmailComponent } from './features/auth/verify-email/verify-email.component';
+import { VerifyConfirmedComponent } from './features/auth/verify-confirmed/verify-confirmed.component';
+import { CallbackComponent } from './features/auth/callback/callback.component';
+import {OAuthModule} from 'angular-oauth2-oidc';
 
 
 
@@ -72,11 +76,14 @@ import { QuizViewComponent } from './features/course/quiz-view/quiz-view.compone
     ManageComponent,
     QuizListComponent,
     QuizViewComponent,
+    VerifyEmailComponent,
+    VerifyConfirmedComponent,
+    CallbackComponent,
 
   ],
   imports: [
     BrowserModule,
-
+    OAuthModule.forRoot(),
     FormsModule,
     MarkdownModule.forRoot({}),
     HttpClientModule,

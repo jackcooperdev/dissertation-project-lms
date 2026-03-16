@@ -14,11 +14,17 @@ import {AssignmentViewComponent} from './features/course/assignment-view/assignm
 import {ManageComponent} from './features/course/manage/manage.component';
 import {QuizListComponent} from './features/course/quiz-list/quiz-list.component';
 import {QuizViewComponent} from './features/course/quiz-view/quiz-view.component';
+import {VerifyEmailComponent} from './features/auth/verify-email/verify-email.component';
+import {VerifyConfirmedComponent} from './features/auth/verify-confirmed/verify-confirmed.component';
+import {CallbackComponent} from './features/auth/callback/callback.component';
 
 const routes: Routes = [
   {path: '', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegisterComponent},
+  {path: 'verify', component: VerifyEmailComponent},
+  {path:'auth/callback', component:CallbackComponent},
+  {path: 'verify-complete',component: VerifyConfirmedComponent},
   {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: 'course/:id/module/:modId', component: ModuleDisplayComponent},
   {path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent},

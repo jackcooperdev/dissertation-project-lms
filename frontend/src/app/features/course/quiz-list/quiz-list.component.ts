@@ -6,7 +6,6 @@ import {CourseService} from '../../../core/services/course.service';
 import {MatDialog} from '@angular/material/dialog';
 import {CreateCatComponent} from '../create-cat/create-cat.component';
 import {CreateAssignmentComponent} from '../create-assignment/create-assignment.component';
-import {AuthService} from '../../../core/services/auth.service';
 
 @Component({
     selector: 'app-quiz-list',
@@ -26,7 +25,7 @@ export class QuizListComponent implements OnInit {
   courseId: any;
   startingLoc: any = "";
 
-  constructor(private assignService: WorkService, private route: ActivatedRoute, private courseService: CourseService,  private dialog: MatDialog,private auth: AuthService) {
+  constructor(private assignService: WorkService, private route: ActivatedRoute, private courseService: CourseService,  private dialog: MatDialog) {
   }
 
 
@@ -34,7 +33,8 @@ export class QuizListComponent implements OnInit {
     this.route.paramMap.subscribe(params => {
       console.log(params);
       this.courseIdent = params.get('id');
-      this.userRole = this.auth.userRole
+      //this.userRole = this.auth.userRole
+      this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
 

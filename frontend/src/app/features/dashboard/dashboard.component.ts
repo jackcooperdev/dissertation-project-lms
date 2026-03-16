@@ -7,7 +7,6 @@ import {Router} from '@angular/router';
 import {MatDialog} from '@angular/material/dialog';
 import {JoinCourseDialogComponent} from '../join-course-dialog/join-course-dialog.component';
 import {CreateCourseData, CreateCourseDialogComponent} from '../create-course-dialog/create-course-dialog.component';
-import {AuthService} from '../../core/services/auth.service';
 
 @Component({
     selector: 'app-dashboard',
@@ -23,12 +22,13 @@ export class DashboardComponent implements OnInit {
   private courseSub: Subscription;
 
 
-  constructor(private http: HttpClient, private courseService: CourseService, private router: Router,private dialog: MatDialog, private auth: AuthService) {}
+  constructor(private http: HttpClient, private courseService: CourseService, private router: Router,private dialog: MatDialog) {}
 
 
   ngOnInit() {
     console.log('Hello World')
-    this.userRole = this.auth.userRole;
+    //this.userRole = this.auth.userRole;
+    this.userRole = 'CHANGE_ME'
      // @ts-ignore
     this.courseSub = this.courseService.getCourseUpdateListener().subscribe((courseData: { courses: any[] }) => {
       this.courses = courseData.courses;

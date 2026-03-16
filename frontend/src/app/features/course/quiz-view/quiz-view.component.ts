@@ -1,7 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {WorkService} from '../../../core/services/work.service';
-import {AuthService} from '../../../core/services/auth.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
@@ -72,7 +71,6 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     private http: HttpClient,
     private translate: TranslateService,
     private workService: WorkService,
-    private auth: AuthService,
     private router: Router,
     private route: ActivatedRoute,
     private courseService: CourseService,
@@ -84,7 +82,8 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.route.paramMap.subscribe(param => {
       this.courseIdent = param.get('id');
       this.quizId = param.get('assignID');
-      this.userRole = this.auth.userRole;
+      //this.userRole = this.auth.userRole;
+      this.userRole = 'CHANGE_ME'
     });
 
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);

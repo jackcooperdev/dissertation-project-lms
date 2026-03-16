@@ -10,13 +10,11 @@ passport.use(
 
       try {
         const user = await UserModel.findOne({ email });
+
         if (!user) return done(null, false, { message: "Invalid credentials" });
 
         const ok = await bcrypt.compare(password, user.passwordHash);
         if (!ok) return done(null, false, { message: "Invalid credentials" });
-
-        if (!user.verified)
-          return done(null, false, { message: "Account not verified" });
 
         return done(null, user);
       } catch (err) {

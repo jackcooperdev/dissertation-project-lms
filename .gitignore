@@ -7,3 +7,9 @@ coverage
 cypress/videos
 cypress/screenshots
 services/*/.env
+services/*/node_modules
+services/*/.pnpm-store
+gateway/node_modules
+gateway/.pnpm-store
+gateway/pnpm-lock.yaml
+services/*/pnpm-lock.yaml

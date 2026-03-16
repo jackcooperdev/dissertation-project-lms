@@ -1,0 +1,19 @@
+<div class="auth-container">
+  <mat-card appearance="outlined" class="auth-card">
+    <h1 class="title">{{ 'AUTH.EMAIL_VERIFIED' | translate }}</h1>
+
+    <p class="verify-message">
+      {{ 'AUTH.EMAIL_VERIFIED_MSG' | translate }}
+    </p>
+
+    <button
+      class="full-width sign-in-btn"
+      color="primary"
+      mat-flat-button
+      routerLink="/login"
+      type="button"
+    >
+      {{ 'AUTH.GO_TO_LOGIN' | translate }}
+    </button>
+  </mat-card>
+</div>

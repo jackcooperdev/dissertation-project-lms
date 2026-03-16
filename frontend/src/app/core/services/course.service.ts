@@ -4,7 +4,6 @@ import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {Router} from '@angular/router';
 import {StorageService} from './storage.service';
 import {catchError, tap} from 'rxjs/operators';
-import {LoginRequest, LoginResponse} from './auth.service';
 
 export interface CourseCreateRequest {
   title: string;

@@ -48,9 +48,10 @@ export function courseRouter(course: CourseService) {
 
     })
 
-    r.get("/assigned", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
+    r.get("/assigned", requireServiceRole('admin', 'student', 'instructor','unverified'), async (req, res) => {
          const user = (req as any).user;
         let courses = await course.getCourses('assigned', req.headers['x-user-id'], null);
+        console.log('fair dinkum your through');
         if (req.headers['x-user-roles'] !== 'instructor') {
             // @ts-ignore
             delete courses.courses[0].students

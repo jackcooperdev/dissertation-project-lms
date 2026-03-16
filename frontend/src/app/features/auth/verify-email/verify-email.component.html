@@ -1,0 +1,29 @@
+<div class="auth-container">
+  <mat-card appearance="outlined" class="auth-card">
+    <h1 class="title">{{ 'AUTH.VERIFY_EMAIL' | translate }}</h1>
+
+    <form (ngSubmit)="resend()" autocomplete="off">
+
+      @if (error) {
+        <mat-error class="form-error">
+          {{ error }}
+        </mat-error>
+      }
+
+      <p class="verify-message">
+        {{ 'AUTH.VERIFY_EMAIL_MSG' | translate }}
+      </p>
+
+      <button
+        class="full-width sign-in-btn"
+        color="primary"
+        mat-flat-button
+        type="submit"
+      >
+        {{ 'AUTH.RESEND_EMAIL' | translate }}
+      </button>
+
+
+    </form>
+  </mat-card>
+</div>

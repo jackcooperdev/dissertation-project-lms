@@ -8,7 +8,6 @@ import {loadServices} from "./config/services.js"
 import morgan from 'morgan';
 
 export function createGatewayApp(cfg: {
-    authServiceUrl: string;
     jwtAccessSecret: string;
 }) {
     const app = express();
@@ -24,26 +23,45 @@ export function createGatewayApp(cfg: {
         methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allowedHeaders: ["Content-Type", "Authorization","x-user-lang"]
     }));
-
-
     app.get("/health", (_req, res) => res.status(200).json({ok: true}));
     app.get("/api/config", (_req, res) => res.status(200).json({name: process.env.APP_NAME}));
+// Serve discovery without proxy
+    app.get("/.well-known/openid-configuration", (_req, res) => {
+        res.setHeader("Access-Control-Allow-Origin", "http://localhost:4200");
+        res.setHeader("Access-Control-Allow-Credentials", "true");
+        res.json({
+            issuer: "http://localhost:8080",
+            authorization_endpoint: "http://localhost:8080/api/auth/oauth/authorize",
+            token_endpoint: "http://localhost:8080/api/auth/oauth/token",
+            code_challenge_methods_supported: ["S256"],
+            grant_types_supported: ["authorization_code","refresh_token"]
+        });
+    });
 
     // Public routes
-    app.use(
-        "/api/auth",
-        createProxyMiddleware({
-            target: services.auth,
-            changeOrigin: true,
-            pathRewrite: {"^/api/auth": ""},
-            on: {
-                error(_err, _req, res) {
-                    // @ts-ignore
-                    res.status(502).json({message: "Auth service unavailable"});
+// In your Gateway proxy
+
+    app.use('/api/auth', createProxyMiddleware({
+        target: services.auth,
+        changeOrigin: true,
+        pathRewrite: { '^/api/auth': '' },
+        cookieDomainRewrite: '', // optional: keep cookie domain relative
+        on: {
+            proxyReq(proxyReq, req, _res) {
+                if (req.headers.cookie) {
+                    proxyReq.setHeader('Cookie', req.headers.cookie);
+                }
+            },
+            proxyRes(proxyRes, req, res) {
+                const setCookie = proxyRes.headers['set-cookie'];
+                proxyRes.headers['Access-Control-Allow-Origin'] = 'http://localhost:4200';
+                proxyRes.headers['Access-Control-Allow-Credentials'] = 'true';
+                if (setCookie) {
+                    res.setHeader('Set-Cookie', setCookie);
                 }
             }
-        })
-    );
+        }
+    }));
 
 
     app.use(

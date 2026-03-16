@@ -1,0 +1,30 @@
+export type OAuthClient = {
+    id: string
+    secret?: string
+    redirectUris: string[]
+    grants: string[]
+}
+
+export const oauthClients: OAuthClient[] = [
+
+    {
+        id: "angular-spa",
+        redirectUris: [
+            "http://localhost:4200/auth/callback"
+        ],
+        grants: ["authorization_code","refresh_token"]
+    },
+
+    {
+        id: "apidog",
+        secret: process.env.APIDOG_SECRET,
+        redirectUris: [
+            "https://oauth.pstmn.io/v1/callback"
+        ],
+        grants: ["authorization_code","refresh_token"]
+    }
+
+];
+export function getClient(clientId: string) {
+    return oauthClients.find(c => c.id === clientId);
+}
