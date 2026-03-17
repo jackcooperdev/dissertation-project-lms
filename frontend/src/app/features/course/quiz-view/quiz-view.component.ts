@@ -89,7 +89,6 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
 
     this.workService.getAssignment(this.courseId, this.quizId).subscribe(data => {
-      console.log(data);
       this.quizData = data;
       this.questions = this.quizData.questions;
 
@@ -111,10 +110,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
       this.markdownPreview = atob(this.quizData.description);
     });
     this.workService.getSubmission(this.courseId, this.quizId, this.userRole).subscribe(data => {
-      console.log(data.submissions);
       if (data.submission && data.submission._id) {
-        console.log(data.submission);
-        console.log('FOUND')
         this.submitted = true;
         this.subData = data.submission;
         this.finalGrade = Math.round(this.subData.grade / this.quizData.maxMarks)
@@ -135,12 +131,8 @@ export class QuizViewComponent implements OnInit, OnDestroy {
                 obj.exists = true;
               }
             }
-            console.log(obj)
             this.submissions.push(obj)
           }
-
-
-        console.log(this.submissions)
 
         this.testSub = data.submissions[0];
 
@@ -149,20 +141,16 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   }
 
   changeMarks(qId: any) {
-    console.log(this.testSub)
     let newGrade = prompt("Enter Grade:")
     this.workService.gradeQuizQuestion(this.testSub._id,qId,newGrade).subscribe(data => {
       this.testSub.answers[qId].marks = newGrade
-      console.log(data);
       this.reloadRoute()
     })
   }
 
   handleStudentQuiz(answers: any) {
     this.quizForm.disable()
-    console.log(answers)
     for (let ques of Object.keys(answers.answers)) {
-      console.log(ques)
       let quesData = answers[ques]
       this.quizForm.get(ques)?.setValue(answers.answers[ques].answer)
     }
@@ -180,11 +168,9 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   handleSubmittedQuiz() {
     this.quizForm.disable()
     for (let ques of Object.keys(this.subData.answers)) {
-      console.log(ques)
       let quesData = this.subData.answers[ques]
 
       this.quizForm.get(ques)?.setValue(this.subData.answers[ques].answer)
-      console.log(this.quizForm.get(ques)?.value);
     }
     //this.quizForm.get('6994e95529e896fa2e0f313f')?.setValue('test');
     //this.quizForm.get('6994e7fb304bc4f1f4adda55')?.setValue('a car');
@@ -210,11 +196,9 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     }, 1000);
   }
     saveModule() {
-    console.log(this.currentSendValue)
     this.workService.updateContent({pageContent: this.currentSendValue}, this.quizId)
       .subscribe({
         next: () => {
-          console.log('saved')
           this.markdownContent = atob(this.currentSendValue);
           this.saveUnlocked = false;
         },
@@ -253,9 +237,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.stopTimer();
     this.quizForm.disable();
 
-    console.log('Form Value:', this.quizForm.value);
     this.workService.sendQuiz(this.quizForm.value,this.quizData._id).subscribe(out => {
-      console.log('RAN')
       this.reloadRoute();
     })
   }

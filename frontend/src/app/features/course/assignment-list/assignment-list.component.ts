@@ -31,7 +31,6 @@ export class AssignmentListComponent implements OnInit {
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
-      console.log(params);
       this.courseIdent = params.get('id');
       //this.userRole = this.auth.userRole
       this.userRole = 'CHANGE_ME'
@@ -40,8 +39,6 @@ export class AssignmentListComponent implements OnInit {
 
     this.assignService.getAssignmentList(this.courseId);
     this.asSub = this.assignService.getAssignUpdateListener().subscribe(assignment => {
-      console.log('REAL')
-      console.log(assignment);
       this.assignments = assignment.assignments;
       this.pastAssignments = []
       this.overdue = []
@@ -75,7 +72,6 @@ export class AssignmentListComponent implements OnInit {
       .afterClosed()
       .subscribe(name => {
         if (name) {
-          console.log('User entered:', name);
             this.assignService.getAssignmentList(this.courseId);
         }
       });

@@ -13,8 +13,6 @@ export class AuthGuard implements CanActivate {
   canActivate(): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {
     // Check if token exists
     if (this.oauth.token) {
-      console.log('token', this.oauth.token);
-
       if (this.oauth.userRole === 'unverified') {
           this.router.navigate(['/verify']);
       }

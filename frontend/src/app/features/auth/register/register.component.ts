@@ -1,6 +1,7 @@
 import {Component} from '@angular/core';
 import {Router} from '@angular/router';
 import {FormControl, Validators} from '@angular/forms';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 @Component({
   selector: 'app-register',
@@ -11,7 +12,7 @@ import {FormControl, Validators} from '@angular/forms';
 export class RegisterComponent {
 
 
-  constructor( private router: Router) {
+  constructor( private router: Router, private auth:OAuthWrapperService) {
   }
 
   name = new FormControl('', [Validators.required]);
@@ -50,19 +51,18 @@ export class RegisterComponent {
       return;
     }
 
-/*    this.auth.register({
+   this.auth.register({
       email: this.email.value!,
       name: this.name.value!,
       password: this.password.value!,
     }).subscribe({
       next: () => {
-        console.log('REGISTERED')
           this.router.navigate(['/dashboard']);
       },
       error: (err: Error) => {
         this.error = err.message;
       }
-    });*/
+    });
   }
 
 }

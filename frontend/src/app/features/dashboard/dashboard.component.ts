@@ -7,6 +7,7 @@ import {Router} from '@angular/router';
 import {MatDialog} from '@angular/material/dialog';
 import {JoinCourseDialogComponent} from '../join-course-dialog/join-course-dialog.component';
 import {CreateCourseData, CreateCourseDialogComponent} from '../create-course-dialog/create-course-dialog.component';
+import {OAuthWrapperService} from '../../core/services/oauth.service';
 
 @Component({
     selector: 'app-dashboard',
@@ -15,31 +16,31 @@ import {CreateCourseData, CreateCourseDialogComponent} from '../create-course-di
     standalone: false
 })
 export class DashboardComponent implements OnInit {
-
+  joinCourseText = 'COURSE.JOIN'
   courses:any[] = [];
   userRole:string | null = "student";
   // @ts-ignore
   private courseSub: Subscription;
 
 
-  constructor(private http: HttpClient, private courseService: CourseService, private router: Router,private dialog: MatDialog) {}
+  constructor(private http: HttpClient, private courseService: CourseService, private router: Router,private dialog: MatDialog, private auth:OAuthWrapperService) {}
 
 
   ngOnInit() {
-    console.log('Hello World')
-    //this.userRole = this.auth.userRole;
-    this.userRole = 'CHANGE_ME'
+    this.userRole = this.auth.userRole;
+    //this.userRole = 'CHANGE_ME'
      // @ts-ignore
+    if (this.userRole !== 'student') {
+      this.joinCourseText = "COURSE.JOIN_TEACHER"
+    }
     this.courseSub = this.courseService.getCourseUpdateListener().subscribe((courseData: { courses: any[] }) => {
       this.courses = courseData.courses;
-      console.log(this.courses)
     });
     this.courseService.getCourses();
 
   }
 
   goToModule(jumpTo:string,ident:string) {
-    console.log(ident)
     this.router.navigate(['/course',ident,jumpTo])
   }
 
@@ -53,7 +54,6 @@ export class DashboardComponent implements OnInit {
 
   dialogRef.afterClosed().subscribe(code => {
     if (code) {
-      console.log('Join course with code:', code);
         this.courseService.joinCourse(code).subscribe(out => {
           this.courseService.getCourses();
     })

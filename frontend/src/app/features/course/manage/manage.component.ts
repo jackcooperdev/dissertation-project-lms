@@ -52,7 +52,6 @@ export class ManageComponent {
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
-      console.log(params);
       this.courseIdent = params.get('id');
       //this.userRole = this.auth.userRole
       this.userRole = 'CHANGE_ME'

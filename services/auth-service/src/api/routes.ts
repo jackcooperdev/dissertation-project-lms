@@ -1,8 +1,18 @@
 import { Router } from 'express';
 import { AuthService } from '../application/auth-service.js';
+import {UserModel} from "#src/infrastructure/models/User.js";
+
+import {requireServiceRole} from "#src/security/require-role.js";
+import {createAuthMiddleware} from "#src/middleware/require-auth.js";
+import {SmtpEmailSender} from "#src/infrastructure/email/SmtpEmailSender.js";
+import {registerUser} from "#src/application/register-user.js";
 
 export function authRouter(auth: AuthService) {
     const r = Router();
+    const emailSender = new SmtpEmailSender();
+    const requireAuth = createAuthMiddleware({
+        jwtAccessSecret: process.env.JWT_ACCESS_SECRET!
+    });
     r.get('/test', async (req,res) => {
         return res.status(200).json({message:"test"});
     })
@@ -88,6 +98,87 @@ export function authRouter(auth: AuthService) {
         });
 
     });
+
+
+    r.get('/resend', requireAuth, requireServiceRole('unverified'),async (req,res,next) => {
+        const user = (req as any).user;
+
+        console.log(user);
+        let resend = await auth.resendVerificationEmail(user.sub,emailSender);
+        return res.status(200).json({message:"resend"});
+    })
+
+    r.get("/verify" , async (req, res) => {
+
+        try {
+            const {token} = req.query ?? {};
+            if (!token) return res.status(400).json({message: "Invalid request"});
+            const result = await auth.verifyEmail(token);
+            console.log(result);
+            return res.status(200).redirect(`${process.env.PUBLIC_FRONTEND_URL}/verify-complete`)
+            //return res.status(200).json({message: "Verification success"});
+        } catch (err:any) {
+            console.log(err)
+            return res.status(400).json({ error: err.message });
+        }
+    });
+    r.post("/register", async (req, res) => {
+
+        const { name, email, password } = req.body ?? {};
+
+        if (!email || !password || !name) {
+            return res.status(400).json({ message: "Invalid request" });
+        }
+
+        try {
+
+            const result = await registerUser(
+                name,
+                email,
+                password,
+                emailSender
+            );
+
+            const user = result.user;
+
+            // auto login after registration
+            req.session.userId = user._id;
+
+            req.session.save(err => {
+
+                if (err) {
+                    console.error(err);
+                    return res.status(500).json({ message: "Session error" });
+                }
+
+                return res.status(201).json({
+                    message: "User created",
+                    verified: user.verified
+                });
+
+            });
+
+        } catch (err:any) {
+
+            if (err.message === "USER_EXISTS") {
+                return res.status(409).json({ message: "User already exists" });
+            }
+
+            if (err.message === "INVALID_EMAIL") {
+                return res.status(400).json({ message: "Invalid email" });
+            }
+
+            console.error(err);
+
+            return res.status(500).json({
+                message: "Internal error"
+            });
+
+        }
+
+    });
+
+
 
     return r;
 }

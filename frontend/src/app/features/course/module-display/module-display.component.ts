@@ -7,6 +7,7 @@ import {Subscription} from 'rxjs';
 import {FormControl} from '@angular/forms';
 import {CreateCourseData} from '../../create-course-dialog/create-course-dialog.component';
 import {WorkService} from '../../../core/services/work.service';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 interface UploadItem {
   file: File;
@@ -57,33 +58,34 @@ export class ModuleDisplayComponent implements OnInit {
   // @ts-ignore
   private modSub: Subscription;
   private courseSub: Subscription;
-
-  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private workService: WorkService) {
+    paramLock = false;
+  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private workService: WorkService,private authService:OAuthWrapperService) {
   }
 
   ngOnInit() {
-    console.log('INITIT')
-    //this.userRole = this.authService.userRole;
-    this.userRole = 'CHANGE_ME'
-    this.route.paramMap.subscribe(params => {
+    this.userRole = this.authService.userRole;
+    this.route.parent?.paramMap.subscribe(params => {
       this.courseId = params.get("id");
       this.modID = params.get("modId");
-      this.courseId = this.courseService.exchangeIdent(this.courseId);
-      if (this.modID === null) {
-        // Default to main page (fallback)
-        this.modID = "main"
-      } else {
-        this.courseService.getCourses();
-      }
-      this.moduleService.getModule(this.courseId, this.modID);
     });
+    if (this.courseId === null) {
+      this.route.paramMap.subscribe(params => {
+        this.courseId = params.get("id");
+        this.modID = params.get("modId");
+      });
+    }
+    this.courseId = this.courseService.exchangeIdent(this.courseId);
+    if (this.modID === null) {
+      // Default to main page (fallback)
+      this.modID = "main"
+    } else {
+      this.courseService.getCourses();
+    }
+    this.moduleService.getModule(this.courseId, this.modID);
 
     if (this.modID !== null) {
       this.modSub = this.moduleService.getModuleUpdateListener().subscribe(module => {
-        console.log('Value Returned')
-        console.log(module);
         if (module.mod) {
-          console.log(module.mod);
           this.realModId = module.mod._id;
           let binaryString = atob(module.mod.pageContent);
 
@@ -108,7 +110,6 @@ export class ModuleDisplayComponent implements OnInit {
             });
           }
           this.moduleFiles = module.mod.files;
-          console.log(this.moduleFiles);
           this.modInformation = module.mod;
 
         }
@@ -129,12 +130,10 @@ export class ModuleDisplayComponent implements OnInit {
   }
 
   saveModule() {
-    console.log(this.currentSendValue)
-    console.log(this.realModId)
     this.moduleService.updateContent({pageContent: this.currentSendValue}, this.realModId)
       .subscribe({
         next: () => {
-          console.log('saved')
+          this.saveUnlocked = false;
         },
         error: (err: Error) => {
           console.error(err);
@@ -243,7 +242,7 @@ export class ModuleDisplayComponent implements OnInit {
     };
 
     xhr.open('POST', 'http://localhost:8080/api/content/course', true);
-    //xhr.setRequestHeader('Authorization', `Bearer ${this.authService.token}`);
+    xhr.setRequestHeader('Authorization', `Bearer ${this.authService.token}`);
     xhr.send(formData);
   }
 }

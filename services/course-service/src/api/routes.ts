@@ -48,28 +48,32 @@ export function courseRouter(course: CourseService) {
 
     })
 
-    r.get("/assigned", requireServiceRole('admin', 'student', 'instructor','unverified'), async (req, res) => {
+    r.get("/assigned", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
          const user = (req as any).user;
         let courses = await course.getCourses('assigned', req.headers['x-user-id'], null);
         console.log('fair dinkum your through');
-        if (req.headers['x-user-roles'] !== 'instructor') {
-            // @ts-ignore
-            delete courses.courses[0].students
-        } else {
-            let studentArray = courses.courses[0].students;
-            let replicaStudents = []
-            for (let student of studentArray) {
-                const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.toString()}`, user, {method: 'GET'})
-                if (!r.ok) {
-                    console.log(r)
-                    return res.sendStatus(400);
+        console.log(user);
+        console.log(courses)
+        if (courses.courses.length !== 0) {
+            if (!user.roles.includes('instructor')) {
+                // @ts-ignore
+                delete courses?.courses[0].students
+            } else {
+                let studentArray = courses.courses[0].students;
+                let replicaStudents = []
+                for (let student of studentArray) {
+                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.toString()}`, user, {method: 'GET'})
+                    if (!r.ok) {
+                        console.log(r)
+                        return res.sendStatus(400);
+                    }
+                    let data = await r.json();
+                    replicaStudents.push(data)
+                    console.log(data);
                 }
-                let data = await r.json();
-                replicaStudents.push(data)
-                console.log(data);
-            }
 
-            courses.courses[0].students = replicaStudents;
+                courses.courses[0].students = replicaStudents;
+            }
         }
         return res.status(200).json(courses);
     })
@@ -81,7 +85,7 @@ export function courseRouter(course: CourseService) {
         console.log(role)
         await course.joinCourseByCode(code, userId, role);
 
-        return res.sendStatus(200)
+        return res.status(200).json({message:'OK'})
     })
 
     r.put("/", requireServiceRole('admin', 'instructor'), async (req, res) => {

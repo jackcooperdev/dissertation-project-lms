@@ -53,6 +53,7 @@ import { VerifyEmailComponent } from './features/auth/verify-email/verify-email.
 import { VerifyConfirmedComponent } from './features/auth/verify-confirmed/verify-confirmed.component';
 import { CallbackComponent } from './features/auth/callback/callback.component';
 import {OAuthModule} from 'angular-oauth2-oidc';
+import {MatSidenavModule} from '@angular/material/sidenav';
 
 
 
@@ -102,6 +103,7 @@ import {OAuthModule} from 'angular-oauth2-oidc';
     MatHeaderCell,
     MatCell,
     MatHeaderRow,
+    MatSidenavModule,
     MatRow,
     MatColumnDef,
     MatHeaderCellDef,

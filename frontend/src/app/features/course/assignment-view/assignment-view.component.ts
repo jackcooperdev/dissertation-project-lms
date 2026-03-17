@@ -97,7 +97,6 @@ export class AssignmentViewComponent implements OnInit {
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
-      console.log(params);
       this.courseIdent = params.get('id');
       this.assignmentId = params.get('assignID');
       //this.userRole = this.auth.userRole;
@@ -110,10 +109,8 @@ export class AssignmentViewComponent implements OnInit {
       this.markdownPreview = atob(this.assignmentData.description);
     });
     this.workService.getSubmission(this.courseId, this.assignmentId,this.userRole).subscribe(data => {
-      console.log(data);
       this.submissionData = data.submission;
       //this.fileList = data.files;
-      console.log(this.submissionData);
       if (!this.submissionData._id) {
         this.submissionData = null;
       } else {
@@ -125,7 +122,6 @@ export class AssignmentViewComponent implements OnInit {
           this.addStudentRow(user.name, user._id);
 
           let foundSub = data.submissions.find(u => u.student === user._id);
-          console.log(foundSub);
           if (foundSub) {
             for (let file of foundSub.files) {
               this.workService.getFileURL(file._id).subscribe(data2 => {
@@ -139,14 +135,10 @@ export class AssignmentViewComponent implements OnInit {
           }
         }
       } else {
-        console.log('HELLOWORLD')
-        console.log(this.submissionData)
         this.fileList = this.submissionData.files;
         if (this.fileList && this.fileList.length > 0) {
           for (let file of this.fileList) {
             this.workService.getFileURL(file._id).subscribe(data2 => {
-              console.log(data2);
-              console.log('key above')
               file.key = data2;
             })
           }
@@ -162,7 +154,6 @@ export class AssignmentViewComponent implements OnInit {
     studentName: string,
     grade: number
   ): void {
-    console.log('update grade')
     this.dataSource.data = this.dataSource.data.map(row =>
       row.studentName === studentName
         ? {
@@ -275,11 +266,9 @@ export class AssignmentViewComponent implements OnInit {
 
 
   saveModule() {
-    console.log(this.currentSendValue)
     this.workService.updateContent({pageContent: this.currentSendValue}, this.assignmentId)
       .subscribe({
         next: () => {
-          console.log('saved')
           this.markdownContent = atob(this.currentSendValue);
           this.saveUnlocked = false;
         },
@@ -287,11 +276,6 @@ export class AssignmentViewComponent implements OnInit {
           console.error(err);
         }
       });
-  }
-
-
-  printFiles() {
-    console.log(this.files);
   }
 
   onDragOver(e: DragEvent) {

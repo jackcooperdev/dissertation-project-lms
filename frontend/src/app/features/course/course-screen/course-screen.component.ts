@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
+import {range} from 'rxjs';
 
 @Component({
     selector: 'app-course-screen',
@@ -24,14 +25,11 @@ export class CourseScreenComponent implements  OnInit {
     this.selectedIndex = index === -1 ? 0 : index;
   });
   this.courseService.getCourses();
-
-
-  console.log(this.selectedIndex);
  }
 
  onTabChange(index: number) {
   const route = this.tabRoutes[index];
-
+  this.selectedIndex = index;
   this.router.navigate([route], {
     relativeTo: this.route,
   });

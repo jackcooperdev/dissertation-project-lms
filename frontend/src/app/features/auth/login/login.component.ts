@@ -32,13 +32,10 @@ export class LoginComponent {
   }
 
   submit() {
-    console.log('sub')
     this.http.post('http://localhost:8080/api/auth/login', { email: this.email.value!, password: this.pass.value! },{withCredentials:true})
       .subscribe({
         next: () => {
-          console.log('login success');
           const redirect = this.route.snapshot.queryParamMap.get('redirect');
-          console.log(redirect);
           if (redirect) {
             window.location.href = `http://localhost:8080/api/auth${redirect}`;
           } else {

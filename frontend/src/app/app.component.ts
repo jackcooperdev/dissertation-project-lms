@@ -12,14 +12,6 @@ import {OAuthService} from 'angular-oauth2-oidc';
 })
 export class AppComponent {
   constructor(private translate: TranslateService, private oauth: OAuthWrapperService) {
-/*    this.oauth.configure(authConfig);
-    this.oauth.loadDiscoveryDocumentAndTryLogin().then(() => {
-      if (this.oauth.hasValidAccessToken()) {
-        console.log('Logged in!');
-      } else {
-        console.log('Not logged in');
-      }
-    });*/
     this.oauth.init()
   const lang = localStorage.getItem('lang') || 'en';
   translate.use(lang);

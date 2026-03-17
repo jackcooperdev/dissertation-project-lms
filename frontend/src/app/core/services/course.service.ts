@@ -32,7 +32,6 @@ export class CourseService {
   getCourses() {
     this.http.get<{ courses: any }>("http://localhost:8080/api/courses/assigned")
       .subscribe(courses => {
-        console.log('GET COURSES CALLED')
         for (let course of courses.courses) {
           this.storageService.set(course.internalIdent, course._id);
         }

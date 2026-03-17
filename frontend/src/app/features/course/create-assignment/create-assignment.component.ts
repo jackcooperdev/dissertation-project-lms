@@ -40,8 +40,6 @@ export class CreateAssignmentComponent {
   }
 
   submit() {
-    console.log(this.dueDate.value);
-    console.log(this.dueDate.value)
      // @ts-ignore
     this.workService.createAssignment({title: this.name.value, course: this.data.courseId, description: this.DEFAULT_ASSIGNMENT_TEXT, dueDate: this.dueDate.value, unlockDate: new Date()})
         .subscribe({

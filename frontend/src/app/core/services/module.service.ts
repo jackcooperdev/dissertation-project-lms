@@ -40,7 +40,6 @@ export class ModuleService {
   getModule(course: string, moduleID: string) {
     this.http.get<{ found: any }>(`http://localhost:8080/api/courses/module/${course}?specPage=${moduleID}`)
       .subscribe(moduleFound => {
-        console.log(moduleFound);
         this.module = moduleFound.found;
         this.modulesUpdated.next({mod: this.module});
       })
@@ -49,7 +48,6 @@ export class ModuleService {
   getModules(course: string) {
     this.http.get<{ cats: any[] }>(`http://localhost:8080/api/courses/module/${course}`)
       .subscribe(moduleFound => {
-        console.log(moduleFound);
         this.modules = [...moduleFound.cats];
         this.moduleListUpdated.next({mods: [...this.modules]});
       })
@@ -69,8 +67,6 @@ export class ModuleService {
   }
 
   createCat(body: any): Observable<any> {
-    console.log('sending')
-    console.log(body);
     return this.http.post<any>(`${this.api}/module/category`, body).pipe(
       tap(res => {
         console.log(res)
@@ -93,8 +89,6 @@ export class ModuleService {
   }
 
     createMod(body: any): Observable<any> {
-    console.log('sending')
-    console.log(body);
     return this.http.post<any>(`${this.api}/module`, body).pipe(
       tap(res => {
         console.log(res)
@@ -118,7 +112,6 @@ export class ModuleService {
 
 
   updateContent(body: any, id: any): Observable<any> {
-    console.log('sending')
     return this.http.put<any>(`${this.api}/module/${id}/content`, body).pipe(
       tap(res => {
         console.log(res)

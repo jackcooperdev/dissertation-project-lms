@@ -40,10 +40,8 @@ export class CreateCatComponent {
 
 
   submit() {
-    console.log('submit');
 
     if (this.name.invalid) return;
-    console.log('valid');
     if (!this.data.isMod) {
       this.modService.createCat({title: this.name.value, course: this.data.courseId})
         .subscribe({

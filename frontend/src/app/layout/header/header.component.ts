@@ -17,6 +17,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isLoggedIn: any = false;
   userRole: string = "default";
   jwt: any = {};
+  testButton = "AUTH.LOGIN"
   private destroy$ = new Subject<void>();
   token: string | null = '';
   avatarUrl:any = '';
@@ -29,7 +30,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(isLoggedIn => {
         this.isLoggedIn = isLoggedIn;
-        console.log(isLoggedIn);
         if (this.oauth.userRole) {
           let t1 = this.oauth.userRole;
           this.userRole = t1.charAt(0).toUpperCase() + t1.slice(1);
@@ -53,7 +53,9 @@ login() {
 }
 
   logout() {
-    this.oauth.logout();
+    this.oauth.logout().then(r => {
+      this.oauth.login()
+    });
   }
 
   aquireGrav() {

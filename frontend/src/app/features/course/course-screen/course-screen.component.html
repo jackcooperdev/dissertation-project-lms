@@ -1,44 +1,48 @@
-<mat-tab-group [selectedIndex]="selectedIndex" (selectedIndexChange)="onTabChange($event)">
-  <mat-tab label="{{ 'GENERIC.MAIN_PAGE' | translate }}">
-    <div class="tab-content">
-      <ng-template matTabContent>
-        <br>
-        <app-module-display></app-module-display>
-      </ng-template>
+<mat-sidenav-container class="course-container">
 
-    </div>
-  </mat-tab>
-  <mat-tab label="{{ 'GENERIC.MODULES' | translate }}">
-    <div class="tab-content">
-      <ng-template matTabContent class="tab-content">
-        <br>
-        <app-module-list></app-module-list>
-      </ng-template>
-    </div>
+  <mat-sidenav mode="side" opened class="course-sidenav">
 
-  </mat-tab>
-  <mat-tab label="{{ 'GENERIC.ASSIGNMENTS' | translate }}">
-    <div class="tab-content">
-      <ng-template matTabContent class="tab-content">
-        <br>
-        <app-assignment-list></app-assignment-list>
-      </ng-template>
-    </div>
-  </mat-tab>
-  <mat-tab label="{{ 'GENERIC.QUIZZES' | translate }}">
-    <div class="tab-content">
-      <ng-template matTabContent class="tab-content">
-        <br>
-       <app-quiz-list></app-quiz-list>
-      </ng-template>
-    </div>
-  </mat-tab>
-  <mat-tab label="{{ 'GENERIC.MANAGE_COURSE' | translate }}">
-    <div class="tab-content">
-      <ng-template matTabContent class="tab-content">
-        <br>
-        <app-manage></app-manage>
-      </ng-template>
-    </div>
-  </mat-tab>
-</mat-tab-group>
+    <mat-nav-list>
+
+      <a mat-list-item
+         [class.active]="selectedIndex === 0"
+         (click)="onTabChange(0)">
+        {{ 'GENERIC.MAIN_PAGE' | translate }}
+      </a>
+
+      <a mat-list-item
+         [class.active]="selectedIndex === 1"
+         (click)="onTabChange(1)">
+        {{ 'GENERIC.MODULES' | translate }}
+      </a>
+
+      <a mat-list-item
+         [class.active]="selectedIndex === 2"
+         (click)="onTabChange(2)">
+        {{ 'GENERIC.ASSIGNMENTS' | translate }}
+      </a>
+
+      <a mat-list-item
+         [class.active]="selectedIndex === 3"
+         (click)="onTabChange(3)">
+        {{ 'GENERIC.QUIZZES' | translate }}
+      </a>
+
+      <a mat-list-item
+         [class.active]="selectedIndex === 4"
+         (click)="onTabChange(4)">
+        {{ 'GENERIC.MANAGE_COURSE' | translate }}
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+  <div class="tab-content">
+    <router-outlet></router-outlet>
+  </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

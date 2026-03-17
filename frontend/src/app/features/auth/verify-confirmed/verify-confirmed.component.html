@@ -10,10 +10,10 @@
       class="full-width sign-in-btn"
       color="primary"
       mat-flat-button
-      routerLink="/login"
+      (click)="goToDash()"
       type="button"
     >
-      {{ 'AUTH.GO_TO_LOGIN' | translate }}
+      {{ 'AUTH.GO_TO_DASH' | translate }}
     </button>
   </mat-card>
 </div>

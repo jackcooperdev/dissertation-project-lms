@@ -38,10 +38,8 @@ export class CreateCourseDialogComponent {
   }
 
   submit() {
-    console.log('submit');
 
     if (this.form.invalid) return;
-    console.log('valid');
     this.courseService.createCourse(this.form.value as CreateCourseData)
       .subscribe({
         next: () => {

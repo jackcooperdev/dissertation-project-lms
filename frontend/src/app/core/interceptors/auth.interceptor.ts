@@ -25,7 +25,7 @@ export class AuthInterceptor implements HttpInterceptor {
     });
 
     // Skip auth endpoints
-    if (!req.url.includes('/api/auth') && token) {
+    if (!req.url.includes('/api/auth') && token || req.url.includes('/api/auth/resend') && token) {
       request = req.clone({
         setHeaders: {
           Authorization: `Bearer ${token}`

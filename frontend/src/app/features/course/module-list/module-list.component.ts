@@ -6,6 +6,7 @@ import {CourseService} from '../../../core/services/course.service';
 import {Subscription} from 'rxjs';
 import {CreateCatComponent} from '../create-cat/create-cat.component';
 import {MatDialog} from '@angular/material/dialog';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 @Component({
   selector: 'app-module-list',
@@ -27,22 +28,26 @@ export class ModuleListComponent implements OnInit {
   private courseSub: Subscription;
 
 
-  constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
+  constructor(private http: HttpClient,private auth:OAuthWrapperService, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
   }
 
   ngOnInit() {
-    console.log('MODULE LIST')
-    this.route.paramMap.subscribe(params => {
-      console.log(params);
-      this.courseIdent = params.get('id');
+    this.route.parent?.paramMap.subscribe(params => {
+      if (params) {
+        this.courseIdent = params.get('id');
+      } else {
+        this.route.paramMap.subscribe(params => {
+          this.courseIdent = params.get('id');
+        })
+      }
+
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
-    console.log(this.courseId);
     this.moduleService.getModules(this.courseId);
     this.modSub = this.moduleService.getModulesUpdateListener().subscribe(module => {
       this.module = module.mods;
-      //this.userRole = this.auth.userRole;
-      this.userRole = 'CHANGE_ME'
+      this.userRole = this.auth.userRole;
+      //this.userRole = 'CHANGE_ME'
     })
   }
 
@@ -57,7 +62,6 @@ export class ModuleListComponent implements OnInit {
       .afterClosed()
       .subscribe(name => {
         if (name) {
-          console.log('User entered:', name);
           this.moduleService.getModules(this.courseId);
         }
       });
@@ -68,7 +72,6 @@ export class ModuleListComponent implements OnInit {
     for (let mod of this.module) {
       catNames.push({title: mod.categoryInfo.title, _id: mod.categoryInfo._id});
     }
-    console.log(catNames);
     this.dialog
       .open(CreateCatComponent, {
         data: {
@@ -81,7 +84,6 @@ export class ModuleListComponent implements OnInit {
       .afterClosed()
       .subscribe(name => {
         if (name) {
-          console.log('User entered:', name);
           this.moduleService.getModules(this.courseId);
         }
       });

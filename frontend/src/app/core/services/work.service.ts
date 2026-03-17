@@ -71,7 +71,6 @@ export class WorkService {
   }
 
   updateContent(body: any, id: any): Observable<any> {
-    console.log('sending')
     return this.http.put<any>(`${this.api}/${id}/content`, body).pipe(
       tap(res => {
         console.log(res)
@@ -107,22 +106,16 @@ export class WorkService {
   sendQuiz(answers: any, assignmentId: string) {
 
     let answerKeys = Object.keys(answers);
-    console.log(answerKeys);
 
     let newObj: any = {};
 
     for (let a of answerKeys) {
-      console.log('loop');
-      console.log(answers[a]);
 
       newObj[a] = {
         answer: answers[a]
       };
 
-      console.log('final');
     }
-
-    console.log('hello????')
 
     let data = {
       answers:newObj

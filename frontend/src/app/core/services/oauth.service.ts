@@ -3,24 +3,28 @@ import {OAuthEvent, OAuthService} from "angular-oauth2-oidc";
 import {authConfig} from "./auth.config";
 import {jwtDecode} from 'jwt-decode';
 import {BehaviorSubject} from 'rxjs';
+import {HttpClient} from '@angular/common/http';
 
 @Injectable({ providedIn: "root" })
 export class OAuthWrapperService {
   private loggedInSubject = new BehaviorSubject<boolean>(false);
 
   isLoggedIn$ = this.loggedInSubject.asObservable();
-  constructor(private oauth: OAuthService) {}
+  constructor(private oauth: OAuthService,private http: HttpClient) {}
 
   private initialized = false;
 
   async init() {
-
     if (this.initialized) return;
     this.initialized = true;
-
+    this.oauth.setStorage(localStorage)
     this.oauth.configure(authConfig);
     await this.oauth.loadDiscoveryDocument();
     this.oauth.setupAutomaticSilentRefresh();
+    // Refresh if non valid
+    if (!this.oauth.hasValidAccessToken() && this.token) {
+      await this.refresh();
+    }
 
     this.updateLoginState();
 
@@ -39,15 +43,29 @@ export class OAuthWrapperService {
     this.oauth.initCodeFlow(); // redirects to /authorize
   }
 
+  register(data: {
+    name: string
+    email: string
+    password: string
+  }) {
+
+    return this.http.post(
+      "http://localhost:8080/api/auth/register",
+      data,
+      {
+        withCredentials: true
+      }
+    );
+
+  }
+
   private updateLoginState() {
     this.loggedInSubject.next(this.oauth.hasValidAccessToken());
   }
 
   async refresh() {
     try {
-      const tokens = await this.oauth.refreshToken();
-      console.log("Token refreshed", tokens);
-      return tokens;
+      return await this.oauth.refreshToken();
     } catch (err) {
       console.error("Refresh failed", err);
       throw err;
@@ -62,6 +80,11 @@ export class OAuthWrapperService {
     });
 
     this.oauth.logOut(); // clears client token
+  }
+
+
+  async resend_verify() {
+    this.http.get<{ message: any }>(`http://localhost:8080/api/auth/resend`)
   }
 
 

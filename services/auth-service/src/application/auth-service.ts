@@ -8,6 +8,9 @@ import {
     createAuthorizationCode,
     consumeAuthorizationCode
 } from "../oauth/authorization-code-store.js";
+import {generateVerificationToken} from "#src/domain/verification.js";
+import {EmailSender} from "#src/infrastructure/email/EmailSender.js";
+import {isVerificationTokenExpired, tokensMatch} from "#src/domain/verification.js";
 
 export class AuthService {
     constructor(
@@ -182,5 +185,78 @@ export class AuthService {
         }
 
         return createAuthorizationCode(data);
+    }
+
+    async resendVerificationEmail(userId:any, emailSender:EmailSender) {
+        let foundUser = await UserModel.findOne({_id:userId});
+        if (!foundUser) {
+            return false;
+        }
+
+        let email = foundUser.email;
+
+        const {token ,tokenHash, expiresAt}  = generateVerificationToken();
+
+        foundUser!.verifyTokenHash = tokenHash;
+        foundUser!.verifyTokenExpiresAt = expiresAt;
+
+        await foundUser.save();
+
+        emailSender.sendVerificationEmail(email, token).then(r => {
+            console.log('Sent verification email');
+        });
+
+        return {verifyToken:token ,expiresAt};
+
+    }
+
+    async verifyEmail(token:any) {
+        const users = await UserModel.find({
+            verifyTokenHash: {$exists: true}
+        });
+
+
+        const user = users.find((u) =>
+            // @ts-ignore
+            u.verifyTokenHash && tokensMatch(token, u.verifyTokenHash)
+        );
+
+        if (!user) {
+            throw new Error("INVALID_TOKEN");
+        }
+
+        // @ts-ignore
+        if (isVerificationTokenExpired(user.verifyTokenExpiresAt)) {
+            throw new Error('TOKEN_EXPIRED');
+        }
+
+        user.verified = true;
+        user.verifyTokenHash = null;
+        user.verifyTokenExpiresAt = null;
+        let userRoles = [];
+        // Determine Role
+
+        let admin_accounts = process.env.ADMIN_ACCOUNTS!.split(",");
+
+        // Check if is admin
+        if (admin_accounts.includes(user.email)) {
+            userRoles.push('admin')
+            userRoles.push('instructor')
+        }
+
+        // TODO Impment Auto Teacher Sysyten
+
+        // If still blank make student
+        if (userRoles.length == 0) {
+            userRoles.push('student')
+        }
+
+        user.roles = userRoles;
+
+        await user.save();
+
+        return true;
+
+
     }
 }
