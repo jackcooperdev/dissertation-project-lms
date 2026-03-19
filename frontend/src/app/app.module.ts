@@ -46,7 +46,6 @@ import {
 } from "@angular/material/table";
 import {provideTranslateService, TranslateModule, TranslatePipe} from '@ngx-translate/core';
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
-import { ManageComponent } from './features/course/manage/manage.component';
 import { QuizListComponent } from './features/course/quiz-list/quiz-list.component';
 import { QuizViewComponent } from './features/course/quiz-view/quiz-view.component';
 import { VerifyEmailComponent } from './features/auth/verify-email/verify-email.component';
@@ -54,6 +53,9 @@ import { VerifyConfirmedComponent } from './features/auth/verify-confirmed/verif
 import { CallbackComponent } from './features/auth/callback/callback.component';
 import {OAuthModule} from 'angular-oauth2-oidc';
 import {MatSidenavModule} from '@angular/material/sidenav';
+import { ManageCourseComponent } from './features/course/manage-course/manage-course.component';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { ManageComponent } from './features/auth/manage/manage.component';
 
 
 
@@ -74,12 +76,13 @@ import {MatSidenavModule} from '@angular/material/sidenav';
     CreateCourseDialogComponent,
     CreateCatComponent,
     CreateAssignmentComponent,
-    ManageComponent,
     QuizListComponent,
     QuizViewComponent,
     VerifyEmailComponent,
     VerifyConfirmedComponent,
     CallbackComponent,
+    ManageCourseComponent,
+    ManageComponent,
 
   ],
   imports: [
@@ -100,6 +103,7 @@ import {MatSidenavModule} from '@angular/material/sidenav';
     MatDatepickerToggle,
     MatDatepicker,
     MatTable,
+    MatSlideToggleModule,
     MatHeaderCell,
     MatCell,
     MatHeaderRow,

@@ -11,6 +11,22 @@
     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
     <mat-datepicker #picker></mat-datepicker>
   </mat-form-field>
+
+  @if (data.type === 'quiz') {
+    <mat-form-field appearance="outline" style="width: 100%">
+      <mat-label>Time Limit</mat-label>
+
+      <input
+        matInput
+        type="time"
+        step="60"
+        [value]="timeLimitDisplay"
+        (change)="onTimeChange($event)"
+      >
+
+      <mat-hint>HH:MM</mat-hint>
+    </mat-form-field>
+  }
 <!--
 
   <mat-form-field>

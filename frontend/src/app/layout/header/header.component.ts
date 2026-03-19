@@ -53,9 +53,7 @@ login() {
 }
 
   logout() {
-    this.oauth.logout().then(r => {
-      this.oauth.login()
-    });
+    this.oauth.logout()
   }
 
   aquireGrav() {

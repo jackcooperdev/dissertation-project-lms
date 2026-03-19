@@ -49,14 +49,13 @@ export function submissionRouter(sub: SubmissionService) {
             sIdx.files = newFiles;
         }
         const assignmentData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'})
-
         if (!assignmentData.ok) {
             return res.sendStatus(503);
         }
 
         let assignmentDataParsed = await assignmentData.json();
-
-        const r = await callCourseService(process.env.SVC_COURSE_URL!, `?course=${assignmentDataParsed.assignment.course}`, user, {method: 'GET'})
+        console.log(assignmentDataParsed);
+        const r = await callCourseService(process.env.SVC_COURSE_URL!, `?course=${assignmentDataParsed.assignment.course._id}`, user, {method: 'GET'})
 
 
         if (!r.ok) {
@@ -64,6 +63,7 @@ export function submissionRouter(sub: SubmissionService) {
         }
 
         let data = await r.json();
+        console.log(data)
         let newStudentList = [];
         for (let idx of data.students) {
             console.log(idx)

@@ -10,6 +10,7 @@ const AssignmentSchema = new mongoose.Schema({
     maxMarks: { type: Number, required: false },
     type : {type:String,required:true,default:'submission'},
     timeLimit: { type: Number, required:false },
+    locked: { type: Boolean, required:false },
     submissionMetaData: {
         mimeTypesAllowed: { type: Array, required: false },
         retainVersions: { type: Boolean, required: false, default: false },

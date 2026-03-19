@@ -11,7 +11,8 @@ export interface AssignmentCreateRequest {
   course: string;
   dueDate: Date;
   unlockDate: Date;
-
+  timeLimit: number;
+  type:string;
 }
 
 export interface AssignmentSubmissionResponse {
@@ -157,6 +158,39 @@ export class WorkService {
       )
     }
 
+  }
+
+  updateQuizQuestions(quizId:string,questions:any[]) {
+    let payload = {
+      quizId: quizId,
+      questions: questions
+    }
+    return this.http.put<{message:any}>(`${this.api}/quiz`, payload).pipe(
+      tap(res => {
+        console.log(res)
+      }),
+      catchError((error: HttpErrorResponse) => {
+        console.log(error);
+        let message = 'Update Failed';
+        return throwError(() => new Error(message));
+      })
+    )
+  }
+
+  lockQuiz(quizId: string) {
+    let payload = {
+      quizId: quizId,
+    }
+    return this.http.post<{message:any}>(`${this.api}/quiz/lock`,payload).pipe(
+      tap(res => {
+        console.log(res)
+      }),
+    catchError((error: HttpErrorResponse) => {
+      console.log(error);
+      let message = 'Update Failed';
+      return throwError(() => new Error(message));
+    })
+    )
   }
 
 

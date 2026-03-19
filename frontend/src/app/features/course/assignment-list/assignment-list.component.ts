@@ -6,6 +6,7 @@ import {CourseService} from '../../../core/services/course.service';
 import {MatDialog} from '@angular/material/dialog';
 import {CreateCatComponent} from '../create-cat/create-cat.component';
 import {CreateAssignmentComponent} from '../create-assignment/create-assignment.component';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 @Component({
     selector: 'app-assignment-list',
@@ -25,15 +26,15 @@ export class AssignmentListComponent implements OnInit {
   courseId: any;
   startingLoc: any = "";
 
-  constructor(private assignService: WorkService, private route: ActivatedRoute, private courseService: CourseService,  private dialog: MatDialog) {
+  constructor(private assignService: WorkService, private auth:OAuthWrapperService,private route: ActivatedRoute, private courseService: CourseService,  private dialog: MatDialog) {
   }
 
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
+    this.route.parent?.paramMap.subscribe(params => {
       this.courseIdent = params.get('id');
-      //this.userRole = this.auth.userRole
-      this.userRole = 'CHANGE_ME'
+      this.userRole = this.auth.userRole
+      //this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
 
@@ -65,7 +66,8 @@ export class AssignmentListComponent implements OnInit {
         this.dialog
       .open(CreateAssignmentComponent, {
         data: {
-          courseId: this.courseId
+          courseId: this.courseId,
+          type:'submission'
         },
         width: '400px',
       })

@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  width: 420px;
+  max-width: 100%;
+}
+
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-dialog-actions {
+  padding-top: 12px;
+  gap: 8px;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.time-limit-field {
+  max-width: 180px;
+}

@@ -36,8 +36,13 @@ export class AssignmentService {
         return assignment;
     }
 
-    async getAssignments(courseId: string) {
-        return AssignmentModel.find({course: courseId}).select("_id title dueDate unlockAt type").lean();
+    async getAssignments(courseId: string, role:string) {
+        let search = {course: courseId};
+        if (role === 'student') {
+            // @ts-ignore
+            search['locked'] = true;
+        }
+        return AssignmentModel.find(search).select("_id title dueDate unlockAt type").lean();
     }
 
 
@@ -90,6 +95,11 @@ export class AssignmentService {
         return {finalPacket:answerPacket, fullyMarked};
     }
 
+    async clearQuestions(quizId: string) {
+
+        await QuestionModel.deleteMany({quizId});
+    }
+
     async addMCQ(id: any, question: string, marks: any, answers: any[], answerIndex: number) {
         let quiz = await AssignmentModel.findOne({_id: id});
         if (!quiz) {
@@ -108,6 +118,18 @@ export class AssignmentService {
 
 
         await newQues.save();
+
+        return;
+    }
+
+    async lockQuiz(quizId: string) {
+        let quiz = await AssignmentModel.findOne({_id:quizId, locked:false});
+        if (!quiz) {
+            throw new Error('ASSIGNMENT_NOT_FOUND');
+        }
+
+        quiz.locked = true
+        await quiz.save();
 
         return;
     }
@@ -134,7 +156,7 @@ export class AssignmentService {
         return;
     }
 
-    async createAssignment(course: any, title: any, desc: any, dueDate: any, maxMarks: any, content: any, unlockAt: any, subMeta: any, userId: any, type: string) {
+    async createAssignment(course: any, title: any, desc: any, dueDate: any, maxMarks: any, content: any, unlockAt: any, subMeta: any, userId: any, type: string,timeLimit: number) {
         if (course.owner.toString() !== userId.toString() && !course.instructors.includes(userId)) {
             throw new Error('NOT_AUTHORIZED')
         }
@@ -151,9 +173,11 @@ export class AssignmentService {
             title,
             type,
             course: course._id,
+            timeLimit: timeLimit,
             description: desc,
             dueDate,
             maxMarks,
+            locked:false,
             content,
             createdBy: userId,
             submissionMetaData: subMeta,

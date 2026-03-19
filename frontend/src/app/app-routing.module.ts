@@ -11,12 +11,13 @@ import {ModuleDisplayComponent} from './features/course/module-display/module-di
 import {ModuleListComponent} from './features/course/module-list/module-list.component';
 import {AssignmentListComponent} from './features/course/assignment-list/assignment-list.component';
 import {AssignmentViewComponent} from './features/course/assignment-view/assignment-view.component';
-import {ManageComponent} from './features/course/manage/manage.component';
 import {QuizListComponent} from './features/course/quiz-list/quiz-list.component';
 import {QuizViewComponent} from './features/course/quiz-view/quiz-view.component';
 import {VerifyEmailComponent} from './features/auth/verify-email/verify-email.component';
 import {VerifyConfirmedComponent} from './features/auth/verify-confirmed/verify-confirmed.component';
 import {CallbackComponent} from './features/auth/callback/callback.component';
+import {ManageCourseComponent} from './features/course/manage-course/manage-course.component';
+import {ManageComponent} from './features/auth/manage/manage.component';
 
 const routes: Routes = [
   {path: '', component: DashboardComponent, canActivate: [AuthGuard]},
@@ -26,16 +27,17 @@ const routes: Routes = [
   {path:'auth/callback', component:CallbackComponent},
   {path: 'verify-complete',component: VerifyConfirmedComponent},
   {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
-  {path: 'course/:id/module/:modId', component: ModuleDisplayComponent},
-  {path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent},
-   {path: 'course/:id/quiz/:assignID', component: QuizViewComponent},
+  {path: 'settings', component: ManageComponent, canActivate: [AuthGuard]},
+  {path: 'course/:id/module/:modId', component: ModuleDisplayComponent,canActivate: [AuthGuard]},
+  {path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent,canActivate: [AuthGuard]},
+   {path: 'course/:id/quiz/:assignID', component: QuizViewComponent,canActivate: [AuthGuard]},
   {
     path: 'course/:id', component: CourseScreenComponent, canActivate: [AuthGuard], children: [
       {path: 'main', component: ModuleDisplayComponent},
       {path: 'modules', component: ModuleListComponent},
       {path:'assignments', component: AssignmentListComponent},
       {path:'quizzes', component: QuizListComponent},
-       {path:'manage', component: ManageComponent},
+       {path:'manage', component: ManageCourseComponent},
     ]
   },
   {path: '**', redirectTo: 'dashboard'}

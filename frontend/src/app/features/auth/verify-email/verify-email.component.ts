@@ -21,7 +21,7 @@ export class VerifyEmailComponent {
 
 
   resend() {
-    this.oauth.resend_verify().then(r => console.log('sent'));
+    this.oauth.resend_verify()
   }
 
 

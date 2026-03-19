@@ -1,7 +1,6 @@
-import {Component, OnInit} from '@angular/core';
-import {Router} from '@angular/router';
-import {OAuthService} from 'angular-oauth2-oidc';
-import {authConfig} from '../../../core/services/auth.config';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { OAuthWrapperService } from '../../../core/services/oauth.service';
 
 @Component({
   selector: 'app-callback',
@@ -17,38 +16,33 @@ export class CallbackComponent implements OnInit {
   error = '';
 
   constructor(
-    private oauth: OAuthService,
+    private oauthWrapper: OAuthWrapperService,
     private router: Router
   ) {}
 
   async ngOnInit() {
-
     try {
+      await this.oauthWrapper.init();
 
-      this.oauth.configure(authConfig);
-
-      await this.oauth.loadDiscoveryDocument();
-
-      await this.oauth.tryLoginCodeFlow();
-
-      if (this.oauth.hasValidAccessToken()) {
-
-        this.router.navigate(['/dashboard']);
-
-      } else {
-
-        this.loading = false;
-        this.error = 'Failed to obtain access token';
-
+      // Wait a few milliseconds if the token is not yet set (angular-oauth2-oidc quirk)
+      const maxRetries = 5;
+      let retries = 0;
+      while (!this.oauthWrapper.isLoggedIn() && retries < maxRetries) {
+        await new Promise(res => setTimeout(res, 100)); // wait 100ms
+        retries++;
       }
 
-    } catch (err:any) {
+      if (this.oauthWrapper.isLoggedIn()) {
+        this.router.navigate(['/dashboard']);
+      } else {
+        this.loading = false;
+        this.error = 'Failed to obtain access token';
+      }
 
-      console.error(err);
+    } catch (err: any) {
+      console.error('Callback login error', err);
       this.loading = false;
       this.error = 'Login failed';
-
     }
-
   }
 }

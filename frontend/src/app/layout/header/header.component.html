@@ -24,7 +24,7 @@
       <button (click)="setLang('en')">EN</button>
       <button (click)="setLang('fr')">FR</button>
 
-      <!-- <button mat-menu-item routerLink="/account">Account Settings</button> -->
+      <button mat-menu-item routerLink="/settings">{{ 'AUTH.SETTINGS' | translate }}</button>
       <button mat-menu-item (click)="logout()">{{ 'AUTH.LOGOUT' | translate }}</button>
     </mat-menu>
   } @else {

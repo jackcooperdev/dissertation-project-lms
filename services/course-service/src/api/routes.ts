@@ -16,7 +16,7 @@ export function courseRouter(course: CourseService) {
         const user = (req as any).user;
         if (req.query.course) {
             let courses = await course.getCourses('spec', req.headers['x-user-id'], req.query.course);
-            if (req.headers['x-user-roles'] !== 'instructor') {
+            if (!user.roles.includes('instructor')) {
                 // @ts-ignore
                 delete courses.courses[0].students
             } else {

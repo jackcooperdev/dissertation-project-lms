@@ -6,15 +6,16 @@ import {CourseService} from '../../../core/services/course.service';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {TranslateService} from '@ngx-translate/core';
 import {Subject} from 'rxjs';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 export interface QuizQuestion {
   _id: string;
   type: 'short' | 'long' | 'mcq';
   question: string;
   marks: number;
-  mcq_answers?: string[];
+  mcq_answers: string[];
   mcq_answer?:number;
-  short_answers?: string[];
+  short_answers: string[];
 }
 
 @Component({
@@ -63,7 +64,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   submissions: any = [];
   studentsInCourse: any;
   saveUnlocked: boolean = false;
-
+  locked: boolean = true;
   markedForReview = new Set<string>();
   currentQuestionIndex = 0;
 
@@ -74,7 +75,8 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     private router: Router,
     private route: ActivatedRoute,
     private courseService: CourseService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private auth: OAuthWrapperService
   ) {
   }
 
@@ -82,8 +84,8 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.route.paramMap.subscribe(param => {
       this.courseIdent = param.get('id');
       this.quizId = param.get('assignID');
-      //this.userRole = this.auth.userRole;
-      this.userRole = 'CHANGE_ME'
+      this.userRole = this.auth.userRole;
+      //this.userRole = 'CHANGE_ME'
     });
 
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
@@ -91,7 +93,8 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.workService.getAssignment(this.courseId, this.quizId).subscribe(data => {
       this.quizData = data;
       this.questions = this.quizData.questions;
-
+      console.log(this.quizData);
+      this.locked = this.quizData.locked;
       const group: any = {};
       this.questions.forEach(q => {
         group[q._id] = ['', Validators.required];
@@ -103,7 +106,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
       }
       //this.handleSubmittedQuiz();
 
-      this.totalSeconds = this.quizData.timeLimit;
+      this.totalSeconds = this.quizData.timeLimit / 1000;
       this.remainingSeconds = this.totalSeconds;
 
       this.markdownContent = atob(this.quizData.description);
@@ -148,6 +151,18 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     })
   }
 
+  lockAndSendQuiz() {
+    let confirmed = confirm(this.translate.instant('QUIZ.LOCK_AND_SUBMIT_QUIZ'))
+    if (confirmed) {
+      this.saveQuizQuestions();
+      this.workService.lockQuiz(this.quizId).subscribe(data => {
+        console.log('saved')
+        this.locked = true;
+      })
+    }
+
+  }
+
   handleStudentQuiz(answers: any) {
     this.quizForm.disable()
     for (let ques of Object.keys(answers.answers)) {
@@ -174,6 +189,59 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     }
     //this.quizForm.get('6994e95529e896fa2e0f313f')?.setValue('test');
     //this.quizForm.get('6994e7fb304bc4f1f4adda55')?.setValue('a car');
+  }
+
+  addQuestion(type: 'mcq' | 'short' | 'long') {
+
+    const newQuestion: QuizQuestion = {
+      _id: crypto.randomUUID(),
+      type,
+      question: '',
+      marks: 1,
+      mcq_answers: [],
+      short_answers: []
+    };
+
+    if (type === 'mcq') {
+      newQuestion.mcq_answers = ['', ''];
+      newQuestion.mcq_answer = 0;
+    }
+
+    if (type === 'short') {
+      newQuestion.short_answers = [''];
+    }
+
+    this.questions.push(newQuestion);
+  }
+
+  removeQuestion(index: number) {
+    this.questions.splice(index, 1);
+  }
+
+  addOption(q: QuizQuestion) {
+    if (!q.mcq_answers) q.mcq_answers = [];
+    q.mcq_answers.push('');
+  }
+
+  addShortAnswer(q: QuizQuestion) {
+    if (!q.short_answers) q.short_answers = [];
+    q.short_answers.push('');
+  }
+
+  saveQuizQuestions() {
+
+    const payload = {
+      questions: this.questions
+    };
+    console.log(payload);
+   this.workService.updateQuizQuestions(this.quizId, this.questions)
+      .subscribe({
+        next: () => {
+          console.log('saved')
+        },
+        error: err => console.error(err)
+      });
+
   }
 
   startQuiz() {

@@ -10,7 +10,8 @@ export const oauthClients: OAuthClient[] = [
     {
         id: "angular-spa",
         redirectUris: [
-            "http://localhost:4200/auth/callback"
+            "http://localhost:4200/auth/callback",
+            "http://localhost:4200/silent-refresh.html"
         ],
         grants: ["authorization_code","refresh_token"]
     },

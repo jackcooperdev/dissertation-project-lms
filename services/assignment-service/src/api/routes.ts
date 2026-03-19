@@ -34,6 +34,40 @@ export function assignmentRouter(assignment: AssignmentService) {
         return res.status(200).json({message: 'added'})
     })
 
+    r.put('/quiz', requireServiceRole('admin', 'instructor'), async (req, res) => {
+        let {questions, quizId} = req.body;
+        await assignment.clearQuestions(quizId)
+        for (let questionIdx of questions) {
+            let {type, question, marks, answers, answerIdx, short_answers} = questionIdx;
+            if (type === 'mcq') {
+                let {mcq_answers, mcq_answer} = questionIdx
+                await assignment.addMCQ(quizId, question, marks, mcq_answers, mcq_answer);
+            } else {
+                let autoMark = false;
+                if (type === 'short') {
+                    autoMark = true;
+                }
+                await assignment.addShort(quizId, question, marks, autoMark, short_answers, type);
+            }
+        }
+   /*     let {type, id, question, marks, answers, answerIdx, short_answers, autoMark} = req.body;
+
+
+*/
+        return res.status(200).json({message: 'added'})
+    })
+
+    r.post('/quiz/lock',requireServiceRole('admin', 'instructor'), async (req, res) => {
+        let quizId = req.body.quizId;
+
+        try {
+            await assignment.lockQuiz(quizId);
+            return res.status(200).json({message: 'quiz locked'})
+        } catch (e) {
+            return res.status(500).json({message: 'locked'})
+        }
+    })
+
     r.post('/auto-grade/:assignment', requireServiceRole('student'), async (req, res) => {
         const user = (req as any).user;
         const r = await callSubmissionService(process.env.SVC_SUBMISSION_URL!, `self?assignmentId=${req.params.assignment}`, user, {method: 'GET'});
@@ -59,7 +93,7 @@ export function assignmentRouter(assignment: AssignmentService) {
         let role = user.roles[0];
 
         if (req.query.courseId) {
-            let allAssignments = await assignment.getAssignments(req.query.courseId.toString());
+            let allAssignments = await assignment.getAssignments(req.query.courseId.toString(),role);
 
             if (role === 'student') {
                 for (let ind_assignment of allAssignments) {
@@ -144,7 +178,7 @@ export function assignmentRouter(assignment: AssignmentService) {
     })
 
     r.post('/', requireServiceRole('admin', 'instructor'), async (req, res) => {
-        let {course, title, description, dueDate, unlockAt, content, submissionMetaData, maxMarks, type} = req.body;
+        let {course, title, description, dueDate, unlockAt, content, submissionMetaData, maxMarks, type,timeLimit} = req.body;
         const user = (req as any).user;
         try {
             const userId = user.sub;
@@ -162,7 +196,7 @@ export function assignmentRouter(assignment: AssignmentService) {
             let data = await r.json()
 
             // Create Assignment
-            let newAssignment = await assignment.createAssignment(data, title, description, dueDate, maxMarks, content, unlockAt, submissionMetaData, userId, type);
+            let newAssignment = await assignment.createAssignment(data, title, description, dueDate, maxMarks, content, unlockAt, submissionMetaData, userId, type,timeLimit);
 
             return res.status(201).json(newAssignment);
 

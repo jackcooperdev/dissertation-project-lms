@@ -1,0 +1,84 @@
+<div class="settings-container">
+
+  <h1 class="title">{{ 'AUTH.USER_SETTINGS' | translate }}</h1>
+
+  <!-- EMAIL -->
+  <mat-card appearance="outlined" class="section-card">
+
+    <h2 class="section-title">{{ 'AUTH.EMAIL' | translate }}</h2>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'AUTH.EMAIL_ADDRESS' | translate }}</mat-label>
+      <input matInput [formControl]="email">
+
+      <mat-error *ngIf="email.invalid">
+        {{ 'AUTH.VALID_EMAIL' | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="updateEmail()"
+      [disabled]="email.invalid">
+      {{ 'AUTH.UPDATE_EMAIL' | translate }}
+    </button>
+
+  </mat-card>
+
+
+  <!-- PASSWORD -->
+  <mat-card appearance="outlined" class="section-card">
+
+    <h2 class="section-title">{{ 'AUTH.CHANGE_PASSWORD' | translate }}</h2>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'AUTH.CURR_PASS' | translate }}</mat-label>
+      <input matInput type="password" [formControl]="currentPassword">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'AUTH.NEW_PASS' | translate }}</mat-label>
+      <input matInput type="password" [formControl]="newPassword">
+
+      <mat-error *ngIf="newPassword.hasError('minlength')">
+        {{ 'AUTH.MIN_8' | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="updatePassword()"
+      [disabled]="currentPassword.invalid || newPassword.invalid">
+      {{ 'AUTH.UPDATE_PASS' | translate }}
+    </button>
+
+  </mat-card>
+
+
+  <!-- LANGUAGE -->
+  <mat-card appearance="outlined" class="section-card">
+
+    <h2 class="section-title">{{ 'GENERIC.LANG' | translate }}</h2>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'GENERIC.WEB_LANG' | translate }}</mat-label>
+
+      <mat-select
+        [formControl]="language"
+        (selectionChange)="updateLanguage()">
+
+        <mat-option
+          *ngFor="let lang of languages"
+          [value]="lang.code">
+          {{ lang.name }}
+        </mat-option>
+
+      </mat-select>
+
+    </mat-form-field>
+
+  </mat-card>
+
+</div>

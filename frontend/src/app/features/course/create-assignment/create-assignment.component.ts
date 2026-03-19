@@ -4,6 +4,7 @@ import {FormControl, Validators} from '@angular/forms';
 import {WorkService} from '../../../core/services/work.service';
 export interface NameDialogData {
   courseId?: string;
+  type?:string;
 }
 @Component({
   selector: 'app-create-assignment',
@@ -22,10 +23,6 @@ export class CreateAssignmentComponent {
     nonNullable: true,
     validators: [Validators.required],
   });
-  dueTime = new FormControl('', {
-    nonNullable: true,
-    validators: [Validators.required],
-  });
   unlockDate = new FormControl('', {
     nonNullable: true,
     validators: [Validators.required],
@@ -35,13 +32,41 @@ export class CreateAssignmentComponent {
   constructor(@Inject(MAT_DIALOG_DATA) public data: NameDialogData, private dialogRef: MatDialogRef<CreateAssignmentComponent>, private workService:WorkService) {
   }
 
+  timeLimit = new FormControl<number | null>(null); // stored in ms
+
+  get timeLimitDisplay(): string | null {
+    const ms = this.timeLimit.value;
+    if (!ms) return null;
+
+    const totalMinutes = Math.floor(ms / 60000);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+
+    return `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}`;
+  }
+
+  onTimeChange(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+
+    if (!value) {
+      this.timeLimit.setValue(null);
+      return;
+    }
+
+    const [h, m] = value.split(':').map(Number);
+
+    const ms = ((h * 60) + m) * 60 * 1000;
+
+    this.timeLimit.setValue(ms);
+  }
+
   cancel() {
     this.dialogRef.close();
   }
 
   submit() {
      // @ts-ignore
-    this.workService.createAssignment({title: this.name.value, course: this.data.courseId, description: this.DEFAULT_ASSIGNMENT_TEXT, dueDate: this.dueDate.value, unlockDate: new Date()})
+    this.workService.createAssignment({title: this.name.value, course: this.data.courseId, description: this.DEFAULT_ASSIGNMENT_TEXT, dueDate: this.dueDate.value, unlockDate: new Date(),type:this.data.type,timeLimit: this.timeLimit.value})
         .subscribe({
           next: () => {
             this.dialogRef.close(this.name.value);

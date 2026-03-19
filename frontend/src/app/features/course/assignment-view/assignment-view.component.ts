@@ -1,11 +1,10 @@
 import {Component, OnInit} from '@angular/core';
-import {HttpClient, HttpEventType} from '@angular/common/http';
-import {CdkDragDrop} from '@angular/cdk/drag-drop';
+import {HttpClient} from '@angular/common/http';
 import {WorkService} from '../../../core/services/work.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 import {MatTableDataSource} from '@angular/material/table';
-import {MOCK_SUBMISSIONS} from './mock_subs';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 interface UploadItem {
   file: File;
@@ -92,15 +91,15 @@ export class AssignmentViewComponent implements OnInit {
   // @ts-ignore
   dataSource = new MatTableDataSource<AssignmentSubmission>([]);
 
-  constructor(private http: HttpClient, private workService: WorkService, private router: Router, private route: ActivatedRoute, private courseService: CourseService) {
+  constructor(private http: HttpClient, private auth: OAuthWrapperService, private workService: WorkService, private router: Router, private route: ActivatedRoute, private courseService: CourseService) {
   }
 
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.courseIdent = params.get('id');
       this.assignmentId = params.get('assignID');
-      //this.userRole = this.auth.userRole;
-      this.userRole = 'CHANGE_ME'
+      this.userRole = this.auth.userRole;
+      //this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
     this.workService.getAssignment(this.courseId, this.assignmentId).subscribe(data => {
@@ -108,45 +107,47 @@ export class AssignmentViewComponent implements OnInit {
       this.markdownContent = atob(this.assignmentData.description);
       this.markdownPreview = atob(this.assignmentData.description);
     });
-    this.workService.getSubmission(this.courseId, this.assignmentId,this.userRole).subscribe(data => {
+    this.workService.getSubmission(this.courseId, this.assignmentId, this.userRole).subscribe(data => {
       this.submissionData = data.submission;
+      console.log(data)
       //this.fileList = data.files;
-      if (!this.submissionData._id) {
+      if (!this.submissionData && this.userRole === 'student') {
         this.submissionData = null;
       } else {
-      if (this.userRole === 'instructor') {
-        // Assume
-        let studentList = data.course.students;
-        let finalUserList = studentList;
-        for (let user of finalUserList) {
-          this.addStudentRow(user.name, user._id);
+        console.log('assuming instruc')
+        if (this.userRole === 'instructor') {
+          // Assume
+          let studentList = data.course.students;
+          let finalUserList = studentList;
+          for (let user of finalUserList) {
+            this.addStudentRow(user.name, user._id);
 
-          let foundSub = data.submissions.find(u => u.student === user._id);
-          if (foundSub) {
-            for (let file of foundSub.files) {
+            let foundSub = data.submissions.find(u => u.student === user._id);
+            if (foundSub) {
+              for (let file of foundSub.files) {
+                this.workService.getFileURL(file._id).subscribe(data2 => {
+                  file.key = data2;
+                })
+              }
+              this.updateSubmission(user.name, foundSub.files, foundSub.createdAt, foundSub._id);
+              if (foundSub.graded) {
+                this.updateGrade(user.name, foundSub.grade)
+              }
+            }
+          }
+        } else {
+          this.fileList = this.submissionData.files;
+          if (this.fileList && this.fileList.length > 0) {
+            for (let file of this.fileList) {
               this.workService.getFileURL(file._id).subscribe(data2 => {
                 file.key = data2;
               })
             }
-            this.updateSubmission(user.name, foundSub.files, foundSub.createdAt, foundSub._id);
-            if (foundSub.graded) {
-              this.updateGrade(user.name, foundSub.grade)
-            }
           }
-        }
-      } else {
-        this.fileList = this.submissionData.files;
-        if (this.fileList && this.fileList.length > 0) {
-          for (let file of this.fileList) {
-            this.workService.getFileURL(file._id).subscribe(data2 => {
-              file.key = data2;
-            })
-          }
-        }
 
 
+        }
       }
-    }
     });
   }
 
@@ -387,7 +388,7 @@ export class AssignmentViewComponent implements OnInit {
     };
 
     xhr.open('POST', 'http://localhost:8080/api/content/submission', true);
-    //xhr.setRequestHeader('Authorization', `Bearer ${this.auth.token}`);
+    xhr.setRequestHeader('Authorization', `Bearer ${this.auth.token}`);
     xhr.send(formData);
   }
 

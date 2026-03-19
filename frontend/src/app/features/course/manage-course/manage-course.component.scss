@@ -1,0 +1,50 @@
+.manage-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.section-card {
+  padding: 20px;
+}
+
+.add-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.add-row mat-form-field {
+  flex: 1;
+}
+
+.notification-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.danger-card {
+  padding: 20px;
+  border: 1px solid #d32f2f;
+  background: #fff5f5;
+}
+
+.danger-title {
+  color: #d32f2f;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.danger-text {
+  margin-bottom: 16px;
+  color: #444;
+}

@@ -36,7 +36,8 @@
               {
                 "glob": "**/*",
                 "input": "public"
-              }
+              },
+              "src/silent-refresh.html"
             ],
             "styles": [
               "src/styles.scss",
@@ -111,7 +112,8 @@
               {
                 "glob": "**/*",
                 "input": "public"
-              }
+              },
+              "src/silent-refresh.html"
             ],
             "styles": [
               "@angular/material/prebuilt-themes/magenta-violet.css",

@@ -10,8 +10,6 @@ export const authConfig: AuthConfig = {
   disablePKCE: false,
   showDebugInformation: true, // helps trace issues
   strictDiscoveryDocumentValidation: false,
-
-  useSilentRefresh:true,
   timeoutFactor:0.75,
-  sessionChecksEnabled:false
+  sessionChecksEnabled:false,
 };

@@ -37,108 +37,264 @@
     </button>
   </div>
 
-  <h2>{{ 'QUIZ.STUDENT_SUB' | translate }}</h2>
-  <mat-accordion>
-    @for (sub of submissions; let j = $index; track sub.subData._id) {
-      <mat-expansion-panel hideToggle (click)="handleStudentQuiz(sub.subData)" [disabled]=!sub.exists>
-        <mat-expansion-panel-header>
-          <mat-panel-title> {{ 'QUIZ.SUBMISSION' | translate }}: {{ sub.student.name }}</mat-panel-title>
-          @if (sub.exists) {
-            <mat-panel-description>{{ 'QUIZ.MARKED' | translate }}
-              ?: {{ sub.subData.graded ? ('GENERIC.YES' | translate) + ' ' + ('GENERIC.SCORE' | translate) + ': ' + quizPercentTeacher(sub.subData.grade, sub.assignmentData.maxMarks) + "%" : ('GENERIC.NO' | translate) }}
-            </mat-panel-description>
-          } @else {
-            <mat-panel-description>{{ 'QUIZ.YET_TO_COMPLETE' | translate }}</mat-panel-description>
-          }
-        </mat-expansion-panel-header>
-        @if (sub.exists) {
-          <form [formGroup]="quizForm">
+  @if (userRole === 'instructor' && !locked) {
+    <h2>{{ 'QUIZ.CREATE_QUESTION' | translate }}</h2>
+    <div class="question-builder">
+      <div class="builder-toolbar">
+        <div class="builder-title">
+          <h2>{{ 'QUIZ.QUIZ_QUESTIONS' | translate }}</h2>
+        </div>
 
-            @for (q of questions; let i = $index; track q._id) {
+        <div class="builder-actions">
+          <button mat-flat-button color="primary" (click)="addQuestion('mcq')">
+            + {{ 'QUIZ.MCQ' | translate }}
+          </button>
 
-              <div class="question-card" [id]="'question-' + i">
+          <button mat-flat-button color="primary" (click)="addQuestion('short')">
+            + {{ 'QUIZ.SHORT' | translate }}
+          </button>
 
-                <div class="question-header">
-                  <h3>{{ q.question }}</h3>
-                  <div class="question-meta">
-                    @if (testSub.answers) {
-                      {{ testSub.answers[q._id].marks }}
-                      @if (!testSub.answers[q._id].marks && testSub.answers[q._id].marks !== 0) {
-                        <span class="marks" (click)="changeMarks(q._id)">{{ 'QUIZZES.CLICK_TO_MARK' | translate }}
-                          / {{ q.marks }}</span>
-                      } @else {
-                        <span class="marks" (click)="changeMarks(q._id)">{{ testSub.answers[q._id].marks }}
-                          / {{ q.marks }} {{ 'GENERIC.MARKS' | translate }}</span>
-                      }
+          <button mat-flat-button color="primary" (click)="addQuestion('long')">
+            + {{ 'QUIZ.LONG' | translate }}
+          </button>
+        </div>
+      </div>
+      @for (q of questions; let i = $index; track q._id) {
 
-                    }
-                  </div>
-                </div>
+        <div class="question-card">
 
-                <!-- SHORT -->
-                @if (q.type === 'short') {
-                  <div class="accepted-answers">
-                    <p>Accepted Answers:</p>
-                    @for (acceptedAnswer of q.short_answers; track acceptedAnswer; ) {
-                      <li>{{ acceptedAnswer }}</li>
-                    }
-                  </div>
+          <div class="question-header">
+            <h3>{{ 'QUIZ.QUESTION' | translate }} {{ i + 1 }}</h3>
+
+            <button mat-button class="question-delete" (click)="removeQuestion(i)">
+              {{ 'GENERIC.DELETE' | translate }}
+            </button>
+          </div>
+
+          <!-- QUESTION TEXT -->
+          <div class="builder-field">
+            <label class="builder-label">{{ 'QUIZ.QUESTION' | translate }}</label>
+            <textarea
+              class="builder-input question-input"
+              [(ngModel)]="q.question">
+  </textarea>
+          </div>
+
+          <div class="builder-field">
+            <label class="builder-label">{{ 'GENERIC.MARKS' | translate }}</label>
+            <input
+              type="number"
+              class="builder-input marks-input"
+              [(ngModel)]="q.marks">
+          </div>
+
+          <!-- MCQ -->
+          @if (q.type === 'mcq') {
+
+            <div class="options-section">
+
+              <div class="options-header">
+                <span>{{ 'QUIZ.OPTIONS' | translate }}</span>
+                <span class="options-hint">{{ 'QUIZ.SELECT_CORRECT' | translate }}</span>
+              </div>
+
+              @for (opt of q.mcq_answers; let j = $index; track j) {
+
+                <div class="option-row">
+
+                  <input
+                    type="radio"
+                    name="correct-{{i}}"
+                    [checked]="q.mcq_answer === j"
+                    (change)="q.mcq_answer = j">
 
                   <input
                     type="text"
-                    class="text-answer"
-                    [formControlName]="q._id"
-                    placeholder="{{'QUIZ.TYPE_ANSWER_SHORT' | translate}}"/>
-                }
+                    class="option-input"
+                    [(ngModel)]="q.mcq_answers[j]"
+                    placeholder="Option text">
 
-                <!-- LONG -->
-                @if (q.type === 'long') {
-                  <textarea
-                    class="text-answer long"
-                    [formControlName]="q._id"
-                    placeholder="{{'QUIZ.TYPE_ANSWER_LONG' | translate}}">
-                </textarea>
-                }
+                </div>
 
-                <!-- MCQ -->
-                @if (q.type === 'mcq' && q.mcq_answer) {
-                  <div class="options">
-                    @for (opt of q.mcq_answers; let i = $index; track opt) {
-                      <label class="option" [class.correct]="i === q.mcq_answer"
-                             [class.incorrect]="i !== q.mcq_answer">
-                        <input
-                          type="radio"
-                          [value]="opt"
-                          [formControlName]="q._id"/>
-                        {{ opt }}
-                      </label>
-                    }
-                  </div>
-                }
-                @if (q.type === 'mcq' && !q.mcq_answer) {
-                  <div class="options">
-                    @for (opt of q.mcq_answers; let i = $index; track opt) {
-                      <label class="option">
-                        <input
-                          type="radio"
-                          [value]="opt"
-                          [formControlName]="q._id"/>
-                        {{ opt }}
-                      </label>
-                    }
-                  </div>
-                }
+              }
 
+              <button class="add-option-btn" (click)="addOption(q)">
+                + {{ 'QUIZ.ADD_OPTION' | translate }}
+              </button>
+
+            </div>
+
+          }
+
+          <!-- SHORT -->
+          @if (q.type === 'short') {
+
+            <div class="short-answers-section">
+
+              <div class="answers-header">
+                <span>{{ 'QUIZ.ACCEPTED_ANSWERS' | translate }}</span>
+                <span class="answers-hint">{{ 'QUIZ.STUDENT_MUCH_MATCH' | translate }}</span>
               </div>
 
-            }
-          </form>
+              @for (ans of q.short_answers; let j = $index; track j) {
+
+                <div class="answer-row">
+
+                  <input
+                    type="text"
+                    class="answer-input"
+                    [(ngModel)]="q.short_answers[j]"
+                    placeholder="{{ 'QUIZ.ACCEPTED_ANSWER' | translate }}">
+
+                  <button
+                    type="button"
+                    class="remove-answer-btn"
+                    (click)="q.short_answers.splice(j,1)">
+                    Remove
+                  </button>
+
+                </div>
+
+              }
+
+              <button
+                type="button"
+                class="add-answer-btn"
+                (click)="addShortAnswer(q)">
+                + {{ 'QUIZ.ADD_ACCEPTED_ANSWER' | translate }}
+              </button>
+
+            </div>
+
+          }
+
+          <!-- LONG -->
+          @if (q.type === 'long') {
+
+            <p>{{ 'QUIZ.LONG_ANSWER_MANUAL_REQ' | translate }}</p>
+
+          }
+
+        </div>
+
+      }
+      <div class="builder-actions">
+        <button mat-flat-button color="accent" (click)="saveQuizQuestions()">
+          {{ 'QUIZ.SAVE_QUIZ' | translate }}
+        </button>
+        @if (questions.length > 0) {
+        <button mat-flat-button color="accent" (click)="lockAndSendQuiz()">
+          {{ 'QUIZ.LOCK_AND_SEND' | translate }}
+        </button>
         }
+      </div>
 
-      </mat-expansion-panel>
-    }
-  </mat-accordion>
+    </div>
 
+  }
+  @if (locked) {
+    <h2>{{ 'QUIZ.STUDENT_SUB' | translate }}</h2>
+    <mat-accordion>
+      @for (sub of submissions; let j = $index; track sub.subData._id) {
+        <mat-expansion-panel hideToggle (click)="handleStudentQuiz(sub.subData)" [disabled]=!sub.exists>
+          <mat-expansion-panel-header>
+            <mat-panel-title> {{ 'QUIZ.SUBMISSION' | translate }}: {{ sub.student.name }}</mat-panel-title>
+            @if (sub.exists) {
+              <mat-panel-description>{{ 'QUIZ.MARKED' | translate }}
+                ?: {{ sub.subData.graded ? ('GENERIC.YES' | translate) + ' ' + ('GENERIC.SCORE' | translate) + ': ' + quizPercentTeacher(sub.subData.grade, sub.assignmentData.maxMarks) + "%" : ('GENERIC.NO' | translate) }}
+              </mat-panel-description>
+            } @else {
+              <mat-panel-description>{{ 'QUIZ.YET_TO_COMPLETE' | translate }}</mat-panel-description>
+            }
+          </mat-expansion-panel-header>
+          @if (sub.exists) {
+            <form [formGroup]="quizForm">
+
+              @for (q of questions; let i = $index; track q._id) {
+
+                <div class="question-card" [id]="'question-' + i">
+
+                  <div class="question-header">
+                    <h3>{{ q.question }}</h3>
+                    <div class="question-meta">
+                      @if (testSub.answers) {
+                        {{ testSub.answers[q._id].marks }}
+                        @if (!testSub.answers[q._id].marks && testSub.answers[q._id].marks !== 0) {
+                          <span class="marks" (click)="changeMarks(q._id)">{{ 'QUIZZES.CLICK_TO_MARK' | translate }}
+                            / {{ q.marks }}</span>
+                        } @else {
+                          <span class="marks" (click)="changeMarks(q._id)">{{ testSub.answers[q._id].marks }}
+                            / {{ q.marks }} {{ 'GENERIC.MARKS' | translate }}</span>
+                        }
+
+                      }
+                    </div>
+                  </div>
+
+                  <!-- SHORT -->
+                  @if (q.type === 'short') {
+                    <div class="accepted-answers">
+                      <p>Accepted Answers:</p>
+                      @for (acceptedAnswer of q.short_answers; track acceptedAnswer; ) {
+                        <li>{{ acceptedAnswer }}</li>
+                      }
+                    </div>
+
+                    <input
+                      type="text"
+                      class="text-answer"
+                      [formControlName]="q._id"
+                      placeholder="{{'QUIZ.TYPE_ANSWER_SHORT' | translate}}"/>
+                  }
+
+                  <!-- LONG -->
+                  @if (q.type === 'long') {
+                    <textarea
+                      class="text-answer long"
+                      [formControlName]="q._id"
+                      placeholder="{{'QUIZ.TYPE_ANSWER_LONG' | translate}}">
+                </textarea>
+                  }
+
+                  <!-- MCQ -->
+                  @if (q.type === 'mcq' && q.mcq_answer) {
+                    <div class="options">
+                      @for (opt of q.mcq_answers; let i = $index; track opt) {
+                        <label class="option" [class.correct]="i === q.mcq_answer"
+                               [class.incorrect]="i !== q.mcq_answer">
+                          <input
+                            type="radio"
+                            [value]="opt"
+                            [formControlName]="q._id"/>
+                          {{ opt }}
+                        </label>
+                      }
+                    </div>
+                  }
+                  @if (q.type === 'mcq' && !q.mcq_answer) {
+                    <div class="options">
+                      @for (opt of q.mcq_answers; let i = $index; track opt) {
+                        <label class="option">
+                          <input
+                            type="radio"
+                            [value]="opt"
+                            [formControlName]="q._id"/>
+                          {{ opt }}
+                        </label>
+                      }
+                    </div>
+                  }
+
+                </div>
+
+              }
+            </form>
+          }
+
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  }
 } @else {
 
   <div class="quiz-wrapper">

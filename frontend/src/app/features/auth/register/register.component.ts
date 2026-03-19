@@ -57,7 +57,7 @@ export class RegisterComponent {
       password: this.password.value!,
     }).subscribe({
       next: () => {
-          this.router.navigate(['/dashboard']);
+        this.auth.login();
       },
       error: (err: Error) => {
         this.error = err.message;

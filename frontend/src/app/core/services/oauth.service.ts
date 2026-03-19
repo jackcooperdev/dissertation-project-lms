@@ -4,6 +4,10 @@ import {authConfig} from "./auth.config";
 import {jwtDecode} from 'jwt-decode';
 import {BehaviorSubject} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
+interface DecodedToken {
+  role?: string;
+  avatar?: string;
+}
 
 @Injectable({ providedIn: "root" })
 export class OAuthWrapperService {
@@ -17,28 +21,26 @@ export class OAuthWrapperService {
   async init() {
     if (this.initialized) return;
     this.initialized = true;
-    this.oauth.setStorage(localStorage)
+
+    this.oauth.setStorage(localStorage);
     this.oauth.configure(authConfig);
-    await this.oauth.loadDiscoveryDocument();
+
+    await this.oauth.loadDiscoveryDocumentAndTryLogin();
+
     this.oauth.setupAutomaticSilentRefresh();
-    // Refresh if non valid
-    if (!this.oauth.hasValidAccessToken() && this.token) {
-      await this.refresh();
-    }
 
     this.updateLoginState();
 
     this.oauth.events.subscribe((e: OAuthEvent) => {
       if (
-        e.type === "token_received" ||
-        e.type === "token_refreshed" ||
-        e.type === "logout"
+        e.type === 'token_received' ||
+        e.type === 'token_refreshed' ||
+        e.type === 'logout'
       ) {
         this.updateLoginState();
       }
     });
   }
-
   login() {
     this.oauth.initCodeFlow(); // redirects to /authorize
   }
@@ -60,7 +62,8 @@ export class OAuthWrapperService {
   }
 
   private updateLoginState() {
-    this.loggedInSubject.next(this.oauth.hasValidAccessToken());
+    const loggedIn = this.oauth.hasValidAccessToken();
+    this.loggedInSubject.next(loggedIn);
   }
 
   async refresh() {
@@ -72,43 +75,48 @@ export class OAuthWrapperService {
     }
   }
 
-  async logout() {
-
-    await fetch("http://localhost:8080/api/auth/logout", {
-      method: "POST",
-      credentials: "include"
+  logout() {
+    this.http.post(
+      "http://localhost:8080/api/auth/logout",
+      {},
+      { withCredentials: true }
+    ).subscribe(() => {
+      this.oauth.logOut();
     });
-
-    this.oauth.logOut(); // clears client token
   }
 
 
-  async resend_verify() {
-    this.http.get<{ message: any }>(`http://localhost:8080/api/auth/resend`)
+  resend_verify() {
+    return this.http.get(
+      "http://localhost:8080/api/auth/resend",
+      { withCredentials: true }
+    );
   }
 
 
   get userRole(): string | null {
-    const token = this.token;
-    if (!token)  return null;
+    const role = this.decoded?.role;
 
-    const decoded = jwtDecode(token);
-    //@ts-ignore
-    return decoded?.role;
+    if (role === "admin") return "instructor";
+
+    return role ?? null;
   }
 
-  get userGrav() : string | null {
-    const token = this.token;
-    if (!token)  return null;
-    const decoded = jwtDecode(token);
-    //@ts-ignore
-    return decoded?.avatar;
+get decoded(): DecodedToken | null {
+  const token = this.token;
+  if (!token) return null;
+
+  return jwtDecode<DecodedToken>(token);
+}
+
+  get userGrav(): string | null {
+    return this.decoded?.avatar ?? null;
   }
 
   isLoggedIn(): boolean {
-    return !!this.token;
+    return this.oauth.hasValidAccessToken();
   }
-  get token() {
+  get token(): string | null {
     return this.oauth.getAccessToken();
   }
 }
