@@ -14,10 +14,6 @@ export class TokenService {
     return jwt.sign(payload, this.refreshSecret, { expiresIn: "7d" });
   }
 
-  verifyAccessToken(token: string) {
-    return jwt.verify(token, this.accessSecret);
-  }
-
   verifyRefreshToken(token: string) {
     return jwt.verify(token, this.refreshSecret)
   }

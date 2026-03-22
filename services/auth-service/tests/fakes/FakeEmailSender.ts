@@ -1,3 +1,5 @@
+// noinspection JSUnusedGlobalSymbols
+
 import { EmailSender } from "../../src/infrastructure/email/EmailSender";
 
 export class FakeEmailSender implements EmailSender {

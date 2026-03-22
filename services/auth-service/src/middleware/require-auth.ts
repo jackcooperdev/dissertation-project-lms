@@ -1,11 +1,5 @@
-import type { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
-
-export interface JwtClaims {
-  sub: string;
-  roles: string[];
-  tv?: number; // token version (optional, for revocation)
-}
+import type {NextFunction, Request, Response} from "express";
+import jwt, {JwtPayload} from "jsonwebtoken";
 
 export function createAuthMiddleware(cfg: {
   jwtAccessSecret: string;
@@ -35,13 +29,11 @@ export function createAuthMiddleware(cfg: {
         return res.status(401).json({ message: "Invalid token claims" });
       }
 
-      const claims: JwtClaims = {
+      (req as any).user = {
         sub: decoded.sub as string,
         roles: decoded.roles as string[],
         tv: (decoded as any).tv
       };
-
-      (req as any).user = claims;
       console.log('pass')
       next();
     } catch {

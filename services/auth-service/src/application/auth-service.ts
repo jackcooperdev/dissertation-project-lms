@@ -1,21 +1,15 @@
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import {UserModel} from "../infrastructure/models/User.js";
-import {PasswordPolicy} from "../domain/policies/password-policy.js";
 import {TokenService} from "./token-service.js";
 import {getClient} from "../oauth/oauth-clients.js";
-import {
-    createAuthorizationCode,
-    consumeAuthorizationCode
-} from "../oauth/authorization-code-store.js";
-import {generateVerificationToken} from "#src/domain/verification.js";
+import {consumeAuthorizationCode, createAuthorizationCode} from "../oauth/authorization-code-store.js";
+import {generateVerificationToken, isVerificationTokenExpired, tokensMatch} from "#src/domain/verification.js";
 import {EmailSender} from "#src/infrastructure/email/EmailSender.js";
-import {isVerificationTokenExpired, tokensMatch} from "#src/domain/verification.js";
 
 export class AuthService {
     constructor(
         public tokens: TokenService,
-        public exposeVerifyToken: boolean = false
     ) {
     }
 
@@ -174,6 +168,17 @@ export class AuthService {
         throw new Error("UNSUPPORTED_GRANT_TYPE");
     }
 
+    async changePassword(userId:string, password:string) {
+        const user = await UserModel.findOne({_id:userId})
+        if (!user) {
+            throw new Error("INVALID_USER");
+        }
+        user.passwordHash = await bcrypt.hash(password, 10);
+        await user.save();
+        return true;
+
+    }
+
     async createAuthorizationCode(data: any) {
 
         const client = getClient(data.client_id);
@@ -188,8 +193,10 @@ export class AuthService {
     }
 
     async resendVerificationEmail(userId:any, emailSender:EmailSender) {
+        console.log('CALL')
         let foundUser = await UserModel.findOne({_id:userId});
         if (!foundUser) {
+            console.log("INVALID_USER");
             return false;
         }
 
@@ -203,11 +210,67 @@ export class AuthService {
         await foundUser.save();
 
         emailSender.sendVerificationEmail(email, token).then(r => {
-            console.log('Sent verification email');
+            console.log('Sent verification email ' + r);
         });
 
         return {verifyToken:token ,expiresAt};
 
+    }
+
+    async changeEmail(userId:string, email:string) {
+        const user = await UserModel.findOne({_id:userId})
+        if (!user) {
+            throw new Error("INVALID_USER");
+        }
+        user.verified = false;
+        user.email = email;
+
+        const existing = await UserModel.findOne({ email });
+        if (existing) {
+            throw new Error("USER_EXISTS");
+        }
+
+        // Check if Email is in allowed domains.
+        let allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
+
+        const regex = /^([A-Za-z0-9._%+-]+)(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
+
+        const match = email.match(regex);
+
+        if (match) {
+            const domain = match[2];
+
+            if (!allowed_emails.includes(domain)) {
+                throw new Error("INVALID_EMAIL");
+            }
+
+
+        } else {
+            throw new Error("INVALID_EMAIL");
+        }
+
+        await user.save();
+
+        return true;
+
+    }
+
+
+
+
+    async verifyPassword(userId:string,password:string) {
+        const user = await UserModel.findOne({_id:userId});
+        if (!user) {
+            throw new Error("INVALID_USER");
+        }
+        let passCompare = await bcrypt.compare(password,user.passwordHash);
+        console.log("passCompare:", passCompare);
+
+        if (!passCompare) {
+            throw new Error("INVALID_PASSWORD");
+        }
+
+        return user;
     }
 
     async verifyEmail(token:any) {

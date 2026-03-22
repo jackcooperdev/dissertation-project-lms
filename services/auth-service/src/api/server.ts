@@ -1,9 +1,5 @@
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import { createApp } from "./app.js";
-import * as morgan from "morgan";
-
-dotenv.config();
 
 async function main() {
   const port = Number(process.env.PORT || 3000);

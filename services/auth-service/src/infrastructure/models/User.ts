@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-export type Role = "student" | "instructor" | "admin" | "unverified";
 
 const UserSchema = new mongoose.Schema(
   {

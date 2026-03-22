@@ -22,7 +22,6 @@ export async function registerUser(
   const match = email.match(regex);
 
   if (match) {
-    const head = match[1];
     const domain = match[2];
 
     if (!allowed_emails.includes(domain)) {
@@ -51,7 +50,7 @@ export async function registerUser(
 
   // Only plaintext ever leaves the system via email
   emailSender.sendVerificationEmail(email, token).then(r => {
-    console.log('Sent verification email');
+    console.log('Sent verification email '+r);
   });
 
   return { verifyToken: token, expiresAt,user:newUser };
