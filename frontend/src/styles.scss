@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+
 html, body {
   height: 100%;
   margin: 0;
@@ -16,6 +16,11 @@ body {
 
 .app-background {
   background-color: var(--app-background);
-  flex: 1;              /* 👈 fills remaining space */
-  overflow: auto;       /* scroll only if content overflows */
+  flex: 1;
+  overflow: auto;
 }
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: #f1f5f9;
+  border-radius: 12px;
+}
+

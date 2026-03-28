@@ -22,18 +22,34 @@ export function courseRouter(course: CourseService) {
             } else {
                 let studentArray = courses.courses[0].students;
                 let replicaStudents = []
+                let replicaInt = [];
                 for (let student of studentArray) {
-                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.toString()}`, user, {method: 'GET'})
+                    // @ts-ignore
+                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student?.student.toString()}`, user, {method: 'GET'})
                     if (!r.ok) {
                         console.log(r)
                         return res.sendStatus(400);
                     }
                     let data = await r.json();
-                    replicaStudents.push(data)
+                    replicaStudents.push({...data,notifications:student.notifications})
+                }
+                let instructorArray = courses.courses[0].instructors;
+                for (let instructor of instructorArray) {
+                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${instructor.instructor?.toString()}`, user, {method: 'GET'})
+                    if (!r.ok) {
+                        console.log(r)
+                        return res.sendStatus(400);
+                    }
+                    let data = await r.json();
+                    replicaInt.push({...data,notifications:instructor.notifications})
+                    console.log('data')
                     console.log(data);
                 }
 
+                // @ts-ignore
                 courses.courses[0].students = replicaStudents;
+                // @ts-ignore
+                courses.courses[0].instructors = replicaInt;
             }
 
             return res.status(200).json(courses.courses[0]);
@@ -62,16 +78,18 @@ export function courseRouter(course: CourseService) {
                 let studentArray = courses.courses[0].students;
                 let replicaStudents = []
                 for (let student of studentArray) {
-                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.toString()}`, user, {method: 'GET'})
+                    // @ts-ignore
+                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.student.toString()}`, user, {method: 'GET'})
                     if (!r.ok) {
                         console.log(r)
                         return res.sendStatus(400);
                     }
                     let data = await r.json();
-                    replicaStudents.push(data)
+                    replicaStudents.push({...data,notifications:student.notifications})
                     console.log(data);
                 }
 
+                // @ts-ignore
                 courses.courses[0].students = replicaStudents;
             }
         }
@@ -95,6 +113,18 @@ export function courseRouter(course: CourseService) {
         try {
             const updatedRecord = await course.editCourse(id, title, description, courseCode, req.headers['x-user-id']);
             return res.status(200).json(updatedRecord);
+        } catch (err: any) {
+            res.status(500).json({err: err.message});
+        }
+
+    })
+
+    r.post("/add-pending", requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const {courseId, email, type} = req.body;
+
+        try {
+            const updatedRecord = await course.addPending(courseId, type, email);
+            return res.status(200).json({message:'OK'});
         } catch (err: any) {
             res.status(500).json({err: err.message});
         }

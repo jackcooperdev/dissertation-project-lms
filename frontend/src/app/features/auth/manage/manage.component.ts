@@ -1,5 +1,9 @@
-import { Component } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import {FormControl, Validators} from '@angular/forms';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
+import {TranslateService} from '@ngx-translate/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {CourseService} from '../../../core/services/course.service';
 
 interface LanguageOption {
   code: string
@@ -10,18 +14,15 @@ interface LanguageOption {
   selector: 'app-manage',
   templateUrl: './manage.component.html',
   styleUrls: ['./manage.component.scss'],
-  standalone:false
+  standalone: false
 })
-export class ManageComponent {
-
-  /* ---------------- EMAIL ---------------- */
+export class ManageComponent  {
 
   email = new FormControl<string | null>(null, [
     Validators.required,
     Validators.email
   ])
 
-  /* ---------------- PASSWORD ---------------- */
 
   currentPassword = new FormControl<string | null>(null, [
     Validators.required
@@ -32,36 +33,37 @@ export class ManageComponent {
     Validators.minLength(8)
   ])
 
-  /* ---------------- LANGUAGE ---------------- */
 
   language = new FormControl<string>('en')
 
   languages: LanguageOption[] = [
-    { code: 'en', name: 'English' },
-    { code: 'fr', name: 'French' },
-    { code: 'de', name: 'German' },
-    { code: 'es', name: 'Spanish' }
+    {code: 'en', name: 'English'},
+    {code: 'fr', name: 'French'},
+    {code: 'de', name: 'German'},
+    {code: 'es', name: 'Spanish'}
   ]
 
-  constructor() {
+  courseIdent:any;
+  userRole:any;
+  courseId:any;
+
+
+  constructor(private auth: OAuthWrapperService,private courseService:CourseService, private translate: TranslateService,private router: Router,private route: ActivatedRoute) {
     this.loadUserSettings()
   }
 
-  /* ---------------- LOAD SETTINGS ---------------- */
+
 
   loadUserSettings() {
 
     // Normally loaded from backend
     const user = {
-      email: 'user@example.com',
-      language: 'en'
+      language: localStorage.getItem('lang'),
     }
 
-    this.email.setValue(user.email)
     this.language.setValue(user.language)
   }
 
-  /* ---------------- EMAIL UPDATE ---------------- */
 
   updateEmail() {
 
@@ -75,39 +77,33 @@ export class ManageComponent {
     // this.userService.updateEmail(email)
   }
 
-  /* ---------------- PASSWORD UPDATE ---------------- */
 
   updatePassword() {
 
     if (this.currentPassword.invalid || this.newPassword.invalid) return
 
     const payload = {
-      currentPassword: this.currentPassword.value,
-      newPassword: this.newPassword.value
+      password: this.currentPassword.value,
+      new_password: this.newPassword.value
     }
 
     console.log('Updating password', payload)
 
     // backend call example
-    // this.userService.updatePassword(payload)
+    this.auth.updatePassword(payload)
 
     this.currentPassword.reset()
     this.newPassword.reset()
   }
 
-  /* ---------------- LANGUAGE UPDATE ---------------- */
 
   updateLanguage() {
 
-    const language = this.language.value
+    const language: any = this.language.value
 
-    console.log('Updating language', language)
-
-    // example with ngx-translate
-    // this.translateService.use(language)
-
-    // backend call example
-    // this.userService.updateLanguage(language)
+    this.translate.use(language);
+    localStorage.setItem('lang', language);
   }
+
 
 }

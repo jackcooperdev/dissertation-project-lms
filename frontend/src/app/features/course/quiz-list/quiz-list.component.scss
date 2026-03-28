@@ -1,17 +1,123 @@
+
+.quiz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #f1f5f9;
+  color: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.mat-expansion-panel {
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-bottom: 12px;
+
+  .mat-expansion-panel-header {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+}
+
+.mat-panel-title {
+  font-weight: 600;
+  color: #374151;
+}
+
+mat-nav-list {
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+a.mat-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #f9fafb;
+  color: #374151;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    background: #e5e7eb;
+  }
+
+  span, .title {
+    line-height: 1.2;
+  }
+}
+
+.mat-mdc-list-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  min-width: 24px;
+  color: #374151;
+}
+
+mat-divider {
+  margin: 4px 0;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.no-quizzes-card {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  margin: 8px 0;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.sign-in-btn {
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background-color: #2563eb;
+  }
+}
+
 .panel-enabled-look.mat-expansion-panel-disabled {
   opacity: 1 !important;
 }
 
 .panel-enabled-look
-  .mat-expansion-panel-header.mat-expansion-panel-header-disabled {
+.mat-expansion-panel-header.mat-expansion-panel-header-disabled {
   color: inherit !important;
   cursor: default;
 }
 
 .panel-enabled-look
-  .mat-expansion-panel-header.mat-expansion-panel-header-disabled:hover {
+.mat-expansion-panel-header.mat-expansion-panel-header-disabled:hover {
   background: inherit;
 }
+
 .title {
   font-weight: 500;
 }

@@ -94,7 +94,8 @@ export function assignmentRouter(assignment: AssignmentService) {
 
         if (req.query.courseId) {
             let allAssignments = await assignment.getAssignments(req.query.courseId.toString(),role);
-
+            console.log(req.query.courseId)
+            console.log(allAssignments);
             if (role === 'student') {
                 for (let ind_assignment of allAssignments) {
                     try {
@@ -126,11 +127,13 @@ export function assignmentRouter(assignment: AssignmentService) {
         } else if (req.query.assignmentId) {
 
             let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString(), role);
-            let specCourseInfo = await callCourseService(process.env.SVC_COURSE_URL!,`/?course=${assignmentInd.course}`,user, {method:'GET'});
+            console.log('start courseinf')
+            let specCourseInfo = await callCourseService(process.env.SVC_COURSE_URL!,`?course=${assignmentInd.course}`,user, {method:'GET'});
             if (!specCourseInfo.ok) {
                 return res.sendStatus(400);
             }
             assignmentInd.course = await specCourseInfo.json();
+            console.log('end coiurseinf')
             let original = assignmentInd?.description;
 
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {

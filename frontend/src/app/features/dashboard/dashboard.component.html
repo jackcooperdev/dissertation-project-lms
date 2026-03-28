@@ -1,10 +1,31 @@
 <div class="cards-row">
+  @if (!courses.length) {
+    <div class="empty-state">
+      <mat-icon>school</mat-icon>
+      <p>No courses yet</p>
+    </div>
+  }
   @for (course of courses; track course) {
     <mat-card class="course-card" appearance="outlined" (click)="goToModule('main',course.internalIdent)">
+      <div class="course-accent"></div>
       <mat-card-header>
-        <mat-card-title>{{ course.title }}</mat-card-title>
-        <mat-card-subtitle>{{ course.courseCode }}</mat-card-subtitle>
-        <mat-card-subtitle>{{ 'COURSE.JOIN_CODE' | translate }} : {{ course.joinCode }}</mat-card-subtitle>
+        <div class="header-row">
+          <div class="title-group">
+            <mat-card-title>
+              <mat-icon class="course-icon">school</mat-icon>
+              {{ course.title }}
+            </mat-card-title>
+
+            <mat-card-subtitle>{{ course.courseCode }}</mat-card-subtitle>
+            <mat-card-subtitle>
+              {{ 'COURSE.JOIN_CODE' | translate }} : {{ course.joinCode }}
+            </mat-card-subtitle>
+          </div>
+
+          @if (userRole !== 'student') {
+            <span class="role-badge">Instructor</span>
+          }
+        </div>
       </mat-card-header>
       <mat-divider></mat-divider>
 
@@ -14,12 +35,12 @@
            Announcements
          </button>-->
 
-        <button mat-button (click)="goToModule('modules',course.internalIdent)">
+        <button mat-button (click)="$event.stopPropagation(); goToModule('modules', course.internalIdent)">
           <mat-icon>view_module</mat-icon>
           {{ 'GENERIC.MODULES' | translate }}
         </button>
 
-        <button mat-button (click)="goToModule('assignments',course.internalIdent)">
+        <button mat-button (click)="$event.stopPropagation(); goToModule('assignments', course.internalIdent)">
           <mat-icon>assignment</mat-icon>
           {{ 'GENERIC.ASSIGNMENTS' | translate }}
         </button>

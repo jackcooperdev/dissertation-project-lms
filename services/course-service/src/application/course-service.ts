@@ -22,14 +22,37 @@ export class CourseService {
         return {'hello': 'world'}
     }
 
-    async createCourse(title: string, description: string, courseCode: any, userID: any, wantNotifications:any) {
+    async addPending(courseId: string, type: string, email: string) {
+        const course = await CourseModel.findOne({_id:courseId});
+
+        if (!course) {
+            throw new Error(`${courseId} not found`);
+        }
+
+        if (type === 'student') {
+            course.pending_students.push(email)
+        } else {
+            course.pending_instructors.push(email)
+        }
+
+        await course.save();
+
+        return true;
+    }
+    // TODO Implement auto student
+    async createCourse(title: string, description: string, courseCode: any, userID: any, wantNotifications: any) {
         const joinCode = this.generateRandomCode(6);
         const internalIdent = this.generateRandomCode(5);
         const cId = new mongoose.Types.ObjectId();
 
         let instructors = [{
-            instructor:userID,
-            notifications:wantNotifications
+            instructor: userID,
+            notifications: {
+                submissions:false,
+                assignments:false,
+                submissions_marked:false,
+                modules:false
+            }
         }]
 
         const newCourse = new CourseModel({
@@ -61,15 +84,15 @@ export class CourseService {
 
     }
 
-    async getCourses(type: any, userId: any,id:any) {
+    async getCourses(type: any, userId: any, id: any) {
         const courseGetTypes: any = {
             all: {hideFromGlobal: false},
-            spec: {_id:id},
+            spec: {_id: id},
             assigned: {
                 $or: [
                     {owner: userId},
                     {"instructors.instructor": userId},
-                    {students: userId}
+                    {"students.student": userId}
                 ]
             }
         }
@@ -132,8 +155,9 @@ export class CourseService {
         }
     }
 
-    async joinCourseByCode(code: any, userID: any,role: any) {
+    async joinCourseByCode(code: any, userID: any, role: any) {
         try {
+            await CourseModel.syncIndexes();
             const course = await CourseModel.findOne({joinCode: code})
 
             if (!course) {
@@ -147,12 +171,28 @@ export class CourseService {
             if (role === 'admin' || role === 'instructor') {
                 if (!course.instructors.includes(userID)) {
                     console.log('heere')
-                    course.instructors.push(userID);
+                    course.instructors.push({
+                        instructor: userID,
+                        notifications: {
+                            submissions:false,
+                            assignments:false,
+                            submissions_marked:false,
+                            modules:false
+                        }
+                    });
                     await course.save();
                 }
             } else {
                 if (!course.students.includes(userID)) {
-                    course.students.push(userID);
+                    course.students.push({
+                        student: userID,
+                        notifications: {
+                            submissions:false,
+                            assignments:false,
+                            submissions_marked:false,
+                            modules:false
+                        }
+                    });
                     await course.save();
                 }
             }

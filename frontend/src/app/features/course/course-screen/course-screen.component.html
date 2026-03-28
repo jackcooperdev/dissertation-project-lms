@@ -1,48 +1,40 @@
 <mat-sidenav-container class="course-container">
 
-  <mat-sidenav mode="side" opened class="course-sidenav">
+  <mat-sidenav mode="side" opened class="course-sidenav" [autoFocus]="false">
+
+    <!-- Sidebar Header -->
+    <div class="sidenav-header">
+      <div class="course-name">{{ courseName }}</div>
+      <div class="course-code">{{ courseCode }}</div>
+    </div>
 
     <mat-nav-list>
-
-      <a mat-list-item
-         [class.active]="selectedIndex === 0"
-         (click)="onTabChange(0)">
-        {{ 'GENERIC.MAIN_PAGE' | translate }}
+      <a mat-list-item routerLink="./main" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Main Page
       </a>
 
-      <a mat-list-item
-         [class.active]="selectedIndex === 1"
-         (click)="onTabChange(1)">
-        {{ 'GENERIC.MODULES' | translate }}
+      <a mat-list-item routerLink="./modules" routerLinkActive="active">
+        Modules
       </a>
 
-      <a mat-list-item
-         [class.active]="selectedIndex === 2"
-         (click)="onTabChange(2)">
-        {{ 'GENERIC.ASSIGNMENTS' | translate }}
+      <a mat-list-item routerLink="./assignments" routerLinkActive="active">
+        Assignments
       </a>
 
-      <a mat-list-item
-         [class.active]="selectedIndex === 3"
-         (click)="onTabChange(3)">
-        {{ 'GENERIC.QUIZZES' | translate }}
+      <a mat-list-item routerLink="./quizzes" routerLinkActive="active">
+        Quizzes
       </a>
 
-      <a mat-list-item
-         [class.active]="selectedIndex === 4"
-         (click)="onTabChange(4)">
-        {{ 'GENERIC.MANAGE_COURSE' | translate }}
+      <a mat-list-item routerLink="./manage" routerLinkActive="active">
+        Manage Course
       </a>
-
     </mat-nav-list>
-
   </mat-sidenav>
 
   <mat-sidenav-content>
-
-  <div class="tab-content">
-    <router-outlet></router-outlet>
-  </div>
+    <div class="tab-content">
+      <router-outlet></router-outlet>
+    </div>
   </mat-sidenav-content>
 
 </mat-sidenav-container>

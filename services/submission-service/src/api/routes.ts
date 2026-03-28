@@ -66,6 +66,7 @@ export function submissionRouter(sub: SubmissionService) {
         console.log(data)
         let newStudentList = [];
         for (let idx of data.students) {
+            console.log('STUDENTS')
             console.log(idx)
             const studentData = await callUserService(process.env.SVC_USER_URL!, `get/${idx._id}`, user, {method: 'GET'})
             if (!studentData.ok) {

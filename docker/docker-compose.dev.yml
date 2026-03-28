@@ -167,10 +167,23 @@ services:
       - CI=true
     command: sh -c "pnpm install && pnpm run dev"
 
+  frontend:
+    image: node:20
+    working_dir: /app
+    ports:
+      - "4200:4200"
+    volumes:
+      - ../frontend:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: sh -c "npm install -g @angular/cli && npm install && ng serve --host 0.0.0.0 --poll 2000"
+
 volumes:
   auth_node_modules:
   assignment_node_modules:
   content_node_modules:
+  frontend_node_modules:
   course_node_modules:
   translate_node_modules:
   submission_node_modules:

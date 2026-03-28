@@ -59,6 +59,12 @@
     </mat-expansion-panel>
   }
 
+  @if (overdue.length === 0 && activeAssignments.length === 0 && pastAssignments.length === 0) {
+    <div class="section-card no-quizzes-card">
+      <p>{{ 'QUIZ.NONE_YET' | translate }}</p>
+    </div>
+  }
+
 
 </mat-accordion>
 <br>

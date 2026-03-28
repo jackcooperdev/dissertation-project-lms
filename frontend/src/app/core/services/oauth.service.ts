@@ -4,6 +4,7 @@ import {authConfig} from "./auth.config";
 import {jwtDecode} from 'jwt-decode';
 import {BehaviorSubject} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
+import {Title} from '@angular/platform-browser';
 interface DecodedToken {
   role?: string;
   avatar?: string;
@@ -14,18 +15,29 @@ export class OAuthWrapperService {
   private loggedInSubject = new BehaviorSubject<boolean>(false);
 
   isLoggedIn$ = this.loggedInSubject.asObservable();
-  constructor(private oauth: OAuthService,private http: HttpClient) {}
+  constructor(private oauth: OAuthService,private http: HttpClient,private title:Title) {}
 
   private initialized = false;
-
+  application_name:any='Default'
   async init() {
     if (this.initialized) return;
     this.initialized = true;
 
+
+    this.get_config().subscribe(config => {
+      console.log(config.name);
+      this.application_name = config.name;
+      this.title.setTitle(this.application_name)
+    });
+
+    console.log(this.application_name)
+
     this.oauth.setStorage(localStorage);
     this.oauth.configure(authConfig);
 
-    await this.oauth.loadDiscoveryDocumentAndTryLogin();
+    await this.oauth.loadDiscoveryDocument();
+
+    await this.oauth.tryLogin();
 
     this.oauth.setupAutomaticSilentRefresh();
 
@@ -85,10 +97,28 @@ export class OAuthWrapperService {
     });
   }
 
+  updatePassword(payload:any) {
+    this.http.put(
+      "http://localhost:8080/api/auth/account",
+      payload,
+      { withCredentials: true }
+    ).subscribe(() => {
+      console.log('update password successfully');
+    });
+  }
+
 
   resend_verify() {
     return this.http.get(
       "http://localhost:8080/api/auth/resend",
+      { withCredentials: true }
+    );
+  }
+
+
+  get_config() {
+    return this.http.get<{name:string}>(
+      "http://localhost:8080/api/config",
       { withCredentials: true }
     );
   }
@@ -111,6 +141,10 @@ get decoded(): DecodedToken | null {
 
   get userGrav(): string | null {
     return this.decoded?.avatar ?? null;
+  }
+
+  get app_name(): string {
+    return this.application_name;
   }
 
   isLoggedIn(): boolean {

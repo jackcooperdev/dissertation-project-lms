@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
+import {CourseService} from '../../../core/services/course.service';
+import {TranslateService} from '@ngx-translate/core';
+import {ActivatedRoute, Router} from '@angular/router';
 
 interface User {
-  id: string
+  _id: string
   email: string
+  name:string
 }
 
 interface NotificationSettings {
@@ -19,17 +24,15 @@ interface NotificationSettings {
   styleUrls: ['./manage-course.component.scss'],
   standalone:false
 })
-export class ManageCourseComponent {
+export class ManageCourseComponent implements OnInit {
 
   studentEmail = new FormControl('', [Validators.required, Validators.email])
   instructorEmail = new FormControl('', [Validators.required, Validators.email])
 
   students: User[] = [
-    { id: '1', email: 'student@example.com' }
   ]
 
   instructors: User[] = [
-    { id: '2', email: 'instructor@example.com' }
   ]
 
   notifications: NotificationSettings = {
@@ -39,39 +42,55 @@ export class ManageCourseComponent {
     submissionMarked: true
   }
 
-  /* ---------------- STUDENTS ---------------- */
+  courseIdent:any;
+  userRole:any;
+  courseId:any;
 
+  constructor(private auth: OAuthWrapperService,private courseService:CourseService, private translate: TranslateService,private router: Router,private route: ActivatedRoute) {
+  }
+
+  ngOnInit() {
+    this.route.parent?.paramMap.subscribe(params => {
+      this.courseIdent = params.get('id');
+      this.userRole = this.auth.userRole;
+      //this.userRole = 'CHANGE_ME'
+    });
+    console.log(this.courseIdent);
+    this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+
+    this.courseService.getCourseData(this.courseId).subscribe(data => {
+      this.students = data.students;
+      this.instructors = data.instructors;
+      console.log(data);
+    })
+
+  }
+
+  /* ---------------- STUDENTS ---------------- */
+/*
   addStudent() {
     if (this.studentEmail.invalid) return
 
     this.students.push({
-      id: crypto.randomUUID(),
+      _id: crypto.randomUUID(),
       email: this.studentEmail.value!
     })
 
     this.studentEmail.reset()
   }
 
-  removeStudent(student: User) {
-    this.students = this.students.filter(s => s.id !== student.id)
-  }
-
-  /* ---------------- INSTRUCTORS ---------------- */
+  /!* ---------------- INSTRUCTORS ---------------- *!/
 
   addInstructor() {
     if (this.instructorEmail.invalid) return
 
     this.instructors.push({
-      id: crypto.randomUUID(),
+      _id: crypto.randomUUID(),
       email: this.instructorEmail.value!
     })
 
     this.instructorEmail.reset()
-  }
-
-  removeInstructor(instructor: User) {
-    this.instructors = this.instructors.filter(i => i.id !== instructor.id)
-  }
+  }*/
 
   /* ---------------- NOTIFICATIONS ---------------- */
 

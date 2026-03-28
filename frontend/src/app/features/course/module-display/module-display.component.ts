@@ -30,6 +30,7 @@ export class ModuleDisplayComponent implements OnInit {
   files: UploadItem[] = [];
   isDragging = false;
   uploading = false;
+  userLang:any= localStorage.getItem('lang') || 'en';
   markdownControl = new FormControl<string>('');
   markdownPreview = '';
   toolbarSettings = {
@@ -86,6 +87,7 @@ export class ModuleDisplayComponent implements OnInit {
     if (this.modID !== null) {
       this.modSub = this.moduleService.getModuleUpdateListener().subscribe(module => {
         if (module.mod) {
+          console.log(module.mod);
           this.realModId = module.mod._id;
           let binaryString = atob(module.mod.pageContent);
 

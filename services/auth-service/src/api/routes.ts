@@ -83,6 +83,7 @@ export function authRouter(auth: AuthService) {
             return res.status(200).json({message:'OK'})
         } catch (e:any) {
             if (e.message === 'INVALID_PASSWORD') {
+                console.log('INVALID_PASSWORD');
                 return res.status(401).json({message: 'Invalid credentials'});
             }
             console.log(e)

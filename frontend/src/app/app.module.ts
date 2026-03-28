@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import {APP_INITIALIZER, NgModule} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -56,6 +56,12 @@ import {MatSidenavModule} from '@angular/material/sidenav';
 import { ManageCourseComponent } from './features/course/manage-course/manage-course.component';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { ManageComponent } from './features/auth/manage/manage.component';
+import {OAuthWrapperService} from './core/services/oauth.service';
+
+export function initAuth(oauth: OAuthWrapperService) {
+  return () => oauth.init();
+}
+
 
 
 
@@ -117,7 +123,13 @@ import { ManageComponent } from './features/auth/manage/manage.component';
     TranslatePipe,
   ],
   providers: [
-    provideAnimationsAsync(),provideNativeDateAdapter(),{provide:HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},ToolbarService,LinkService,ImageService,HtmlEditorService,
+    {
+      provide:APP_INITIALIZER,
+      useFactory:initAuth,
+      deps: [OAuthWrapperService],
+      multi: true,
+    },
+    provideNativeDateAdapter(),{provide:HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},ToolbarService,LinkService,ImageService,HtmlEditorService,
     provideTranslateService({
       lang:'en',
       fallbackLang:'en',

@@ -28,9 +28,9 @@ const routes: Routes = [
   {path: 'verify-complete',component: VerifyConfirmedComponent},
   {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: 'settings', component: ManageComponent, canActivate: [AuthGuard]},
-  {path: 'course/:id/module/:modId', component: ModuleDisplayComponent,canActivate: [AuthGuard]},
-  {path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent,canActivate: [AuthGuard]},
-   {path: 'course/:id/quiz/:assignID', component: QuizViewComponent,canActivate: [AuthGuard]},
+  /*{path: 'course/:id/module/:modId', component: ModuleDisplayComponent,canActivate: [AuthGuard]},*/
+  /*{path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent,canActivate: [AuthGuard]},*/
+
   {
     path: 'course/:id', component: CourseScreenComponent, canActivate: [AuthGuard], children: [
       {path: 'main', component: ModuleDisplayComponent},
@@ -38,6 +38,9 @@ const routes: Routes = [
       {path:'assignments', component: AssignmentListComponent},
       {path:'quizzes', component: QuizListComponent},
        {path:'manage', component: ManageCourseComponent},
+      {path:'module/:modId',component:ModuleDisplayComponent},
+      {path:'assignment/:assignID',component:AssignmentViewComponent},
+      {path:'quiz/:assignID',component:QuizViewComponent},
     ]
   },
   {path: '**', redirectTo: 'dashboard'}

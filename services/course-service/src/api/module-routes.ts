@@ -35,7 +35,9 @@ export function moduleRouter(module: ModuleService) {
             // @ts-ignore
              console.log(out.found.pageContent)
             // Translate
+            console.log(req.headers)
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
+                console.log('NOT ENGLISH')
                 const t = await callTranslateService(process.env.SVC_TRANSLATE_URL!, `/`, user, {method: 'POST',body:JSON.stringify({
                         //@ts-ignore
                         text:out.found.pageContent,

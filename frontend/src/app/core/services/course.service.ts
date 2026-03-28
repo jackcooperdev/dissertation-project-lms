@@ -1,9 +1,10 @@
 import {Injectable} from '@angular/core';
-import {Observable, Subject, throwError} from 'rxjs';
+import {map, Observable, Subject, throwError} from 'rxjs';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {Router} from '@angular/router';
 import {StorageService} from './storage.service';
 import {catchError, tap} from 'rxjs/operators';
+import {AssignmentSubmissionResponse} from './work.service';
 
 export interface CourseCreateRequest {
   title: string;
@@ -50,6 +51,12 @@ export class CourseService {
       code: courseCode,
     }
     return this.http.post<{ message: any }>(`http://localhost:8080/api/courses/join`, data);
+  }
+
+  getCourseData(courseId: string) {
+    return this.http.get<any>(
+      `http://localhost:8080/api/courses?course=${courseId}`
+    )
   }
 
 

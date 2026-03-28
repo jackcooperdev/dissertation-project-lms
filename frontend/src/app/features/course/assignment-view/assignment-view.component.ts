@@ -56,6 +56,7 @@ export class AssignmentViewComponent implements OnInit {
   markdownPreview = '';
   courseId: any = "";
   files: UploadItem[] = [];
+  userLang:any = localStorage.getItem('lang') || 'en';
   isDragging = false;
   userRole: string | null = "student";
   uploading = false;
@@ -95,13 +96,18 @@ export class AssignmentViewComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
+    this.route.parent?.paramMap.subscribe(params => {
       this.courseIdent = params.get('id');
+      this.userRole = this.auth.userRole;
+      //this.userRole = 'CHANGE_ME'
+    });
+    this.route.paramMap.subscribe(params => {
       this.assignmentId = params.get('assignID');
       this.userRole = this.auth.userRole;
       //this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+    console.log(this.courseId)
     this.workService.getAssignment(this.courseId, this.assignmentId).subscribe(data => {
       this.assignmentData = data;
       this.markdownContent = atob(this.assignmentData.description);
@@ -109,6 +115,9 @@ export class AssignmentViewComponent implements OnInit {
     });
     this.workService.getSubmission(this.courseId, this.assignmentId, this.userRole).subscribe(data => {
       this.submissionData = data.submission;
+      if (this.submissionData && !this.submissionData.createdAt) {
+        this.submissionData = null;
+      }
       console.log(data)
       //this.fileList = data.files;
       if (!this.submissionData && this.userRole === 'student') {

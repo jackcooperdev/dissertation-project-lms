@@ -7,32 +7,26 @@
 
     <h2 class="section-title">{{ 'GENERIC.STUDENTS' | translate }}</h2>
 
-    <div class="add-row">
-      <mat-form-field appearance="outline">
-        <mat-label>{{ 'MANAGE.ADD_STUD_EMAIL' | translate }}</mat-label>
-        <input matInput [formControl]="studentEmail">
-      </mat-form-field>
+    <!--   <div class="add-row">
+         <mat-form-field appearance="outline">
+           <mat-label>{{ 'MANAGE.ADD_STUD_EMAIL' | translate }}</mat-label>
+           <input matInput [formControl]="studentEmail">
+         </mat-form-field>
 
-      <button
-        mat-flat-button
-        color="primary"
-        (click)="addStudent()"
-        [disabled]="studentEmail.invalid">
-        {{ 'GENERIC.ADD' | translate }}
-      </button>
-    </div>
+   &lt;!&ndash;      <button
+           mat-flat-button
+           color="primary"
+           (click)="addStudent()"
+           [disabled]="studentEmail.invalid">
+           {{ 'GENERIC.ADD' | translate }}
+         </button>&ndash;&gt;
+       </div>-->
 
     <mat-list>
       <mat-list-item *ngFor="let student of students">
 
-        {{ student.email }}
+        {{ student.name }} - {{ student.email }}
 
-        <button
-          mat-icon-button
-          color="warn"
-          (click)="removeStudent(student)">
-          <mat-icon>close</mat-icon>
-        </button>
 
       </mat-list-item>
     </mat-list>
@@ -45,32 +39,25 @@
 
     <h2 class="section-title">{{ 'GENERIC.INSTRUCTORS' | translate }}</h2>
 
-    <div class="add-row">
-      <mat-form-field appearance="outline">
-        <mat-label>{{ 'MANAGE.ADD_INSTR_EMAIL' | translate }}</mat-label>
-        <input matInput [formControl]="instructorEmail">
-      </mat-form-field>
+    <!--    <div class="add-row">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'MANAGE.ADD_INSTR_EMAIL' | translate }}</mat-label>
+            <input matInput [formControl]="instructorEmail">
+          </mat-form-field>
 
-      <button
-        mat-flat-button
-        color="primary"
-        (click)="addInstructor()"
-        [disabled]="instructorEmail.invalid">
-        {{ 'GENERIC.ADD' | translate }}
-      </button>
-    </div>
+        &lt;!&ndash;  <button
+            mat-flat-button
+            color="primary"
+            (click)="addInstructor()"
+            [disabled]="instructorEmail.invalid">
+            {{ 'GENERIC.ADD' | translate }}
+          </button>&ndash;&gt;
+        </div>-->
 
     <mat-list>
       <mat-list-item *ngFor="let instructor of instructors">
 
-        {{ instructor.email }}
-
-        <button
-          mat-icon-button
-          color="warn"
-          (click)="removeInstructor(instructor)">
-          <mat-icon>close</mat-icon>
-        </button>
+        {{ instructor.name }} - {{ instructor.email }}
 
       </mat-list-item>
     </mat-list>
@@ -84,18 +71,13 @@
     <h2 class="section-title">{{ 'MANAGE.NOTIF_PREF' | translate }}</h2>
 
     <div class="notification-grid">
-
-      <mat-slide-toggle
-        [(ngModel)]="notifications.studentSubmission"
-        (change)="updateNotifications()">
-        {{ 'MANAGE.STUDENT_SUBS' | translate }}
-      </mat-slide-toggle>
-
-      <mat-slide-toggle
-        [(ngModel)]="notifications.newModule"
-        (change)="updateNotifications()">
-        {{ 'MANAGE.MODULE_CREATED' | translate }}
-      </mat-slide-toggle>
+      @if (userRole !== 'student') {
+        <mat-slide-toggle
+          [(ngModel)]="notifications.studentSubmission"
+          (change)="updateNotifications()">
+          {{ 'MANAGE.STUDENT_SUBS' | translate }}
+        </mat-slide-toggle>
+      }
 
       <mat-slide-toggle
         [(ngModel)]="notifications.newAssignment"
@@ -107,6 +89,13 @@
         [(ngModel)]="notifications.submissionMarked"
         (change)="updateNotifications()">
         {{ 'MANAGE.SUBMISSION_MARKED' | translate }}
+      </mat-slide-toggle>
+
+
+      <mat-slide-toggle
+        [(ngModel)]="notifications.newModule"
+        (change)="updateNotifications()">
+        {{ 'MANAGE.MODULE_CREATED' | translate }}
       </mat-slide-toggle>
 
     </div>

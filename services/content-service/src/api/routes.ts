@@ -30,6 +30,7 @@ export function contentRouter(contentService: ContentService) {
         if (!req.file) {
             return res.sendStatus(404);
         }
+        console.log(req.body)
 
         const {url,path,meta} = await contentService.handleContentUpload(course,'submission',null,assignment,req.file,req.headers['x-user-id']);
 

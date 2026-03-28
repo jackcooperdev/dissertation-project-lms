@@ -30,6 +30,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   userRole: any;
   quizData: any;
   private timerInterval: any;
+  userLang:any = localStorage.getItem('lang') || 'en';
   markdownPreview = '';
 
 

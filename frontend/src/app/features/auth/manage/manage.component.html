@@ -2,36 +2,13 @@
 
   <h1 class="title">{{ 'AUTH.USER_SETTINGS' | translate }}</h1>
 
-  <!-- EMAIL -->
-  <mat-card appearance="outlined" class="section-card">
-
-    <h2 class="section-title">{{ 'AUTH.EMAIL' | translate }}</h2>
-
-    <mat-form-field appearance="outline">
-      <mat-label>{{ 'AUTH.EMAIL_ADDRESS' | translate }}</mat-label>
-      <input matInput [formControl]="email">
-
-      <mat-error *ngIf="email.invalid">
-        {{ 'AUTH.VALID_EMAIL' | translate }}
-      </mat-error>
-    </mat-form-field>
-
-    <button
-      mat-flat-button
-      color="primary"
-      (click)="updateEmail()"
-      [disabled]="email.invalid">
-      {{ 'AUTH.UPDATE_EMAIL' | translate }}
-    </button>
-
-  </mat-card>
-
 
   <!-- PASSWORD -->
   <mat-card appearance="outlined" class="section-card">
 
-    <h2 class="section-title">{{ 'AUTH.CHANGE_PASSWORD' | translate }}</h2>
-
+    <h2 class="section-title"> <mat-icon>lock</mat-icon>{{ 'AUTH.CHANGE_PASSWORD' | translate }}</h2>
+    <mat-divider></mat-divider>
+    <div class="form-group">
     <mat-form-field appearance="outline">
       <mat-label>{{ 'AUTH.CURR_PASS' | translate }}</mat-label>
       <input matInput type="password" [formControl]="currentPassword">
@@ -45,6 +22,7 @@
         {{ 'AUTH.MIN_8' | translate }}
       </mat-error>
     </mat-form-field>
+    </div>
 
     <button
       mat-flat-button
@@ -61,7 +39,7 @@
   <mat-card appearance="outlined" class="section-card">
 
     <h2 class="section-title">{{ 'GENERIC.LANG' | translate }}</h2>
-
+    <mat-divider></mat-divider>
     <mat-form-field appearance="outline">
       <mat-label>{{ 'GENERIC.WEB_LANG' | translate }}</mat-label>
 

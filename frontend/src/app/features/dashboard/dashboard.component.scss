@@ -1,113 +1,138 @@
-/* =========================
-   Toolbar (top bar)
-========================= */
-
-.toolbar {
-  display: flex;
-  padding: 0 1rem;
-}
-
-.logo {
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.spacer {
-  flex: 1 1 auto;
-}
-
-.avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-}
-
-
-/* =========================
-   Cards layout
-========================= */
 
 .cards-row {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 
-/* =========================
-   Course cards (base)
-========================= */
+
 
 .course-card {
-    width: 100%;
+  width: 100%;
   box-sizing: border-box;
-  padding: 12px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   cursor: pointer;
+
+  background: #f1f5f9;
+  color: #1e293b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+
+  border-radius: 12px;
+  overflow: hidden;
 
   transition:
     box-shadow 0.2s ease,
     transform 0.15s ease,
     border-color 0.2s ease;
 
-  animation: fadeInUp 0.25s ease both;
+  animation: fadeInUp 0.3s ease both;
 }
 
-/* Hover affordance */
 .course-card:hover {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    transform: translateY(-4px);
+
   border-color: rgba(25, 118, 210, 0.6);
 }
 
 
-/* =========================
-   Card header
-========================= */
 
-.course-card mat-card-header {
-  padding-bottom: 8px;
+.course-accent {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #1976d2, #42a5f5);
+  border-radius: 4px 4px 0 0;
+  margin: -16px -16px 12px -16px;
 }
 
+
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+
+  align-items: stretch;
+}
+.cards-row {
+  margin-top: 12px;
+}
 .course-card mat-card-title {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.3;
+  display: flex;
+  align-items: center;
 }
 
 .course-card mat-card-subtitle {
   font-size: 0.85rem;
-  opacity: 0.7;
+  opacity: 0.65;
+}
+
+.course-card mat-card-subtitle:last-of-type {
+  font-size: 0.75rem;
+  opacity: 0.55;
 }
 
 
-/* =========================
-   Divider
-========================= */
+
+.course-icon {
+  font-size: 20px;
+  margin-right: 6px;
+  opacity: 0.8;
+}
+
+
+
+.role-badge {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(25, 118, 210, 0.1);
+  color: #1976d2;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+
 
 .course-card mat-divider {
-  margin: 10px 0;
+  margin: 12px 0;
   opacity: 0.5;
 }
 
 
-/* =========================
-   Card actions
-========================= */
 
 .course-card mat-card-actions {
   display: flex;
-  flex-wrap: wrap;          /* ✅ KEY FIX */
+  flex-wrap: wrap;
   gap: 8px 12px;
-  padding: 4px 0 0;
-}
+  padding-top: 10px;
+  margin-top: auto;
 
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
 
 .course-card mat-card-actions button {
   font-size: 0.8rem;
   padding: 0 6px;
   min-width: unset;
-  white-space: nowrap; /* keep icon + text together */
+  white-space: nowrap;
 }
 
 .course-card mat-card-actions mat-icon {
@@ -115,56 +140,59 @@
   margin-right: 6px;
   opacity: 0.8;
 }
-.course-card {
-  overflow: hidden;
-}
+
+
+
 .course-card.join-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  color: #cbd5f5;
+  align-items: center;
   justify-content: center;
-}
-
-.course-card.join-card mat-card-actions {
-  margin-top: 0; /* override auto */
-}
-
-/* =========================
-   Join Course card
-========================= */
-
-.course-card.join-card {
-  border-style: dashed;
-  border-width: 2px;
-  box-sizing: border-box; // 🔥 important
+  text-align: center;
+  transition: all 0.2s ease;
 }
 
 .course-card.join-card:hover {
-  background-color: rgba(25, 118, 210, 0.04);
-  border-color: rgba(25, 118, 210, 0.6);
+  background: rgba(59, 130, 246, 0.08);
+  border-color: #3b82f6;
+  color: #e0f2fe;
+
+  transform: translateY(-3px);
 }
 
 .join-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  text-align: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .join-icon {
-  font-size: 42px;
-  width: 42px;
-  height: 42px;
-  color: #1976d2;
+  color: #3b82f6;
+  opacity: 0.9;
 }
-
 .join-text {
   font-weight: 500;
   font-size: 0.95rem;
 }
 
 
-/* =========================
-   Animations
-========================= */
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  opacity: 0.6;
+  padding: 40px 0;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+
 
 @keyframes fadeInUp {
   from {

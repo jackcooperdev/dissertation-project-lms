@@ -24,14 +24,23 @@ export class AuthInterceptor implements HttpInterceptor {
       withCredentials: true
     });
 
+
+
     // Skip auth endpoints
-    if (!req.url.includes('/api/auth') && token || req.url.includes('/api/auth/resend') && token) {
+    if (!req.url.includes('/api/auth') && token || req.url.includes('/api/auth/resend') && token || req.url.includes('/api/auth/account') && token) {
       request = req.clone({
         setHeaders: {
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer ${token}`,
+          'x-user-lang':localStorage.getItem('lang') || 'en'
         },
         withCredentials: true
       });
+    } else {
+      request = req.clone({
+        setHeaders: {
+          'x-user-lang':localStorage.getItem('lang') || 'en'
+        }
+      })
     }
 
     return next.handle(request);

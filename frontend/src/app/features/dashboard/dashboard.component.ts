@@ -63,7 +63,7 @@ export class DashboardComponent implements OnInit {
 
   openCreateCourse() {
   const dialogRef = this.dialog.open(CreateCourseDialogComponent, {
-    width: '400px',
+    width: '480px',
     disableClose: true
   });
   dialogRef.afterClosed().subscribe((result?: CreateCourseData) => {

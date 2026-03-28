@@ -1,34 +1,40 @@
-<mat-nav-list>
-  @for (mod of module; track mod) {
-    <h3 matSubheader>{{ mod.categoryInfo.title }}</h3>
+<div class="section-card module-list-card">
+  <mat-nav-list>
+    @for (mod of module; track mod) {
+      <h3 matSubheader>{{ mod.categoryInfo.title }}</h3>
 
-    @for (idx of mod.modules; track idx) {
-      <a mat-list-item routerLink="../module/{{idx._id}}">
-        <mat-icon matListItemIcon>menu_book</mat-icon>
-        <span>{{idx.title}}</span>
-      </a>
+      @for (idx of mod.modules; track idx) {
+        <a
+          mat-list-item
+          [routerLink]="['../module', idx._id]"
+          [queryParamsHandling]="'preserve'"
+          [relativeTo]="route"
+        >
+          <mat-icon matListItemIcon>menu_book</mat-icon>
+          <span>{{ idx.title }}</span>
+        </a>
+      }
+
+      <mat-divider></mat-divider>
     }
+  </mat-nav-list>
 
-    <mat-divider></mat-divider>
+  @if (userRole !== 'student') {
+    <button
+      class="full-width sign-in-btn"
+      mat-stroked-button
+      (click)="openCatDialog()"
+      type="button"
+    >
+      {{ 'MODULE.CREATE_CAT' | translate }}
+    </button>
+    <button
+      class="full-width sign-in-btn"
+      mat-stroked-button
+      (click)="openModCreateDialog()"
+      type="button"
+    >
+      {{ 'MODULE.CREATE_MODULE' | translate }}
+    </button>
   }
-</mat-nav-list>
-@if (userRole !== 'student') {
-   <button
-        class="full-width sign-in-btn"
-        mat-stroked-button
-        (click)="openCatDialog()"
-        type="button"
-      >
-        {{ 'MODULE.CREATE_CAT' | translate }}
-      </button>
-<br>
-<button
-        class="full-width sign-in-btn"
-        mat-stroked-button
-        (click)="openModCreateDialog()"
-        type="button"
-      >
-        {{ 'MODULE.CREATE_MODULE' | translate }}
-      </button>
-
-}
+</div>

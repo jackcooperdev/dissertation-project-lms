@@ -8,11 +8,38 @@
 
 .title {
   font-size: 26px;
-  font-weight: 500;
+  font-weight: 600;
+  color: #e2e8f0;
 }
 
 .section-card {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-radius: 12px;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #374151;
+}
+
+mat-list-item {
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  background: rgba(0,0,0,0.03);
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: rgba(0,0,0,0.06);
+  }
 }
 
 .add-row {
@@ -32,19 +59,71 @@
   margin-bottom: 16px;
 }
 
+mat-slide-toggle {
+  font-weight: 500;
+  color: #1e293b;
+
+  .mat-slide-toggle-label {
+    color: inherit;
+  }
+}
+
 .danger-card {
+  background: #fff5f5;
+  color: #1e293b;
+  border-radius: 12px;
   padding: 20px;
   border: 1px solid #d32f2f;
-  background: #fff5f5;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .danger-title {
   color: #d32f2f;
   font-weight: 600;
-  margin-bottom: 12px;
+  font-size: 1.1rem;
 }
 
 .danger-text {
-  margin-bottom: 16px;
   color: #444;
+  font-size: 0.95rem;
+}
+
+button.mat-flat-button {
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  text-transform: none;
+  cursor: pointer;
+}
+
+button[color="primary"] {
+  background-color: #3b82f6;
+  color: #ffffff;
+
+  &:hover {
+    background-color: #2563eb;
+  }
+}
+
+button[color="warn"] {
+  background-color: #d32f2f;
+  color: #ffffff;
+
+  &:hover {
+    background-color: #b71c1c;
+  }
+}
+
+@media (max-width: 768px) {
+  .manage-container {
+    padding: 16px;
+  }
+
+  .section-card,
+  .danger-card {
+    padding: 16px;
+  }
 }

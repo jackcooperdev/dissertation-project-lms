@@ -28,7 +28,7 @@ export class ModuleListComponent implements OnInit {
   private courseSub: Subscription;
 
 
-  constructor(private http: HttpClient,private auth:OAuthWrapperService, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
+  constructor(private http: HttpClient,private auth:OAuthWrapperService, private router: Router, private moduleService: ModuleService, public route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
   }
 
   ngOnInit() {
@@ -43,6 +43,7 @@ export class ModuleListComponent implements OnInit {
 
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+    console.log(this.courseId);
     this.moduleService.getModules(this.courseId);
     this.modSub = this.moduleService.getModulesUpdateListener().subscribe(module => {
       this.module = module.mods;

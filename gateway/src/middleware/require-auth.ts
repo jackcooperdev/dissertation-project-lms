@@ -17,8 +17,10 @@ export function createAuthMiddleware(cfg: {
     res: Response,
     next: NextFunction
   ) {
+    console.log('starting auth middleware');
     const auth = req.headers.authorization || "";
     if (!auth.startsWith("Bearer ")) {
+      console.log('Missing Bearer token');
       return res.status(401).json({ message: "Missing bearer token" });
     }
 
@@ -32,6 +34,7 @@ export function createAuthMiddleware(cfg: {
 
       // Claim shape validation
       if (!decoded.sub || !Array.isArray(decoded.roles)) {
+        console.log('wrong claims')
         return res.status(401).json({ message: "Invalid token claims" });
       }
 
@@ -45,6 +48,7 @@ export function createAuthMiddleware(cfg: {
       console.log('pass')
       next();
     } catch {
+      console.log('invalid token')
       return res.status(401).json({ message: "Invalid or expired token" });
     }
   };

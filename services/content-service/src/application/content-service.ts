@@ -54,6 +54,7 @@ export class ContentService {
         const entryData = new FileModel({
             _id:fileID,key,module, friendlyName:file.originalname,uploader:userId,course:course
         })
+        console.log(course);
 
         await entryData.save();
         await this.s3.uploadFile(key,file.path,file);
