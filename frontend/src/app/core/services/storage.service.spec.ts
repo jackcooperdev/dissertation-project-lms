@@ -1,15 +1,10 @@
-import { TestBed } from '@angular/core/testing';
 import { StorageService } from './storage.service';
 
 describe('StorageService', () => {
   let service: StorageService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [StorageService]
-    });
-
-    service = TestBed.inject(StorageService);
+    service = new StorageService();
     localStorage.clear();
   });
 
@@ -17,12 +12,9 @@ describe('StorageService', () => {
     localStorage.clear();
   });
 
-  // -----------------------------
-  // set()
-  // -----------------------------
-  it('should store a value in localStorage', () => {
-    const key = 'test-key';
-    const value = { id: 1, name: 'Test' };
+  it('should store value in localStorage as JSON string', () => {
+    const key = 'testKey';
+    const value = { name: 'Jack' };
 
     service.set(key, value);
 
@@ -30,33 +22,40 @@ describe('StorageService', () => {
     expect(stored).toBe(JSON.stringify(value));
   });
 
-  // -----------------------------
-  // get()
-  // -----------------------------
-  it('should retrieve a stored value', () => {
-    const key = 'test-key';
-    const value = { id: 2, role: 'student' };
+  it('should retrieve and parse value from localStorage', () => {
+    const key = 'testKey';
+    const value = { name: 'Jack' };
 
     localStorage.setItem(key, JSON.stringify(value));
 
     const result = service.get<typeof value>(key);
+
     expect(result).toEqual(value);
   });
 
-  it('should return null when key does not exist', () => {
-    const result = service.get('missing-key');
+  it('should return null if key does not exist', () => {
+    const result = service.get('missingKey');
     expect(result).toBeNull();
   });
 
-  // -----------------------------
-  // remove()
-  // -----------------------------
-  it('should remove a value from localStorage', () => {
-    const key = 'remove-key';
+  it('should remove item from localStorage', () => {
+    const key = 'testKey';
+    localStorage.setItem(key, 'value');
 
-    localStorage.setItem(key, JSON.stringify('data'));
     service.remove(key);
 
     expect(localStorage.getItem(key)).toBeNull();
   });
+
+  it('should overwrite existing value', () => {
+    const key = 'testKey';
+
+    service.set(key, { a: 1 });
+    service.set(key, { a: 2 });
+
+    const result = service.get<any>(key);
+
+    expect(result).toEqual({ a: 2 });
+  });
+
 });

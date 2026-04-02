@@ -1,49 +1,42 @@
-// noinspection JSDeprecatedSymbols
-
 import { TestBed } from '@angular/core/testing';
-import {
-  HttpClientTestingModule,
-  HttpTestingController
-} from '@angular/common/http/testing';
 import { CourseService } from './course.service';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { StorageService } from './storage.service';
 import { Router } from '@angular/router';
 
 describe('CourseService', () => {
   let service: CourseService;
   let httpMock: HttpTestingController;
-  let storageSpy: jasmine.SpyObj<StorageService>;
+  let storageServiceSpy: jasmine.SpyObj<StorageService>;
 
   beforeEach(() => {
-    storageSpy = jasmine.createSpyObj('StorageService', ['set', 'get']);
+    const storageSpy = jasmine.createSpyObj('StorageService', ['set', 'get']);
 
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
       providers: [
         CourseService,
         { provide: StorageService, useValue: storageSpy },
-        { provide: Router, useValue: {} } // router not used, stub is fine
+        { provide: Router, useValue: {} }
       ]
     });
 
     service = TestBed.inject(CourseService);
     httpMock = TestBed.inject(HttpTestingController);
+    storageServiceSpy = TestBed.inject(StorageService) as jasmine.SpyObj<StorageService>;
   });
 
   afterEach(() => {
-    httpMock.verify(); // ensures no dangling HTTP calls
+    httpMock.verify();
   });
 
-  // -------------------------------
-  // getCourses()
-  // -------------------------------
-  it('should fetch assigned courses and update storage + subject', () => {
+  it('should fetch courses and update internal state + storage', () => {
     const mockCourses = [
-      { _id: 'c1', internalIdent: 'ABC' },
-      { _id: 'c2', internalIdent: 'DEF' }
+      { internalIdent: 'abc', _id: '1' },
+      { internalIdent: 'def', _id: '2' }
     ];
 
-    let emittedCourses: any[] | undefined;
+    let emittedCourses: any;
 
     service.getCourseUpdateListener().subscribe(data => {
       emittedCourses = data.courses;
@@ -56,84 +49,120 @@ describe('CourseService', () => {
 
     req.flush({ courses: mockCourses });
 
-    expect(storageSpy.set).toHaveBeenCalledWith('ABC', 'c1');
-    expect(storageSpy.set).toHaveBeenCalledWith('DEF', 'c2');
+    expect(storageServiceSpy.set).toHaveBeenCalledWith('abc', '1');
+    expect(storageServiceSpy.set).toHaveBeenCalledWith('def', '2');
+
+    expect(emittedCourses.length).toBe(2);
     expect(emittedCourses).toEqual(mockCourses);
   });
 
-  // -------------------------------
-  // joinCourse()
-  // -------------------------------
-  it('should POST join course code', () => {
+  it('should POST join course request', () => {
     service.joinCourse('JOIN123').subscribe();
 
     const req = httpMock.expectOne('http://localhost:8080/api/courses/join');
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual({ code: 'JOIN123' });
 
-    req.flush({ message: 'ok' });
+    req.flush({ message: 'Joined' });
   });
 
-  // -------------------------------
-  // exchangeIdent()
-  // -------------------------------
-  it('should exchange internal ident via storage service', () => {
-    storageSpy.get.and.returnValue('course-id-123');
+  it('should GET course data by ID', () => {
+    service.getCourseData('course123').subscribe();
 
-    const result = service.exchangeIdent('ABC');
+    const req = httpMock.expectOne('http://localhost:8080/api/courses?course=course123');
+    expect(req.request.method).toBe('GET');
 
-    expect(storageSpy.get).toHaveBeenCalledWith('ABC');
-    expect(result).toBe('course-id-123');
+    req.flush({});
   });
 
-  // -------------------------------
-  // createCourse()
-  // -------------------------------
-  it('should create a course successfully', () => {
-    const payload = {
+  it('should return value from storageService', () => {
+    storageServiceSpy.get.and.returnValue('realId');
+
+    const result = service.exchangeIdent('abc');
+
+    expect(storageServiceSpy.get).toHaveBeenCalledWith('abc');
+    expect(result).toBe('realId');
+  });
+
+  it('should create course successfully', () => {
+    const body = {
       title: 'Test',
       description: 'Desc',
-      courseCode: 'CSC3002'
+      courseCode: 'CODE123'
     };
 
-    service.createCourse(payload).subscribe(res => {
-      expect(res.message).toBe('created');
+    let response: any;
+
+    service.createCourse(body).subscribe(res => {
+      response = res;
     });
 
     const req = httpMock.expectOne('http://localhost:8080/api/courses/');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual(payload);
 
-    req.flush({ message: 'created', newCourse: {} });
+    req.flush({ message: 'Created', newCourse: {} });
+
+    expect(response.message).toBe('Created');
   });
 
-  it('should map 401 error to user-friendly message', () => {
-    service.createCourse({
-      title: 'X',
-      description: 'Y',
-      courseCode: 'Z'
-    }).subscribe({
-      error: err => {
-        expect(err.message).toBe('Incorrect email or password');
-      }
+  it('should handle 401 error correctly', () => {
+    const body = {
+      title: 'Test',
+      description: 'Desc',
+      courseCode: 'CODE123'
+    };
+
+    let errorResponse: any;
+
+    service.createCourse(body).subscribe({
+      next: () => fail('should have failed'),
+      error: err => errorResponse = err
     });
 
     const req = httpMock.expectOne('http://localhost:8080/api/courses/');
     req.flush({}, { status: 401, statusText: 'Unauthorized' });
+
+    expect(errorResponse.message).toBe('Incorrect email or password');
   });
 
-  it('should map network error to server unreachable', () => {
-    service.createCourse({
-      title: 'X',
-      description: 'Y',
-      courseCode: 'Z'
-    }).subscribe({
-      error: err => {
-        expect(err.message).toBe('Unable to reach server');
-      }
+  it('should handle network error correctly', () => {
+    const body = {
+      title: 'Test',
+      description: 'Desc',
+      courseCode: 'CODE123'
+    };
+
+    let errorResponse: any;
+
+    service.createCourse(body).subscribe({
+      next: () => fail('should have failed'),
+      error: err => errorResponse = err
     });
 
     const req = httpMock.expectOne('http://localhost:8080/api/courses/');
     req.error(new ProgressEvent('error'));
+
+    expect(errorResponse.message).toBe('Unable to reach server');
   });
+
+  it('should return backend error message if provided', () => {
+    const body = {
+      title: 'Test',
+      description: 'Desc',
+      courseCode: 'CODE123'
+    };
+
+    let errorResponse: any;
+
+    service.createCourse(body).subscribe({
+      next: () => fail('should have failed'),
+      error: err => errorResponse = err
+    });
+
+    const req = httpMock.expectOne('http://localhost:8080/api/courses/');
+    req.flush({ message: 'Custom error' }, { status: 400, statusText: 'Bad Request' });
+
+    expect(errorResponse.message).toBe('Custom error');
+  });
+
 });

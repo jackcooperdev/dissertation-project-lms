@@ -1,12 +1,6 @@
-// noinspection JSDeprecatedSymbols
-
 import { TestBed } from '@angular/core/testing';
-import {
-  HttpClientTestingModule,
-  HttpTestingController
-} from '@angular/common/http/testing';
 import { ModuleService } from './module.service';
-import { Router } from '@angular/router';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 
 describe('ModuleService', () => {
   let service: ModuleService;
@@ -15,10 +9,7 @@ describe('ModuleService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [
-        ModuleService,
-        { provide: Router, useValue: {} } // Router not used directly
-      ]
+      providers: [ModuleService]
     });
 
     service = TestBed.inject(ModuleService);
@@ -29,135 +20,131 @@ describe('ModuleService', () => {
     httpMock.verify();
   });
 
-  // ----------------------------------
-  // getModule()
-  // ----------------------------------
   it('should fetch a single module and emit update', () => {
-    const courseId = 'course-1';
-    const moduleId = 'mod-1';
-
-    let emittedModule: any;
+    const mockModule = { id: 'mod1', name: 'Test Module' };
+    let emitted: any;
 
     service.getModuleUpdateListener().subscribe(data => {
-      emittedModule = data.mod;
+      emitted = data.mod;
     });
 
-    service.getModule(courseId, moduleId);
+    service.getModule('course1', 'mod1');
 
     const req = httpMock.expectOne(
-      `http://localhost:8080/api/courses/module/${courseId}?specPage=${moduleId}`
+      'http://localhost:8080/api/courses/module/course1?specPage=mod1'
     );
     expect(req.request.method).toBe('GET');
 
-    req.flush({
-      found: { _id: moduleId, title: 'Intro' }
-    });
+    req.flush({ found: mockModule });
 
-    expect(emittedModule).toEqual({ _id: moduleId, title: 'Intro' });
+    expect(emitted).toEqual(mockModule);
   });
 
-  // ----------------------------------
-  // getModules()
-  // ----------------------------------
-  it('should fetch modules list and emit update', () => {
-    const courseId = 'course-1';
+  it('should fetch module list and emit update', () => {
+    const mockModules = [
+      { id: '1' },
+      { id: '2' }
+    ];
 
-    let emittedModules: any[] | undefined;
+    let emitted: any;
 
     service.getModulesUpdateListener().subscribe(data => {
-      emittedModules = data.mods;
+      emitted = data.mods;
     });
 
-    service.getModules(courseId);
+    service.getModules('course1');
 
     const req = httpMock.expectOne(
-      `http://localhost:8080/api/courses/module/${courseId}`
+      'http://localhost:8080/api/courses/module/course1'
     );
     expect(req.request.method).toBe('GET');
 
-    req.flush({
-      cats: [
-        { categoryInfo: { title: 'Week 1' }, modules: [] }
-      ]
-    });
+    req.flush({ cats: mockModules });
 
-    expect(emittedModules).toEqual([
-      { categoryInfo: { title: 'Week 1' }, modules: [] }
-    ]);
+    expect(emitted.length).toBe(2);
+    expect(emitted).toEqual(mockModules);
   });
 
-  // ----------------------------------
-  // createCat()
-  // ----------------------------------
-  it('should POST a new category', () => {
-    const payload = { course: 'course-1', title: 'New Category' };
+  it('should POST category creation', () => {
+    const body = { name: 'New Category' };
 
-    service.createCat(payload).subscribe(res => {
-      expect(res.ok).toBeTrue();
-    });
+    service.createCat(body).subscribe();
 
-    const req = httpMock.expectOne(
-      'http://localhost:8080/api/courses/module/category'
-    );
+    const req = httpMock.expectOne('http://localhost:8080/api/courses/module/category');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual(payload);
+    expect(req.request.body).toEqual(body);
 
-    req.flush({ ok: true });
+    req.flush({ success: true });
   });
 
-  it('should map network error on createCat', () => {
-    service.createCat({}).subscribe({
-      error: err => {
-        expect(err.message).toBe('Unable to reach server');
-      }
-    });
+  it('should POST module creation', () => {
+    const body = { title: 'New Module' };
 
-    const req = httpMock.expectOne(
-      'http://localhost:8080/api/courses/module/category'
-    );
-    req.error(new ProgressEvent('error'));
-  });
+    service.createMod(body).subscribe();
 
-  // ----------------------------------
-  // createMod()
-  // ----------------------------------
-  it('should POST a new module', () => {
-    const payload = {
-      title: 'Lesson',
-      course: 'course-1',
-      category: 'cat-1'
-    };
-
-    service.createMod(payload).subscribe(res => {
-      expect(res.created).toBeTrue();
-    });
-
-    const req = httpMock.expectOne(
-      'http://localhost:8080/api/courses/module'
-    );
+    const req = httpMock.expectOne('http://localhost:8080/api/courses/module');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual(payload);
+    expect(req.request.body).toEqual(body);
 
-    req.flush({ created: true });
+    req.flush({ success: true });
   });
 
-  // ----------------------------------
-  // updateContent()
-  // ----------------------------------
-  it('should PUT module content update', () => {
-    const body = { pageContent: 'Updated content' };
-    const moduleId = 'mod-1';
+  it('should PUT updated module content', () => {
+    const body = { content: 'Updated' };
 
-    service.updateContent(body, moduleId).subscribe(res => {
-      expect(res.saved).toBeTrue();
-    });
+    service.updateContent(body, 'mod1').subscribe();
 
     const req = httpMock.expectOne(
-      `http://localhost:8080/api/courses/module/${moduleId}/content`
+      'http://localhost:8080/api/courses/module/mod1/content'
     );
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(body);
 
-    req.flush({ saved: true });
+    req.flush({ success: true });
   });
+
+  it('should handle 401 error correctly', () => {
+    let errorResponse: any;
+
+    service.createMod({}).subscribe({
+      next: () => fail('should fail'),
+      error: err => errorResponse = err
+    });
+
+    const req = httpMock.expectOne('http://localhost:8080/api/courses/module');
+    req.flush({}, { status: 401, statusText: 'Unauthorized' });
+
+    expect(errorResponse.message).toBe('Incorrect email or password');
+  });
+
+  it('should handle network error correctly', () => {
+    let errorResponse: any;
+
+    service.createCat({}).subscribe({
+      next: () => fail('should fail'),
+      error: err => errorResponse = err
+    });
+
+    const req = httpMock.expectOne('http://localhost:8080/api/courses/module/category');
+    req.error(new ProgressEvent('error'));
+
+    expect(errorResponse.message).toBe('Unable to reach server');
+  });
+
+  it('should return backend error message if provided', () => {
+    let errorResponse: any;
+
+    service.updateContent({}, 'mod1').subscribe({
+      next: () => fail('should fail'),
+      error: err => errorResponse = err
+    });
+
+    const req = httpMock.expectOne(
+      'http://localhost:8080/api/courses/module/mod1/content'
+    );
+    req.flush({ message: 'Custom error' }, { status: 400, statusText: 'Bad Request' });
+
+    expect(errorResponse.message).toBe('Custom error');
+  });
+
 });
