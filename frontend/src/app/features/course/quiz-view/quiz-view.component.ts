@@ -1,5 +1,4 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
 import {WorkService} from '../../../core/services/work.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
