@@ -8,18 +8,16 @@
           {{ error }}
         </mat-error>
       }
-      <br>
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
         <input
           (blur)="updateErrorMessage()"
           [formControl]="email"
           matInput
-          placeholder="mail@example.com"
           required
         />
-        @if (email.invalid) {
-          <mat-error>{{ errorMessage() }}</mat-error>
+        @if (email.invalid && email.touched) {
+          <mat-error>{{ 'AUTH.EMAIL_REQ' | translate }}</mat-error>
         }
       </mat-form-field>
 
@@ -32,8 +30,8 @@
           required
           type="password"
         />
-        @if (pass.invalid) {
-          <mat-error>{{ passErrorMessage() }}</mat-error>
+        @if (pass.invalid && pass.touched) {
+          <mat-error>{{ 'AUTH.PASS_REQ' | translate }}</mat-error>
         }
       </mat-form-field>
 

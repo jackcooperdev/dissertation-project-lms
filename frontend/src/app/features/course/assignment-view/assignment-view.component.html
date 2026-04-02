@@ -13,6 +13,7 @@
             <strong>{{ 'GENERIC.DUE' | translate }}</strong>
             {{ assignmentData.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}
           </span>
+
           <span>
             <strong>{{ 'GENERIC.MARKS' | translate }}</strong>
             {{ assignmentData.maxMarks || 100 }}
@@ -30,7 +31,7 @@
     <!-- INSTRUCTOR EDITOR -->
     @if (userRole === 'instructor' && userLang === 'en') {
       <div class="section-card">
-        <div class="section-header">Edit Assignment</div>
+        <div class="section-header">{{ 'ASSIGNMENT.EDIT' | translate }}</div>
 
         <div class="markdown-split">
           <div class="preview">
@@ -56,7 +57,7 @@
       </div>
     }
 
-    <!-- STUDENT SUBMISSIONS (INSTRUCTOR ONLY) -->
+    <!-- STUDENT SUBMISSIONS -->
     @if (userRole === 'instructor') {
       <div class="section-card">
         <div class="section-header">
@@ -82,7 +83,7 @@
                         class="status"
                         [class.submitted]="row.submitted"
                         [class.not-submitted]="!row.submitted">
-                        {{ row.submitted ? 'Yes' : 'No' }}
+                        {{ row.submitted ? 'GENERIC.YES' : 'GENERIC.NO' | translate}}
                       </span>
                     }
 
@@ -104,7 +105,7 @@
                         <span
                           class="grade editable"
                           (click)="startGradeEdit(row, $event)">
-                          {{ row.grade !== null ? row.grade + '%' : 'Click to grade' }}
+                          {{ row.grade !== null ? row.grade + '%' : 'ASSIGNMENT.CLICK_GRADE' | translate }}
                         </span>
                       }
                     }
@@ -115,10 +116,7 @@
                       } @else {
                         <div class="file-list">
                           @for (file of row.files; track file._id) {
-                            <a
-                              mat-button
-                              [href]="file.key"
-                              target="_blank">
+                            <a mat-button [href]="file.key" target="_blank">
                               {{ file.friendlyName }}
                             </a>
                           }
@@ -144,9 +142,10 @@
       </div>
     }
 
-    <!-- DROP ZONE (STUDENT) -->
+    <!-- DROP ZONE -->
     @if (submissionData === null) {
       <div class="section-card">
+
         <div class="drop-zone"
              (dragover)="onDragOver($event)"
              (dragleave)="onDragLeave($event)"
@@ -156,7 +155,7 @@
           <mat-icon>upload_file</mat-icon>
 
           <p>
-            {{ 'FILE.DRAG_DROP' | translate }}<br/>
+            {{ 'FILE.DRAG_DROP' | translate }}<br />
             {{ 'GENERIC.OR' | translate }}
           </p>
 
@@ -169,14 +168,87 @@
                  (change)="onFileSelected($event)" />
         </div>
       </div>
+
+      <!-- FILE UPLOAD QUEUE -->
+      @for (f of files; track f; let i = $index) {
+        <div class="file-row">
+
+          <mat-icon class="file-icon" color="primary">description</mat-icon>
+
+          <div class="file-info">
+            <div class="file-name">{{ f.file.name }}</div>
+            <div class="file-size">
+              {{ f.file.size / 1024 / 1024 | number:'1.1-1' }} MB
+            </div>
+
+            @if (f.success) {
+              <div class="status success">
+                ✔ {{ 'FILE.UPLOADED' | translate }}
+              </div>
+            }
+
+            @if (f.error) {
+              <div class="status error">
+                ✖ {{ 'FILE.FAILED' | translate }}
+              </div>
+            }
+          </div>
+
+          <div class="file-actions">
+
+            @if (f.uploading) {
+              <mat-progress-bar
+                class="progress"
+                mode="determinate"
+                [value]="f.progress">
+              </mat-progress-bar>
+            }
+
+            @if (!f.uploading && !f.success) {
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="removeFile(i)">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+
+          </div>
+        </div>
+      }
+
+      <!-- ACTION BUTTONS -->
+      @if (files.length > 0) {
+        <div class="upload-actions">
+
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="uploadAll()"
+            [disabled]="uploading">
+            {{ 'FILE.UPLOAD' | translate }}
+          </button>
+
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="sendSubmission()">
+            {{ 'ASSIGNMENT.SUBMIT' | translate }}
+          </button>
+
+        </div>
+      }
+
     }
 
   </section>
 
-  <!-- RIGHT: SIDEBAR -->
+  <!-- RIGHT SIDEBAR -->
   @if (submissionData) {
     <aside class="sidebar">
+
       <div class="section-card submissions-card">
+
         <div class="section-header">
           {{ 'SUBMISSIONS.SUBMISSION' | translate }}
         </div>
@@ -187,6 +259,7 @@
 
         <p class="grade">
           <strong>{{ 'GENERIC.GRADE' | translate }}:</strong>
+
           @if (submissionData.graded) {
             {{ submissionData.grade }} / {{ assignmentData.maxMarks || 100 }}
           } @else {
@@ -194,7 +267,7 @@
           }
         </p>
 
-        @if (fileList?.length !== 0) {
+        @if (fileList?.length) {
           <div class="file-list">
             @for (file of fileList; track file._id) {
               <a mat-button [href]="file.key" target="_blank">
@@ -205,7 +278,9 @@
         } @else {
           <div class="muted">No files</div>
         }
+
       </div>
+
     </aside>
   }
 

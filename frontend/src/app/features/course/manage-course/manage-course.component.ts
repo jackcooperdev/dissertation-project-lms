@@ -105,7 +105,7 @@ export class ManageCourseComponent implements OnInit {
 
   deleteCourse() {
     const confirmed = confirm(
-      'Are you sure you want to delete this course? This action cannot be undone.'
+      this.translate.instant('MANAGE.DELETE_WARNING'),
     )
 
     if (!confirmed) return

@@ -28,6 +28,7 @@
     >
       {{ 'MODULE.CREATE_CAT' | translate }}
     </button>
+    @if (module.length > 0) {
     <button
       class="full-width sign-in-btn"
       mat-stroked-button
@@ -36,5 +37,6 @@
     >
       {{ 'MODULE.CREATE_MODULE' | translate }}
     </button>
+    }
   }
 </div>

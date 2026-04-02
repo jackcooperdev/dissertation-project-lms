@@ -8,7 +8,7 @@
   @if (userRole !== 'student') {
     @if (userLang === 'en') {
       <div class="section-card editor-card">
-        <div class="section-header">Editor</div>
+        <div class="section-header"> {{ 'MODULE.EDITOR' | translate }}</div>
 
         <div class="markdown-split">
           <div class="preview">
@@ -37,7 +37,7 @@
   @if (userRole !== 'student') {
     <div class="section-card">
 
-      <div class="section-header">Files</div>
+      <div class="section-header"> {{ 'MODULE.FILES' | translate }}</div>
 
       <div
         (dragleave)="onDragLeave($event)"
@@ -119,9 +119,12 @@
 
   <!-- STUDENT VIEW -->
   <div class="section-card">
-    <div class="section-header">
-      {{ 'GENERIC.STUDENT' | translate }} View
-    </div>
+    @if (userRole === 'instructor') {
+      <div class="section-header">
+        {{ 'GENERIC.STUDENT' | translate }} {{ 'GENERIC.VIEW' | translate }}
+      </div>
+    }
+
 
     <markdown [data]="markdownContent"></markdown>
   </div>
@@ -132,7 +135,6 @@
 
     <mat-nav-list>
       @if (moduleFiles.length !== 0) {
-        <div mat-subheader>{{ 'FILE.IN_MOD' | translate }}</div>
         @for (file of moduleFiles; track file) {
           <mat-list-item (click)="openURL(file.key)">
             <mat-icon matListItemIcon>file_present</mat-icon>

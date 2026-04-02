@@ -3,114 +3,87 @@
   <h1 class="title">{{ 'MANAGE.COURSE' | translate }}</h1>
 
   <!-- STUDENTS -->
-  <mat-card appearance="outlined" class="section-card">
+  @if (userRole === 'instructor') {
+    <mat-card appearance="outlined" class="section-card">
+      <h2 class="section-title">{{ 'GENERIC.STUDENTS' | translate }}</h2>
 
-    <h2 class="section-title">{{ 'GENERIC.STUDENTS' | translate }}</h2>
-
-    <!--   <div class="add-row">
-         <mat-form-field appearance="outline">
-           <mat-label>{{ 'MANAGE.ADD_STUD_EMAIL' | translate }}</mat-label>
-           <input matInput [formControl]="studentEmail">
-         </mat-form-field>
-
-   &lt;!&ndash;      <button
-           mat-flat-button
-           color="primary"
-           (click)="addStudent()"
-           [disabled]="studentEmail.invalid">
-           {{ 'GENERIC.ADD' | translate }}
-         </button>&ndash;&gt;
-       </div>-->
-
-    <mat-list>
-      <mat-list-item *ngFor="let student of students">
-
-        {{ student.name }} - {{ student.email }}
+      <mat-list class="entity-list">
+        <mat-list-item *ngFor="let student of students">
+          <div class="list-row">
+            <span class="list-main">{{ student.name }}</span>
+            <span class="list-sub">{{ student.email }}</span>
+          </div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
 
 
-      </mat-list-item>
-    </mat-list>
+    <!-- INSTRUCTORS -->
+    <mat-card appearance="outlined" class="section-card">
+      <h2 class="section-title">{{ 'GENERIC.INSTRUCTORS' | translate }}</h2>
 
-  </mat-card>
+      <mat-list class="entity-list">
+        <mat-list-item *ngFor="let instructor of instructors">
+          <div class="list-row">
+            <span class="list-main">{{ instructor.name }}</span>
+            <span class="list-sub">{{ instructor.email }}</span>
+          </div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card>
+  }
 
-
-  <!-- INSTRUCTORS -->
-  <mat-card appearance="outlined" class="section-card">
-
-    <h2 class="section-title">{{ 'GENERIC.INSTRUCTORS' | translate }}</h2>
-
-    <!--    <div class="add-row">
-          <mat-form-field appearance="outline">
-            <mat-label>{{ 'MANAGE.ADD_INSTR_EMAIL' | translate }}</mat-label>
-            <input matInput [formControl]="instructorEmail">
-          </mat-form-field>
-
-        &lt;!&ndash;  <button
-            mat-flat-button
-            color="primary"
-            (click)="addInstructor()"
-            [disabled]="instructorEmail.invalid">
-            {{ 'GENERIC.ADD' | translate }}
-          </button>&ndash;&gt;
-        </div>-->
-
-    <mat-list>
-      <mat-list-item *ngFor="let instructor of instructors">
-
-        {{ instructor.name }} - {{ instructor.email }}
-
-      </mat-list-item>
-    </mat-list>
-
-  </mat-card>
 
 
   <!-- NOTIFICATIONS -->
   <mat-card appearance="outlined" class="section-card">
-
     <h2 class="section-title">{{ 'MANAGE.NOTIF_PREF' | translate }}</h2>
 
     <div class="notification-grid">
+
       @if (userRole !== 'student') {
         <mat-slide-toggle
           [(ngModel)]="notifications.studentSubmission"
           (change)="updateNotifications()">
-          {{ 'MANAGE.STUDENT_SUBS' | translate }}
+          <span class="toggle-label">
+            {{ 'MANAGE.STUDENT_SUBS' | translate }}
+          </span>
         </mat-slide-toggle>
       }
 
       <mat-slide-toggle
         [(ngModel)]="notifications.newAssignment"
         (change)="updateNotifications()">
-        {{ 'MANAGE.ASSIGNMENT_SUB' | translate }}
+        <span class="toggle-label">
+          {{ 'MANAGE.ASSIGNMENT_SUB' | translate }}
+        </span>
       </mat-slide-toggle>
 
       <mat-slide-toggle
         [(ngModel)]="notifications.submissionMarked"
         (change)="updateNotifications()">
-        {{ 'MANAGE.SUBMISSION_MARKED' | translate }}
+        <span class="toggle-label">
+          {{ 'MANAGE.SUBMISSION_MARKED' | translate }}
+        </span>
       </mat-slide-toggle>
-
 
       <mat-slide-toggle
         [(ngModel)]="notifications.newModule"
         (change)="updateNotifications()">
-        {{ 'MANAGE.MODULE_CREATED' | translate }}
+        <span class="toggle-label">
+          {{ 'MANAGE.MODULE_CREATED' | translate }}
+        </span>
       </mat-slide-toggle>
 
     </div>
-
   </mat-card>
 
 
   <!-- DANGER ZONE -->
   <mat-card appearance="outlined" class="danger-card">
-
     <h2 class="danger-title">{{ 'MANAGE.DANGER_ZONE' | translate }}</h2>
 
     <p class="danger-text">
-      <!--Deleting this course will permanently remove all modules,
-      assignments, submissions and enrolled users.-->
       {{ 'MANAGE.DELETE_WARNING' | translate }}
     </p>
 
@@ -120,7 +93,6 @@
       (click)="deleteCourse()">
       {{ 'MANAGE.DELETE_COURSE' | translate }}
     </button>
-
   </mat-card>
 
 </div>

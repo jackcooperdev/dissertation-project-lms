@@ -1,80 +1,112 @@
-<mat-accordion multi>
-  @if (overdue.length !== 0) {
+<div class="assignments-wrapper">
 
+  <mat-accordion multi class="assignments-accordion">
 
-    <mat-expansion-panel hideToggle [expanded]="true">
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'ASSIGNMENT.OVERDUE' | translate }}</mat-panel-title>
-      </mat-expansion-panel-header>
-      <mat-nav-list>
-        @for (assignments of overdue; track assignments.title) {
-          <a mat-list-item routerLink="../assignment/{{assignments._id}}">
-            <mat-icon matListItemIcon>menu_book</mat-icon>
-            <div class="title">{{ assignments.title }}</div>
-            <div class="description">{{ 'GENERIC.DUE' | translate }} {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
-          </a>
-          <mat-divider></mat-divider>
-        }
-      </mat-nav-list>
-    </mat-expansion-panel>
-  }
+    @if (overdue.length !== 0) {
+      <mat-expansion-panel hideToggle [expanded]="true" class="assignment-panel overdue">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ 'ASSIGNMENT.OVERDUE' | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
 
-  @if (activeAssignments.length !== 0) {
-    <mat-expansion-panel hideToggle [expanded]="true">
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'ASSIGNMENT.ACTIVE' | translate }}</mat-panel-title>
-      </mat-expansion-panel-header>
-      <mat-nav-list>
-        @for (assignments of activeAssignments; track assignments.title) {
-          <a mat-list-item routerLink="../assignment/{{assignments._id}}">
-            <mat-icon matListItemIcon>menu_book</mat-icon>
-            <div class="title">{{ assignments.title }}</div>
-            <div class="description">{{ 'GENERIC.DUE' | translate }} {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
-          </a>
-          <mat-divider></mat-divider>
-        }
+        <mat-nav-list>
+          @for (assignment of overdue; track assignment.title) {
+            <a mat-list-item class="assignment-item"
+               routerLink="../assignment/{{assignment._id}}">
 
-      </mat-nav-list>
+              <mat-icon matListItemIcon>menu_book</mat-icon>
 
-    </mat-expansion-panel>
-  }
+              <div class="item-content">
+                <div class="title">{{ assignment.title }}</div>
+                <div class="description">
+                  {{ 'GENERIC.DUE' | translate }}
+                  {{ assignment.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}
+                </div>
+              </div>
 
-  @if (pastAssignments.length !== 0) {
-    <mat-expansion-panel hideToggle [expanded]="true">
-      <mat-expansion-panel-header>
-        <mat-panel-title> {{ 'ASSIGNMENT.PAST' | translate }}</mat-panel-title>
-      </mat-expansion-panel-header>
-      <mat-nav-list>
-        @for (assignments of pastAssignments; track assignments.title) {
-          <a mat-list-item routerLink="../assignment/{{assignments._id}}">
-            <mat-icon matListItemIcon>menu_book</mat-icon>
-            <div class="title">{{ assignments.title }}</div>
-            <div class="description">{{ 'GENERIC.DUE' | translate }} {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
-          </a>
-          <mat-divider></mat-divider>
-        }
+            </a>
+          }
+        </mat-nav-list>
+      </mat-expansion-panel>
+    }
 
-      </mat-nav-list>
+    @if (activeAssignments.length !== 0) {
+      <mat-expansion-panel hideToggle [expanded]="true" class="assignment-panel active">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ 'ASSIGNMENT.ACTIVE' | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
 
-    </mat-expansion-panel>
-  }
+        <mat-nav-list>
+          @for (assignment of activeAssignments; track assignment.title) {
+            <a mat-list-item class="assignment-item"
+               routerLink="../assignment/{{assignment._id}}">
+
+              <mat-icon matListItemIcon>menu_book</mat-icon>
+
+              <div class="item-content">
+                <div class="title">{{ assignment.title }}</div>
+                <div class="description">
+                  {{ 'GENERIC.DUE' | translate }}
+                  {{ assignment.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}
+                </div>
+              </div>
+
+            </a>
+          }
+        </mat-nav-list>
+      </mat-expansion-panel>
+    }
+
+    @if (pastAssignments.length !== 0) {
+      <mat-expansion-panel hideToggle [expanded]="true" class="assignment-panel past">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ 'ASSIGNMENT.PAST' | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <mat-nav-list>
+          @for (assignment of pastAssignments; track assignment.title) {
+            <a mat-list-item class="assignment-item"
+               routerLink="../assignment/{{assignment._id}}">
+
+              <mat-icon matListItemIcon>menu_book</mat-icon>
+
+              <div class="item-content">
+                <div class="title">{{ assignment.title }}</div>
+                <div class="description">
+                  {{ 'GENERIC.DUE' | translate }}
+                  {{ assignment.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}
+                </div>
+              </div>
+
+            </a>
+          }
+        </mat-nav-list>
+      </mat-expansion-panel>
+    }
+
+  </mat-accordion>
+
   @if (overdue.length === 0 && activeAssignments.length === 0 && pastAssignments.length === 0) {
-    <div class="section-card no-assignments-card">
+    <div class="empty-state">
+      <mat-icon>assignment</mat-icon>
       <p>{{ 'ASSIGNMENT.NONE_YET' | translate }}</p>
     </div>
   }
 
+  @if (userRole !== 'student') {
+    <button
+      class="create-btn"
+      mat-flat-button
+      color="primary"
+      (click)="openCreateDialog()"
+    >
+      {{ 'ASSIGNMENT.CREATE' | translate }}
+    </button>
+  }
 
-</mat-accordion>
-<br>
-@if (userRole !== 'student') {
-
-  <button
-        class="full-width sign-in-btn"
-        mat-stroked-button
-        (click)="openCreateDialog()"
-        type="button"
-      >
-        {{ 'ASSIGNMENT.CREATE' | translate }}
-      </button>
-}
+</div>

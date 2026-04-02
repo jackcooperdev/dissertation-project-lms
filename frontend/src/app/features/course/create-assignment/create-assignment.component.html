@@ -1,11 +1,11 @@
 <mat-dialog-content>
   <mat-form-field appearance="outline" style="width: 100%">
-    <mat-label>Name</mat-label>
+    <mat-label> {{ 'AUTH.NAME' | translate }}</mat-label>
     <input matInput [formControl]="name"/>
-    <mat-error *ngIf="name.invalid">Name is required</mat-error>
+    <mat-error *ngIf="name.invalid"> {{ 'AUTH.NAME_REQ' | translate }}</mat-error>
   </mat-form-field>
   <mat-form-field>
-    <mat-label>Due Date</mat-label>
+    <mat-label> {{ 'GENERIC.DUE' | translate }}</mat-label>
     <input matInput [matDatepicker]="picker" [formControl]="dueDate">
     <mat-hint>MM/DD/YYYY</mat-hint>
     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
@@ -14,7 +14,7 @@
 
   @if (data.type === 'quiz') {
     <mat-form-field appearance="outline" style="width: 100%">
-      <mat-label>Time Limit</mat-label>
+      <mat-label> {{ 'QUIZ.TIME_LIMIT' | translate }}</mat-label>
 
       <input
         matInput

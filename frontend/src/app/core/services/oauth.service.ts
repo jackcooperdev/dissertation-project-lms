@@ -18,7 +18,7 @@ export class OAuthWrapperService {
   constructor(private oauth: OAuthService,private http: HttpClient,private title:Title) {}
 
   private initialized = false;
-  application_name:any='Default'
+  application_name:any='LMS'
   async init() {
     if (this.initialized) return;
     this.initialized = true;

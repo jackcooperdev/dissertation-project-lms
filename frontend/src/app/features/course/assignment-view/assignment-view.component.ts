@@ -307,6 +307,7 @@ export class AssignmentViewComponent implements OnInit {
   }
 
   onFileSelected(event: Event) {
+    console.log('hello!')
     const input = event.target as HTMLInputElement;
     if (!input.files) return;
 

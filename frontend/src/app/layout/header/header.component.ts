@@ -33,8 +33,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
         this.app_name = this.oauth.app_name;
         this.isLoggedIn = isLoggedIn;
         if (this.oauth.userRole) {
-          let t1 = this.oauth.userRole;
-          this.userRole = t1.charAt(0).toUpperCase() + t1.slice(1);
+          const roleKey = this.oauth.userRole
+            ? 'ROLES.' + this.oauth.userRole.toUpperCase()
+            : 'ROLES.UNKNOWN';
+
+          this.translate.get(roleKey).subscribe(res => {
+            this.userRole = res;
+          });
         }
         this.avatarUrl = this.oauth.userGrav;
       });

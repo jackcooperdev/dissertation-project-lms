@@ -14,11 +14,10 @@
         <input
           [formControl]="name"
           matInput
-          placeholder="Ryan Reynolds"
           required
         />
 
-        @if (email.hasError('required') && email.touched) {
+        @if (name.hasError('required') && name.touched) {
           <mat-error>{{ 'AUTH.NAME_REQ' | translate }}</mat-error>
         }
       </mat-form-field>
@@ -28,7 +27,6 @@
         <input
           [formControl]="email"
           matInput
-          placeholder="mail@example.com"
           required
           type="email"
         />
@@ -71,7 +69,7 @@
           type="password"
         />
         @if (confirmPassword.invalid && confirmPassword.touched) {
-          <mat-error>{{ confirmPasswordErrorMessage() }}</mat-error>
+          <mat-error>{{ 'AUTH.PASS_REQ' | translate }}</mat-error>
         }
       </mat-form-field>
 

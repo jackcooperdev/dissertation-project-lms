@@ -1,78 +1,105 @@
-<div class="cards-row">
+<div class="cards-wrapper">
+
   @if (!courses.length) {
     <div class="empty-state">
-      <mat-icon>school</mat-icon>
-      <p>No courses yet</p>
+      <h2>{{ 'COURSE.NO_COURSES' | translate }}</h2>
+
+      <p>
+        {{ 'COURSE.NO_COURSES_HINT' | translate }}
+      </p>
     </div>
   }
-  @for (course of courses; track course) {
-    <mat-card class="course-card" appearance="outlined" (click)="goToModule('main',course.internalIdent)">
-      <div class="course-accent"></div>
-      <mat-card-header>
-        <div class="header-row">
-          <div class="title-group">
-            <mat-card-title>
-              <mat-icon class="course-icon">school</mat-icon>
-              {{ course.title }}
-            </mat-card-title>
 
-            <mat-card-subtitle>{{ course.courseCode }}</mat-card-subtitle>
-            <mat-card-subtitle>
-              {{ 'COURSE.JOIN_CODE' | translate }} : {{ course.joinCode }}
-            </mat-card-subtitle>
+  <div class="cards-row">
+
+    @for (course of courses; track course) {
+      <mat-card
+        class="course-card"
+        appearance="outlined"
+        (click)="goToModule('main', course.internalIdent)"
+      >
+
+        <div class="course-accent"></div>
+
+        <mat-card-header>
+          <div class="header-row">
+
+            <div class="title-group">
+              <mat-card-title>
+                <mat-icon class="course-icon">school</mat-icon>
+                {{ course.title }}
+              </mat-card-title>
+
+              <mat-card-subtitle>
+                {{ course.courseCode }}
+              </mat-card-subtitle>
+
+              <mat-card-subtitle>
+                {{ 'COURSE.JOIN_CODE' | translate }} :
+                {{ course.joinCode }}
+              </mat-card-subtitle>
+            </div>
+
+            @if (userRole !== 'student') {
+              <span class="role-badge">
+                {{ 'ROLES.INSTRUCTOR' | translate }}
+              </span>
+            }
+
           </div>
+        </mat-card-header>
 
-          @if (userRole !== 'student') {
-            <span class="role-badge">Instructor</span>
-          }
-        </div>
-      </mat-card-header>
-      <mat-divider></mat-divider>
+        <mat-divider></mat-divider>
 
-      <mat-card-actions>
-        <!-- <button mat-button (click)="goToModule('announcements',course.internalIdent)">
-           <mat-icon>campaign</mat-icon>
-           Announcements
-         </button>-->
+        <mat-card-actions>
 
-        <button mat-button (click)="$event.stopPropagation(); goToModule('modules', course.internalIdent)">
-          <mat-icon>view_module</mat-icon>
-          {{ 'GENERIC.MODULES' | translate }}
-        </button>
+          <button
+            mat-button
+            (click)="$event.stopPropagation(); goToModule('modules', course.internalIdent)"
+          >
+            <mat-icon>view_module</mat-icon>
+            {{ 'GENERIC.MODULES' | translate }}
+          </button>
 
-        <button mat-button (click)="$event.stopPropagation(); goToModule('assignments', course.internalIdent)">
-          <mat-icon>assignment</mat-icon>
-          {{ 'GENERIC.ASSIGNMENTS' | translate }}
-        </button>
+          <button
+            mat-button
+            (click)="$event.stopPropagation(); goToModule('assignments', course.internalIdent)"
+          >
+            <mat-icon>assignment</mat-icon>
+            {{ 'GENERIC.ASSIGNMENTS' | translate }}
+          </button>
 
-      </mat-card-actions>
-    </mat-card>
-  }
-  <mat-card
-    (click)="openJoinCourse()"
-    appearance="outlined"
-    class="course-card join-card"
-  >
+        </mat-card-actions>
 
-    <div class="join-content">
-      <mat-icon class="join-icon">add</mat-icon>
-      <span class="join-text">{{ joinCourseText | translate }}</span>
-    </div>
-  </mat-card>
+      </mat-card>
+    }
 
-  @if (userRole !== 'student') {
+    <!-- Join Course -->
     <mat-card
-      (click)="openCreateCourse()"
+      (click)="openJoinCourse()"
       appearance="outlined"
       class="course-card join-card"
     >
-
       <div class="join-content">
         <mat-icon class="join-icon">add</mat-icon>
-        <span class="join-text">{{ 'COURSE.CREATE' | translate }}</span>
+        <span class="join-text">{{ joinCourseText | translate }}</span>
       </div>
     </mat-card>
-  }
 
+    <!-- Create Course -->
+    @if (userRole !== 'student') {
+      <mat-card
+        (click)="openCreateCourse()"
+        appearance="outlined"
+        class="course-card join-card"
+      >
+        <div class="join-content">
+          <mat-icon class="join-icon">add</mat-icon>
+          <span class="join-text">{{ 'COURSE.CREATE' | translate }}</span>
+        </div>
+      </mat-card>
+    }
+
+  </div>
 
 </div>
