@@ -1,3 +1,5 @@
+// noinspection JSDeprecatedSymbols
+
 import {APP_INITIALIZER, NgModule} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -5,7 +7,6 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { LoginComponent } from './features/auth/login/login.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {SharedModule} from './shared/shared.module';
 import {MaterialModule} from './shared/material.module';
@@ -24,7 +25,7 @@ import { AssignmentViewComponent } from './features/course/assignment-view/assig
 import { JoinCourseDialogComponent } from './features/join-course-dialog/join-course-dialog.component';
 import { CreateCourseDialogComponent } from './features/create-course-dialog/create-course-dialog.component';
 import {
-  HtmlEditor, HtmlEditorService,
+  HtmlEditorService,
   ImageService,
   LinkService,
   RichTextEditorAllModule,
@@ -44,7 +45,7 @@ import {
   MatRow, MatRowDef,
   MatTable
 } from "@angular/material/table";
-import {provideTranslateService, TranslateModule, TranslatePipe} from '@ngx-translate/core';
+import {provideTranslateService, TranslatePipe} from '@ngx-translate/core';
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import { QuizListComponent } from './features/course/quiz-list/quiz-list.component';
 import { QuizViewComponent } from './features/course/quiz-view/quiz-view.component';

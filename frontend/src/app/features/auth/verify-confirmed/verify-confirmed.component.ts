@@ -17,8 +17,10 @@ export class VerifyConfirmedComponent implements OnInit {
   }
 
   goToDash() {
-    this.oauth.refresh().then(r => {
-      this.router.navigate(['/dashboard']);
+    this.oauth.refresh().then(_r => {
+      this.router.navigate(['/dashboard']).then(r => {
+        console.log(r);
+      });
     });
   }
 }

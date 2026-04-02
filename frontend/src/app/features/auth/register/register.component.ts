@@ -30,12 +30,7 @@ export class RegisterComponent {
     );
   }
 
-  confirmPasswordErrorMessage(): string {
-    if (this.confirmPassword.hasError('required')) {
-      return 'Password is required';
-    }
-    return '';
-  }
+
 
 
   submit() {

@@ -2,7 +2,10 @@
   <mat-form-field appearance="outline" style="width: 100%">
     <mat-label> {{ 'AUTH.NAME' | translate }}</mat-label>
     <input matInput [formControl]="name"/>
-    <mat-error *ngIf="name.invalid"> {{ 'AUTH.NAME_REQ' | translate }}</mat-error>
+    @if (name.valid) {
+      <mat-error> {{ 'AUTH.NAME_REQ' | translate }}</mat-error>
+    }
+
   </mat-form-field>
   <mat-form-field>
     <mat-label> {{ 'GENERIC.DUE' | translate }}</mat-label>

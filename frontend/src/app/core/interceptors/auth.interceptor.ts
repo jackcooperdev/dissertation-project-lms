@@ -20,10 +20,12 @@ export class AuthInterceptor implements HttpInterceptor {
     const token = this.oauth.token;
 
     // Always send cookies (needed for session-based authorize flow)
-    let request = req.clone({
-      withCredentials: true
-    });
+    let request: HttpRequest<any>;
 
+
+   /* let request = req.clone({
+      withCredentials: true
+    });*/
 
 
     // Skip auth endpoints

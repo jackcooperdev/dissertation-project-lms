@@ -23,11 +23,6 @@ export class CreateAssignmentComponent {
     nonNullable: true,
     validators: [Validators.required],
   });
-  unlockDate = new FormControl('', {
-    nonNullable: true,
-    validators: [Validators.required],
-  });
-
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: NameDialogData, private dialogRef: MatDialogRef<CreateAssignmentComponent>, private workService:WorkService) {
   }

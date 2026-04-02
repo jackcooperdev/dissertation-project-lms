@@ -5,8 +5,13 @@ import { OAuthWrapperService } from '../../../core/services/oauth.service';
 @Component({
   selector: 'app-callback',
   template: `
-    <p *ngIf="loading">Logging in...</p>
-    <p *ngIf="error">{{ error }}</p>
+    @if (loading) {
+      <p>Logging in...</p>
+    } @else if (error) {
+      <p>{{ error }}</p>
+    }
+
+
   `,
   standalone: false
 })
@@ -33,7 +38,7 @@ export class CallbackComponent implements OnInit {
       }
 
       if (this.oauthWrapper.isLoggedIn()) {
-        this.router.navigate(['/dashboard']);
+        await this.router.navigate(['/dashboard']);
       } else {
         this.loading = false;
         this.error = 'Failed to obtain access token';

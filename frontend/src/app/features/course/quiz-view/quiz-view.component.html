@@ -123,7 +123,7 @@
                   <span class="options-hint">{{ 'QUIZ.SELECT_CORRECT' | translate }}</span>
                 </div>
 
-                @for (opt of q.mcq_answers; let j = $index; track j) {
+                @for (_opt of q.mcq_answers; let j = $index; track j) {
                   <div class="option-row">
                     <input type="radio" name="correct-{{i}}" [checked]="q.mcq_answer === j" (change)="q.mcq_answer = j">
                     <input type="text" class="option-input" [(ngModel)]="q.mcq_answers[j]">
@@ -144,7 +144,7 @@
                   <span class="answers-hint">{{ 'QUIZ.STUDENT_MUCH_MATCH' | translate }}</span>
                 </div>
 
-                @for (ans of q.short_answers; let j = $index; track j) {
+                @for (_ans of q.short_answers; let j = $index; track j) {
                   <div class="answer-row">
                     <input type="text" class="answer-input" [(ngModel)]="q.short_answers[j]">
                     <button type="button" class="remove-answer-btn" (click)="q.short_answers.splice(j,1)">Remove</button>
@@ -307,7 +307,7 @@
 
                   @if (q.type === 'mcq' && !quizData.answers) {
                     <div class="options">
-                      @for (opt of q.mcq_answers; let i = $index; track opt) {
+                      @for (opt of q.mcq_answers; track opt) {
                         <label class="option">
                           <input
                             type="radio"
@@ -348,7 +348,7 @@
 
         <mat-accordion class="grading-accordion">
 
-          @for (sub of submissions; let j = $index; track sub.subData._id) {
+          @for (sub of submissions; track sub.subData._id) {
 
             <mat-expansion-panel
               class="grading-panel"
@@ -385,7 +385,7 @@
 
                 <form [formGroup]="quizForm" class="grading-form">
 
-                  @for (q of questions; let i = $index; track q._id) {
+                  @for (q of questions; track q._id) {
 
                     <div class="question-card grading-question">
 

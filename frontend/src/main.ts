@@ -1,3 +1,5 @@
+// noinspection JSDeprecatedSymbols
+
 import { provideZoneChangeDetection } from "@angular/core";
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { registerLicense } from '@syncfusion/ej2-base';

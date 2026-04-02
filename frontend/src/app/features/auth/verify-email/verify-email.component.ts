@@ -1,7 +1,5 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {Router} from '@angular/router';
-import {catchError, switchMap} from 'rxjs/operators';
-import {BehaviorSubject, throwError} from 'rxjs';
 import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
 @Component({
@@ -11,9 +9,6 @@ import {OAuthWrapperService} from '../../../core/services/oauth.service';
   styleUrl: './verify-email.component.scss',
 })
 export class VerifyEmailComponent {
-  private refreshing = false;
-  private refreshSubject = new BehaviorSubject<string | null>(null);
-
   constructor( private router: Router, private oauth:OAuthWrapperService) {
   }
 

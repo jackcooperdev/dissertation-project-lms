@@ -1,7 +1,6 @@
 import {Component, Inject} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {FormControl, Validators} from '@angular/forms';
-import {CreateCourseData} from '../../create-course-dialog/create-course-dialog.component';
 import {ModuleService} from '../../../core/services/module.service';
 
 export interface NameDialogData {

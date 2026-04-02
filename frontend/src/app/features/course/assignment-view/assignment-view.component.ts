@@ -123,12 +123,9 @@ export class AssignmentViewComponent implements OnInit {
       if (!this.submissionData && this.userRole === 'student') {
         this.submissionData = null;
       } else {
-        console.log('assuming instruc')
         if (this.userRole === 'instructor') {
           // Assume
-          let studentList = data.course.students;
-          let finalUserList = studentList;
-          for (let user of finalUserList) {
+          for (let user of data.course.students) {
             this.addStudentRow(user.name, user._id);
 
             let foundSub = data.submissions.find(u => u.student === user._id);
@@ -174,16 +171,7 @@ export class AssignmentViewComponent implements OnInit {
     );
   }
 
-  onRowClick(row: AssignmentSubmission): void {
-    // Row click reserved for future actions
-    // (inline grading is handled in the grade cell)
-    if (this.userRole !== 'instructor') return;
-  }
 
-
-  openURL(url: string) {
-    window.open(url, "_blank");
-  }
 
 
   onEditorChange(event: any) {
@@ -341,7 +329,7 @@ export class AssignmentViewComponent implements OnInit {
     for (let file of this.files) {
       parsedFiles.push(file.response.meta._id);
     }
-    this.workService.sendSubmission(parsedFiles, this.courseId, this.assignmentId).subscribe(out => {
+    this.workService.sendSubmission(parsedFiles, this.courseId, this.assignmentId).subscribe(_out => {
       this.reloadRoute()
     })
   }
@@ -349,7 +337,9 @@ export class AssignmentViewComponent implements OnInit {
   reloadRoute() {
     const url = this.router.url;
     this.router.navigateByUrl('/', {skipLocationChange: true}).then(() => {
-      this.router.navigate([url]);
+      this.router.navigate([url]).then(_r => {
+        console.log('nav')
+      });
     });
   }
 

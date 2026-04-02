@@ -132,6 +132,7 @@
   color: #4ade80;
 }
 
+//noinspection ALL,CssUnusedSymbol
 .status.not-submitted {
   background: rgba(239,68,68,0.2);
   color: #f87171;
@@ -276,6 +277,7 @@ mat-progress-bar {
   width: 140px;
 }
 
+//noinspection ALL,CssUnusedSymbol
 .mat-mdc-progress-bar {
   --mdc-linear-progress-active-indicator-color: #7b5cff;
   --mdc-linear-progress-track-color: rgba(255,255,255,0.08);

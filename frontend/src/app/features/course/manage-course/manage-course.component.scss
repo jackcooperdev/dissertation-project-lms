@@ -45,6 +45,7 @@
   padding: 0;
 }
 
+//noinspection CssUnusedSymbol
 .mat-mdc-list-item {
   color: #e5e7eb !important;
 }
@@ -66,6 +67,7 @@
   font-size: 0.85rem;
 }
 
+//noinspection CssUnusedSymbol
 .mat-mdc-list-item:hover {
   background: rgba(59, 130, 246, 0.12);
   border-radius: 10px;
@@ -78,11 +80,13 @@
 }
 
 
+//noinspection CssUnusedSymbol
 :host ::ng-deep .mat-mdc-slide-toggle .mdc-label {
   color: #e5e7eb !important;
   opacity: 1 !important;
 }
 
+//noinspection CssUnusedSymbol
 :host ::ng-deep .mat-mdc-slide-toggle {
   color: #e5e7eb !important;
 }

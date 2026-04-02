@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import {SharedModule} from '../../shared/shared.module';
 import {HttpClient} from '@angular/common/http';
 import {CourseService} from '../../core/services/course.service';
 import {Subscription} from 'rxjs';
@@ -41,7 +40,9 @@ export class DashboardComponent implements OnInit {
   }
 
   goToModule(jumpTo:string,ident:string) {
-    this.router.navigate(['/course',ident,jumpTo])
+    this.router.navigate(['/course', ident, jumpTo]).then(_r  =>{
+      console.log('navi')
+    })
   }
 
   openJoinCourse() {
@@ -54,7 +55,7 @@ export class DashboardComponent implements OnInit {
 
   dialogRef.afterClosed().subscribe(code => {
     if (code) {
-        this.courseService.joinCourse(code).subscribe(out => {
+        this.courseService.joinCourse(code).subscribe(_out => {
           this.courseService.getCourses();
     })
     }
@@ -66,7 +67,7 @@ export class DashboardComponent implements OnInit {
     width: '480px',
     disableClose: true
   });
-  dialogRef.afterClosed().subscribe((result?: CreateCourseData) => {
+  dialogRef.afterClosed().subscribe((_result?: CreateCourseData) => {
      this.courseService.getCourses();
   });
 }

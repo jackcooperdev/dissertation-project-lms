@@ -17,10 +17,12 @@
     <mat-form-field appearance="outline">
       <mat-label>{{ 'AUTH.NEW_PASS' | translate }}</mat-label>
       <input matInput type="password" [formControl]="newPassword">
+        @if (newPassword.hasError('minlength')) {
+          <mat-error>
+            {{ 'AUTH.MIN_8' | translate }}
+          </mat-error>
+        }
 
-      <mat-error *ngIf="newPassword.hasError('minlength')">
-        {{ 'AUTH.MIN_8' | translate }}
-      </mat-error>
     </mat-form-field>
     </div>
 
@@ -46,12 +48,13 @@
       <mat-select
         [formControl]="language"
         (selectionChange)="updateLanguage()">
+        @for (lang of languages; track lang;) {
+          <mat-option
+            [value]="lang.code">
+            {{ lang.name }}
+          </mat-option>
+        }
 
-        <mat-option
-          *ngFor="let lang of languages"
-          [value]="lang.code">
-          {{ lang.name }}
-        </mat-option>
 
       </mat-select>
 

@@ -16,7 +16,6 @@ export interface CreateCourseData {
   styleUrl: './create-course-dialog.component.scss',
 })
 export class CreateCourseDialogComponent {
-  errorMessage: string;
   error:Error;
   form = new FormGroup({
     title: new FormControl('', [

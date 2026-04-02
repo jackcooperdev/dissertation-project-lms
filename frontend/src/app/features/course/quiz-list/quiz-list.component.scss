@@ -9,6 +9,7 @@ mat-accordion {
 }
 
 
+//noinspection CssUnusedSymbol
 .mat-expansion-panel {
   background: #1e293b !important;
   color: #e2e8f0 !important;
@@ -20,15 +21,18 @@ mat-accordion {
   transition: all 0.2s ease;
 }
 
+//noinspection CssUnusedSymbol
 .mat-expansion-panel:hover {
   transform: translateY(-2px);
 }
 
 
+//noinspection CssUnusedSymbol
 ::ng-deep .mat-expansion-panel-header {
   padding: 18px 20px !important;
 }
 
+//noinspection CssUnusedSymbol
 ::ng-deep .mat-expansion-panel-header-title {
   font-weight: 600;
   font-size: 0.95rem;
@@ -62,6 +66,7 @@ a.mat-list-item:hover {
 }
 
 
+//noinspection CssUnusedSymbol
 .mat-mdc-list-item-icon,
 a.mat-list-item mat-icon {
   color: #60a5fa !important;
@@ -119,6 +124,7 @@ mat-divider {
 }
 
 
+//noinspection CssUnusedSymbol
 ::ng-deep .mat-mdc-list-item .mdc-list-item__primary-text,
 ::ng-deep .mat-mdc-list-item .mdc-list-item__secondary-text {
   color: #e2e8f0 !important;

@@ -56,21 +56,18 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   quizForm!: FormGroup;
   finalGrade!: number;
   private destroy$ = new Subject<void>();
-  answerKey: any
   totalSeconds: number = 0;
   currentSendValue = '';
   remainingSeconds: number = 0;
   testSub: any;
   markdownContent = '';
   submissions: any = [];
-  studentsInCourse: any;
   saveUnlocked: boolean = false;
   locked: boolean = true;
   markedForReview = new Set<string>();
   currentQuestionIndex = 0;
 
   constructor(
-    private http: HttpClient,
     private translate: TranslateService,
     private workService: WorkService,
     private router: Router,
@@ -146,7 +143,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
 
   changeMarks(qId: any) {
     let newGrade = prompt("Enter Grade:")
-    this.workService.gradeQuizQuestion(this.testSub._id,qId,newGrade).subscribe(data => {
+    this.workService.gradeQuizQuestion(this.testSub._id,qId,newGrade).subscribe(_data => {
       this.testSub.answers[qId].marks = newGrade
       this.reloadRoute()
     })
@@ -156,7 +153,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     let confirmed = confirm(this.translate.instant('QUIZ.LOCK_AND_SUBMIT_QUIZ'))
     if (confirmed) {
       this.saveQuizQuestions();
-      this.workService.lockQuiz(this.quizId).subscribe(data => {
+      this.workService.lockQuiz(this.quizId).subscribe(_data => {
         console.log('saved')
         this.locked = true;
       })
@@ -167,7 +164,6 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   handleStudentQuiz(answers: any) {
     this.quizForm.disable()
     for (let ques of Object.keys(answers.answers)) {
-      let quesData = answers[ques]
       this.quizForm.get(ques)?.setValue(answers.answers[ques].answer)
     }
     //this.quizForm.get('6994e95529e896fa2e0f313f')?.setValue('test');
@@ -184,7 +180,6 @@ export class QuizViewComponent implements OnInit, OnDestroy {
   handleSubmittedQuiz() {
     this.quizForm.disable()
     for (let ques of Object.keys(this.subData.answers)) {
-      let quesData = this.subData.answers[ques]
 
       this.quizForm.get(ques)?.setValue(this.subData.answers[ques].answer)
     }
@@ -306,7 +301,7 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     this.stopTimer();
     this.quizForm.disable();
 
-    this.workService.sendQuiz(this.quizForm.value,this.quizData._id).subscribe(out => {
+    this.workService.sendQuiz(this.quizForm.value,this.quizData._id).subscribe(_out => {
       this.reloadRoute();
     })
   }
@@ -314,7 +309,9 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     reloadRoute() {
     const url = this.router.url;
     this.router.navigateByUrl('/', {skipLocationChange: true}).then(() => {
-      this.router.navigate([url]);
+      this.router.navigate([url]).then(r => {
+        console.log(r);
+      });
     });
   }
 
@@ -342,18 +339,6 @@ export class QuizViewComponent implements OnInit, OnDestroy {
     el?.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
 
-  get progressPercent(): number {
-    if (!this.questions.length) return 0;
-    const answered = this.questions.filter(q => this.isAnswered(q)).length;
-    return (answered / this.questions.length) * 100;
-  }
-
-  get quizPercent(): number {
-    const score= this.subData.grade;
-    const max = this.quizData.maxMarks;
-
-    return Math.floor(score/max*100)
-  }
 
   quizPercentTeacher(score:number,max:number): number {
 

@@ -1,10 +1,9 @@
-import {Component, OnInit, signal} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Subscription} from 'rxjs';
 import {WorkService} from '../../../core/services/work.service';
 import {ActivatedRoute} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 import {MatDialog} from '@angular/material/dialog';
-import {CreateCatComponent} from '../create-cat/create-cat.component';
 import {CreateAssignmentComponent} from '../create-assignment/create-assignment.component';
 import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
@@ -24,7 +23,6 @@ export class QuizListComponent implements OnInit {
   private asSub: Subscription;
   courseIdent: any = "";
   courseId: any;
-  startingLoc: any = "";
 
   constructor(private assignService: WorkService, private auth:OAuthWrapperService,private route: ActivatedRoute, private courseService: CourseService,  private dialog: MatDialog) {
   }

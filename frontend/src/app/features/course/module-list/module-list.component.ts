@@ -19,14 +19,10 @@ export class ModuleListComponent implements OnInit {
   // @ts-ignore
   private modSub: Subscription;
   courseIdent: any = "";
-  startingLoc: any = "";
-  markdownContent = ``;
   courseId: any;
   userRole: string | null = "student";
   courses: any[] = [];
   // @ts-ignore
-  private courseSub: Subscription;
-
 
   constructor(private http: HttpClient,private auth:OAuthWrapperService, private router: Router, private moduleService: ModuleService, public route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
   }

@@ -29,17 +29,6 @@
 }
 
 
-::ng-deep .mat-expansion-panel-header {
-  padding: 18px 20px !important;
-}
-
-::ng-deep .mat-expansion-panel-header-title {
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-}
-
-
 mat-nav-list {
   padding: 0 !important;
 }
@@ -144,20 +133,6 @@ mat-nav-list {
 }
 .assignment-panel,
 .assignment-panel * {
-  color: #e2e8f0 !important;
-}
-
-
-::ng-deep .mat-expansion-panel-header,
-::ng-deep .mat-expansion-panel-header-title,
-::ng-deep .mat-expansion-indicator::after {
-  color: #e2e8f0 !important;
-}
-
-
-::ng-deep .mat-mdc-list-item,
-::ng-deep .mat-mdc-list-item .mdc-list-item__primary-text,
-::ng-deep .mat-mdc-list-item .mdc-list-item__secondary-text {
   color: #e2e8f0 !important;
 }
 

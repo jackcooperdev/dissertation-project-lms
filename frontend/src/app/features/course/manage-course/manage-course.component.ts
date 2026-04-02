@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
 import {OAuthWrapperService} from '../../../core/services/oauth.service';
 import {CourseService} from '../../../core/services/course.service';
 import {TranslateService} from '@ngx-translate/core';
@@ -26,8 +25,6 @@ interface NotificationSettings {
 })
 export class ManageCourseComponent implements OnInit {
 
-  studentEmail = new FormControl('', [Validators.required, Validators.email])
-  instructorEmail = new FormControl('', [Validators.required, Validators.email])
 
   students: User[] = [
   ]

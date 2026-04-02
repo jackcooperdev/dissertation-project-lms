@@ -15,10 +15,9 @@ import {HttpClient} from '@angular/common/http';
 export class LoginComponent {
   readonly email = new FormControl('', [Validators.required, Validators.email]);
   readonly pass = new FormControl('', [Validators.required]);
-  username = '';
   password = '';
   error: any = '';
-  loading = false;
+
   errorMessage = signal('');
   passErrorMessage = signal('');
 
@@ -39,7 +38,9 @@ export class LoginComponent {
           if (redirect) {
             window.location.href = `http://localhost:8080/api/auth${redirect}`;
           } else {
-            this.router.navigate(['/dashboard']);
+            this.router.navigate(['/dashboard']).then(r => {
+              console.log(r);
+            });
           }
         },
         error: err => { console.error(err); }

@@ -114,6 +114,7 @@
                       @if (!row.submitted || row.files.length === 0) {
                         <span class="muted">No files</span>
                       } @else {
+                        <!--suppress AngularForBlockNonIterableVar -->
                         <div class="file-list">
                           @for (file of row.files; track file._id) {
                             <a mat-button [href]="file.key" target="_blank">
@@ -135,6 +136,7 @@
             }
 
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <!--suppress JSUnusedLocalSymbols -->
             <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 
           </table>
@@ -267,7 +269,7 @@
           }
         </p>
 
-        @if (fileList?.length) {
+        @if (fileList.length) {
           <div class="file-list">
             @for (file of fileList; track file._id) {
               <a mat-button [href]="file.key" target="_blank">

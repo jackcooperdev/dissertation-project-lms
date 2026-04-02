@@ -1,10 +1,9 @@
 import {Injectable} from '@angular/core';
-import {map, Observable, Subject, throwError} from 'rxjs';
+import {Observable, Subject, throwError} from 'rxjs';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {Router} from '@angular/router';
 import {StorageService} from './storage.service';
 import {catchError, tap} from 'rxjs/operators';
-import {AssignmentSubmissionResponse} from './work.service';
 
 export interface CourseCreateRequest {
   title: string;

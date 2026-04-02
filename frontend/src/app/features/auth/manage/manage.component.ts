@@ -1,8 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import {Component} from '@angular/core';
 import {FormControl, Validators} from '@angular/forms';
 import {OAuthWrapperService} from '../../../core/services/oauth.service';
 import {TranslateService} from '@ngx-translate/core';
-import {ActivatedRoute, Router} from '@angular/router';
 import {CourseService} from '../../../core/services/course.service';
 
 interface LanguageOption {
@@ -43,12 +42,11 @@ export class ManageComponent  {
     {code: 'es', name: 'Spanish'}
   ]
 
-  courseIdent:any;
   userRole:any;
   courseId:any;
 
 
-  constructor(private auth: OAuthWrapperService,private courseService:CourseService, private translate: TranslateService,private router: Router,private route: ActivatedRoute) {
+  constructor(private auth: OAuthWrapperService,private courseService:CourseService, private translate: TranslateService) {
     this.loadUserSettings()
   }
 
@@ -65,17 +63,6 @@ export class ManageComponent  {
   }
 
 
-  updateEmail() {
-
-    if (this.email.invalid) return
-
-    const email = this.email.value
-
-    console.log('Updating email', email)
-
-    // backend call example
-    // this.userService.updateEmail(email)
-  }
 
 
   updatePassword() {

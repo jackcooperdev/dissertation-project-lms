@@ -4,8 +4,6 @@ import {HttpClient} from '@angular/common/http';
 import {ModuleService} from '../../../core/services/module.service';
 import {CourseService} from '../../../core/services/course.service';
 import {Subscription} from 'rxjs';
-import {FormControl} from '@angular/forms';
-import {CreateCourseData} from '../../create-course-dialog/create-course-dialog.component';
 import {WorkService} from '../../../core/services/work.service';
 import {OAuthWrapperService} from '../../../core/services/oauth.service';
 
@@ -31,7 +29,6 @@ export class ModuleDisplayComponent implements OnInit {
   isDragging = false;
   uploading = false;
   userLang:any= localStorage.getItem('lang') || 'en';
-  markdownControl = new FormControl<string>('');
   markdownPreview = '';
   toolbarSettings = {
     items: [
@@ -58,8 +55,6 @@ export class ModuleDisplayComponent implements OnInit {
   courses: any[] = [];
   // @ts-ignore
   private modSub: Subscription;
-  private courseSub: Subscription;
-    paramLock = false;
   constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private workService: WorkService,private authService:OAuthWrapperService) {
   }
 
@@ -192,12 +187,6 @@ export class ModuleDisplayComponent implements OnInit {
     this.uploadSequential(0);
   }
 
-  reloadRoute() {
-    const url = this.router.url;
-    this.router.navigateByUrl('/', {skipLocationChange: true}).then(() => {
-      this.router.navigate([url]);
-    });
-  }
 
   uploadSequential(index: number) {
     if (index >= this.files.length) {

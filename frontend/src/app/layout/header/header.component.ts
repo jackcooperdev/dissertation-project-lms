@@ -1,6 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {jwtDecode} from "jwt-decode";
 import {Subject, takeUntil} from 'rxjs';
 import {TranslateService} from '@ngx-translate/core';
 import {OAuthWrapperService} from '../../core/services/oauth.service';
@@ -13,12 +12,10 @@ import {OAuthWrapperService} from '../../core/services/oauth.service';
 })
 
 export class HeaderComponent implements OnInit, OnDestroy {
-  isLoggedIn$: any = false;
   isLoggedIn: any = false;
   userRole: string = "default";
   jwt: any = {};
   app_name: string;
-  testButton = "AUTH.LOGIN"
   private destroy$ = new Subject<void>();
   token: string | null = '';
   avatarUrl:any = '';
@@ -62,16 +59,6 @@ login() {
 
   logout() {
     this.oauth.logout()
-  }
-
-  aquireGrav() {
-    //this.token = this.auth.token;
-    if (this.token) {
-      this.jwt = jwtDecode(this.token);
-      this.avatarUrl = this.jwt?.avatar;
-    } else {
-      alert('no')
-    }
   }
 
 }

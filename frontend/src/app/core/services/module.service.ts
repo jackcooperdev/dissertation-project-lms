@@ -1,9 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Observable, Subject, throwError} from 'rxjs';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
-import {Router} from '@angular/router';
 import {catchError, tap} from 'rxjs/operators';
-import {CourseCreateRequest, CourseResponse} from './course.service';
 
 
 @Injectable({
@@ -17,11 +15,9 @@ export class ModuleService {
   private modules: any[] = [];
   private moduleListUpdated = new Subject<{ mods: any[] }>()
 
-  private category: any[] = [];
-  private catsUpdated = new Subject<{ cats: any[] }>()
   private api = 'http://localhost:8080/api/courses';
 
-  constructor(private http: HttpClient, private router: Router) {
+  constructor(private http: HttpClient) {
   }
 
 
@@ -58,9 +54,6 @@ export class ModuleService {
     return this.modulesUpdated.asObservable();
   }
 
-  getCategoryUpdateListener() {
-    return this.catsUpdated.asObservable();
-  }
 
   getModulesUpdateListener() {
     return this.moduleListUpdated.asObservable();

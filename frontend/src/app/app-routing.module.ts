@@ -3,7 +3,6 @@ import {RouterModule, Routes} from '@angular/router';
 
 import {LoginComponent} from './features/auth/login/login.component';
 import {DashboardComponent} from './features/dashboard/dashboard.component';
-import {WelcomeComponent} from './features/welcome/welcome.component';
 import {RegisterComponent} from './features/auth/register/register.component';
 import {AuthGuard} from './core/guards/auth.guard';
 import {CourseScreenComponent} from './features/course/course-screen/course-screen.component';

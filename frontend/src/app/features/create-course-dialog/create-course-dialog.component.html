@@ -10,30 +10,37 @@
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>{{ 'COURSE.TITLE' | translate }}</mat-label>
       <input matInput formControlName="title" />
-      <mat-error *ngIf="form.controls.title.hasError('required')">
-        {{ 'COURSE.TITLE_REQ' | translate }}
-      </mat-error>
+      @if (form.controls.title.hasError('required')) {
+        <mat-error>
+          {{ 'COURSE.TITLE_REQ' | translate }}
+        </mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>{{ 'COURSE.DESC' | translate }}</mat-label>
       <textarea matInput rows="4" formControlName="description"></textarea>
-      <mat-error *ngIf="form.controls.description.hasError('required')">
+      @if (form.controls.description.hasError('required')) {
+      <mat-error>
         {{ 'COURSE.DESC_REQ' | translate }}
       </mat-error>
+      }
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-width">
       <mat-label>{{ 'COURSE.COURSE_CODE' | translate }}</mat-label>
       <input matInput formControlName="courseCode" />
       <mat-hint>{{ 'GENERIC.EXAMPLE' | translate }}: ABC1234</mat-hint>
-
-      <mat-error *ngIf="form.controls.courseCode.hasError('required')">
+      @if (form.controls.courseCode.hasError('required')) {
+      <mat-error>
         {{ 'COURSE.COURSE_CODE_REQ' | translate }}
       </mat-error>
-      <mat-error *ngIf="form.controls.courseCode.hasError('pattern')">
+      }
+      @if (form.controls.courseCode.hasError('pattern')) {
+      <mat-error>
         {{ 'COURSE.COURSE_CODE_REQ_CASE' | translate }}
       </mat-error>
+      }
     </mat-form-field>
 
   </form>
