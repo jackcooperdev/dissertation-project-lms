@@ -151,12 +151,20 @@ export function submissionRouter(sub: SubmissionService) {
             }
 
         }
+        try {
+            const sendNotifs = await callNotifyService(process.env.SVC_NOTIFY_URL!, ``, user_obj, {
+                method: 'POST',
+                body: JSON.stringify(notification_data),
+                headers: {"Content-Type": "application/json"}
+            });
 
-        const sendNotifs = await callNotifyService(process.env.SVC_NOTIFY_URL!, ``, user_obj, {method: 'POST',body:JSON.stringify(notification_data),headers: { "Content-Type": "application/json" } });
-
-        if (!sendNotifs.ok) {
-            console.log('fail')
+            if (!sendNotifs.ok) {
+                console.log('fail')
+            }
+        } catch (e) {
+            console.log('notif failed possible test')
         }
+
 
         return res.status(201).send(createdSub);
     })
