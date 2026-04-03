@@ -68,7 +68,9 @@ describe("Assignment API (internal service auth)", () => {
 
   afterAll(async () => {
     await mongoose.disconnect();
-    await mongod.stop();
+    if (mongod) {
+      await mongod.stop();
+    }
     vi.restoreAllMocks();
   });
 
@@ -116,7 +118,6 @@ describe("Assignment API (internal service auth)", () => {
 
   it("can fetch single assignment", async () => {
     const token = makeServiceToken();
-    const user = newId();
     const courseId = newId();
 
     const unlockAt = Date.now();

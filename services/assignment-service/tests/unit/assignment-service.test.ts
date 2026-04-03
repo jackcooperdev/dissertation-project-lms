@@ -18,7 +18,9 @@ describe("AssignmentService", () => {
 
   afterAll(async () => {
     await mongoose.disconnect();
-    await mongod.stop();
+    if (mongod) {
+      await mongod.stop();
+    }
   });
 
   it("creates assignment when user is owner", async () => {
@@ -37,7 +39,9 @@ describe("AssignmentService", () => {
       "Content",
       Date.now(),
       {},
-      owner
+      owner,
+      "submission",
+      0
     );
 
     expect(assignment.title).toBe("Title");
@@ -51,7 +55,7 @@ describe("AssignmentService", () => {
       instructors: []
     };
 
-    await expect(() =>
+    await expect(
       service.createAssignment(
         course,
         "Title",
@@ -61,7 +65,9 @@ describe("AssignmentService", () => {
         "Content",
         Date.now(),
         {},
-        "student-1"
+        "student-1",
+        "submission",
+        0
       )
     ).rejects.toThrow("NOT_AUTHORIZED");
   });
@@ -82,7 +88,9 @@ describe("AssignmentService", () => {
       "Body",
       Date.now(),
       {},
-      owner
+      owner,
+      "submission",
+      0
     );
 
     await service.updateAssignmentData(assignment._id, "New Content");

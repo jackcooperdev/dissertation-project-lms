@@ -21,7 +21,11 @@ export function createInternalClient(cfg: {
             svc: 'assignment-service'
         },
             cfg.serviceSecret,{expiresIn: '60s'});
-        return fetch(`${targetUrl}/${path}`, {
+
+        const base = targetUrl.replace(/\/+$/, '');
+        const tail = path.replace(/^\/+/, '');
+
+        return fetch(`${base}/${tail}`, {
             ...opts,
             headers: {
                 ...(opts?.headers || {}),
