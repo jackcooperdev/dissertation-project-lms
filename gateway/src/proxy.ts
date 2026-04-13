@@ -17,13 +17,12 @@ export function createServiceProxy(opts: {
       proxyReq(proxyReq, req) {
         const user = (req as any).user;
 
-        // 1) Forward user context (trusted headers)
+       // add user context such as roles and user id
         if (user) {
           proxyReq.setHeader("X-User-Id", user.sub);
           proxyReq.setHeader("X-User-Roles", user.roles.join(","));
         }
-
-        // 2) Attach service-to-service token
+        // attach tokens
         const serviceToken = jwt.sign(
           {
             iss: "lms-gateway",

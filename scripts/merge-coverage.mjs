@@ -46,7 +46,10 @@ async function main() {
         try {
             const allFiles = await walk(scanRoot);
             for (const file of allFiles) {
-                if (isLcovFile(file)) found.push(file);
+                if (isLcovFile(file)) {
+                    console.log(file);
+                    found.push(file);
+                }
             }
         } catch {
             // skip missing roots

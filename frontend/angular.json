@@ -101,7 +101,7 @@
         "test": {
           "builder": "@angular/build:karma",
           "options": {
-            "browsers": "Chrome",
+            "browsers": "ChromeHeadless",
             "polyfills": [
               "zone.js",
               "zone.js/testing"
@@ -119,7 +119,9 @@
               "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "karmaConfig": "karma.conf.js",
+            "codeCoverage": true
           }
         }
       }
