@@ -47,7 +47,8 @@ export function createAuthMiddleware(cfg: {
       (req as any).user = claims;
       console.log('pass')
       next();
-    } catch {
+    } catch (e) {
+      console.log(auth)
       console.log('invalid token')
       return res.status(401).json({ message: "Invalid or expired token" });
     }

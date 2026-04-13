@@ -20,7 +20,8 @@ export const oauthClients: OAuthClient[] = [
         id: "apidog",
         secret: process.env.APIDOG_SECRET,
         redirectUris: [
-            "https://oauth.pstmn.io/v1/callback"
+            "https://oauth.pstmn.io/v1/callback",
+            "http://localhost:8080/api/auth/oauth/example"
         ],
         grants: ["authorization_code","refresh_token"]
     }

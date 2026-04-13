@@ -98,7 +98,12 @@ export function authRouter(auth: AuthService) {
             if (!token) return res.status(400).json({message: "Invalid request"});
             const result = await auth.verifyEmail(token);
             console.log(result);
-            return res.status(200).redirect(`${process.env.PUBLIC_FRONTEND_URL}/verify-complete`)
+            if  (req.query.inTest) {
+                return res.status(200).json({message: "Verification success"});
+            } else{
+                return res.status(200).redirect(`${process.env.PUBLIC_FRONTEND_URL}/verify-complete`)
+            }
+
             //return res.status(200).json({message: "Verification success"});
         } catch (err: any) {
             console.log(err)
@@ -128,9 +133,16 @@ export function authRouter(auth: AuthService) {
                     return res.status(500).json({message: "Session error"});
                 }
 
-                return res.status(201).json({
+                let returnBody = {
                     message: "User created", verified: user.verified
-                });
+                }
+
+                if (process.env.NODE_ENV === "development") {
+                    // @ts-ignore
+                    returnBody['emailToken'] = result.verifyToken;
+                }
+
+                    return res.status(201).json(returnBody);
 
             });
 

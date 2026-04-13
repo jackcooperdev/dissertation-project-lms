@@ -14,7 +14,6 @@ export function oAuthRouter(auth: AuthService) {
             state,
             prompt
         } = req.query as any;
-
         try {
             //@ts-ignore
             console.log(req.session)
@@ -32,7 +31,12 @@ export function oAuthRouter(auth: AuthService) {
                 }
 
                 const redirectBack = encodeURIComponent(req.originalUrl);
-                return res.redirect(`http://localhost:4200/login?redirect=${redirectBack}`);
+                if (client_id !== 'apidog') {
+                    return res.redirect(`http://localhost:4200/login?redirect=${redirectBack}`);
+                } else {
+                    return res.status(200).json({redirect:req.originalUrl});
+                }
+
             }
 
             const code = await auth.createAuthorizationCode({
@@ -55,6 +59,7 @@ export function oAuthRouter(auth: AuthService) {
     // POST /oauth/token
     r.post('/token', async (req, res) => {
         try {
+            console.log(req.body);
             const result = await auth.oauthToken(req.body.grant_type, req.body, req);
             console.log(result);
             return res.json(result);
@@ -64,5 +69,14 @@ export function oAuthRouter(auth: AuthService) {
         }
     });
 
+
+    r.get('/example', async (req, res) => {
+        try {
+            res.status(200).json(req.query)
+        } catch (err:any) {
+            console.log(err)
+            return res.status(400).json({ error: err.message });
+        }
+    });
     return r;
 }

@@ -14,6 +14,7 @@ export function courseRouter(course: CourseService) {
 
     r.get("/", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         const user = (req as any).user;
+        console.log('actual pass')
         if (req.query.course) {
             let courses = await course.getCourses('spec', req.headers['x-user-id'], req.query.course);
             if (!user.roles.includes('instructor')) {

@@ -186,6 +186,8 @@ export class AuthService {
         if (!client) throw new Error("INVALID_CLIENT");
 
         if (!client.redirectUris.includes(data.redirect_uri)) {
+            console.log(client.redirectUris);
+            console.log(data.redirect_uri);
             throw new Error("INVALID_REDIRECT_URI");
         }
 
