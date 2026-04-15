@@ -3,6 +3,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "strict": false,
+    "noImplicitAny": false,
+    "strictFunctionTypes": false,
     "outDir": "./out-tsc/spec",
     "types": [
       "jasmine"

@@ -5,6 +5,7 @@ import {jwtDecode} from 'jwt-decode';
 import {BehaviorSubject} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
 import {Title} from '@angular/platform-browser';
+import {Router} from '@angular/router';
 interface DecodedToken {
   role?: string;
   avatar?: string;
@@ -15,7 +16,7 @@ export class OAuthWrapperService {
   private loggedInSubject = new BehaviorSubject<boolean>(false);
 
   isLoggedIn$ = this.loggedInSubject.asObservable();
-  constructor(private oauth: OAuthService,private http: HttpClient,private title:Title) {}
+  constructor(private oauth: OAuthService,private http: HttpClient,private title:Title,private router:Router) {}
 
   private initialized = false;
   application_name:any='LMS'
@@ -51,6 +52,9 @@ export class OAuthWrapperService {
       ) {
         this.updateLoginState();
       }
+      if (e.type === 'token_refresh_error') {
+        this.logout()
+      }
     });
   }
   login() {
@@ -82,6 +86,7 @@ export class OAuthWrapperService {
     try {
       return await this.oauth.refreshToken();
     } catch (err) {
+      console.log('HHHHHH')
       console.error("Refresh failed", err);
       throw err;
     }
@@ -94,6 +99,7 @@ export class OAuthWrapperService {
       { withCredentials: true }
     ).subscribe(() => {
       this.oauth.logOut();
+      this.router.navigate(['/']);
     });
   }
 

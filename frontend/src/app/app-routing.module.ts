@@ -17,6 +17,7 @@ import {VerifyConfirmedComponent} from './features/auth/verify-confirmed/verify-
 import {CallbackComponent} from './features/auth/callback/callback.component';
 import {ManageCourseComponent} from './features/course/manage-course/manage-course.component';
 import {ManageComponent} from './features/auth/manage/manage.component';
+import {AdminPanelComponent} from './features/admin-panel/admin-panel.component';
 
 const routes: Routes = [
   {path: '', component: DashboardComponent, canActivate: [AuthGuard]},
@@ -27,6 +28,7 @@ const routes: Routes = [
   {path: 'verify-complete',component: VerifyConfirmedComponent},
   {path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard]},
   {path: 'settings', component: ManageComponent, canActivate: [AuthGuard]},
+  {path: 'admin', component: AdminPanelComponent, canActivate: [AuthGuard]},
   /*{path: 'course/:id/module/:modId', component: ModuleDisplayComponent,canActivate: [AuthGuard]},*/
   /*{path: 'course/:id/assignment/:assignID', component: AssignmentViewComponent,canActivate: [AuthGuard]},*/
 

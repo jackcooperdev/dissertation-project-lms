@@ -2,8 +2,8 @@
 
   <div class="toolbar-left" routerLink="/">
     <span class="logo">{{ app_name }}</span>
-    @if (userRole) {
-      <span class="role-pill">{{ userRole }}</span>
+    @if (userRole && isLoggedIn) {
+    <span class="role-pill">{{ userRole }}</span>
     }
   </div>
 
@@ -14,43 +14,42 @@
   <!-- Right: user / auth -->
   <div class="toolbar-right">
     @if (isLoggedIn) {
-      <button
-        class="avatar-button"
-        [matMenuTriggerFor]="userMenu"
-        aria-label="Account menu"
-      >
-        <!--suppress AngularNgOptimizedImage -->
-        <img [src]="avatarUrl" class="avatar" alt="" />
+    <button class="avatar-button" [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+      <!--suppress AngularNgOptimizedImage -->
+      <img [src]="avatarUrl" class="avatar" alt="" />
+    </button>
+
+    <mat-menu #userMenu="matMenu">
+
+      <div class="menu-section">
+        <button mat-menu-item (click)="setLang('en')">EN</button>
+        <button mat-menu-item (click)="setLang('fr')">FR</button>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <button mat-menu-item routerLink="/settings">
+        {{ 'AUTH.SETTINGS' | translate }}
       </button>
 
-      <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        {{ 'AUTH.LOGOUT' | translate }}
+      </button>
 
-        <div class="menu-section">
-          <button mat-menu-item (click)="setLang('en')">EN</button>
-          <button mat-menu-item (click)="setLang('fr')">FR</button>
-        </div>
-
-        <mat-divider></mat-divider>
-
-        <button mat-menu-item routerLink="/settings">
-          {{ 'AUTH.SETTINGS' | translate }}
-        </button>
-
-        <button mat-menu-item (click)="logout()">
-          {{ 'AUTH.LOGOUT' | translate }}
-        </button>
-
-      </mat-menu>
+    </mat-menu>
     } @else {
-      <div class="auth-buttons">
-        <button mat-button (click)="login()">
-          {{ 'AUTH.LOGIN' | translate }}
-        </button>
+    @if (!router.url.includes('login') && !router.url.includes('register')) {
+    <div class="auth-buttons">
+      <button mat-button (click)="login()">
+        {{ 'AUTH.LOGIN' | translate }}
+      </button>
 
-        <button mat-flat-button color="accent" routerLink="/register">
-          {{ 'AUTH.REGISTER' | translate }}
-        </button>
-      </div>
+      <button mat-flat-button color="accent" routerLink="/register">
+        {{ 'AUTH.REGISTER' | translate }}
+      </button>
+    </div>
+    }
+
     }
   </div>
 

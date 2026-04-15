@@ -58,6 +58,7 @@ import { ManageCourseComponent } from './features/course/manage-course/manage-co
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { ManageComponent } from './features/auth/manage/manage.component';
 import {OAuthWrapperService} from './core/services/oauth.service';
+import { AdminPanelComponent } from './features/admin-panel/admin-panel.component';
 
 export function initAuth(oauth: OAuthWrapperService) {
   return () => oauth.init();
@@ -90,6 +91,7 @@ export function initAuth(oauth: OAuthWrapperService) {
     CallbackComponent,
     ManageCourseComponent,
     ManageComponent,
+    AdminPanelComponent,
 
   ],
   imports: [

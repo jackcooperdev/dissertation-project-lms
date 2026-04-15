@@ -20,7 +20,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   token: string | null = '';
   avatarUrl:any = '';
 
-  constructor( private router: Router, private translate: TranslateService,private oauth:OAuthWrapperService) {
+  constructor( public router: Router, private translate: TranslateService,private oauth:OAuthWrapperService) {
   }
 
   ngOnInit() {
@@ -33,15 +33,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
           const roleKey = this.oauth.userRole
             ? 'ROLES.' + this.oauth.userRole.toUpperCase()
             : 'ROLES.UNKNOWN';
-
           this.translate.get(roleKey).subscribe(res => {
             this.userRole = res;
           });
         }
         this.avatarUrl = this.oauth.userGrav;
       });
-
-
   }
 
     ngOnDestroy(): void {
@@ -56,7 +53,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
 login() {
     this.oauth.login();
 }
-
   logout() {
     this.oauth.logout()
   }
