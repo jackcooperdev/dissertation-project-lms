@@ -1,3 +1,4 @@
+/// <reference types="jasmine" />
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AssignmentListComponent } from './assignment-list.component';
 import { ActivatedRoute } from '@angular/router';
