@@ -6,13 +6,14 @@ import {createServiceProxy} from "./proxy.js";
 import cors from "cors";
 import {loadServices} from "./config/services.js"
 import morgan from 'morgan';
+import {ConfigService} from "./application/config-service.js";
 
-export function createGatewayApp(cfg: {
+export async function createGatewayApp(cfg: {
     jwtAccessSecret: string;
 }) {
     const app = express();
     const services = loadServices();
-
+    const configService = new ConfigService();
     const requireAuth = createAuthMiddleware({
         jwtAccessSecret: cfg.jwtAccessSecret
     });
@@ -24,7 +25,7 @@ export function createGatewayApp(cfg: {
         allowedHeaders: ["Content-Type", "Authorization","x-user-lang"]
     }));
     app.get("/health", (_req, res) => res.status(200).json({ok: true}));
-    app.get("/api/config", (_req, res) => res.status(200).json({name: process.env.APP_NAME}));
+    app.get("/api/config", async (_req, res) => res.status(200).json(await configService.getSystem()));
 // Serve discovery without proxy
     app.get("/.well-known/openid-configuration", (_req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "http://localhost:4200");
@@ -173,5 +174,6 @@ export function createGatewayApp(cfg: {
         })
       );*/
 
+    await configService.checkSystem();
     return app;
 }

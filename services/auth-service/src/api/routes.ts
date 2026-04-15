@@ -28,27 +28,25 @@ export function authRouter(auth: AuthService) {
 
             //return res.status(200).json({ message: 'Logged in' });
         } catch (err: any) {
+            console.error(err);
             return res.status(401).json({message: 'Invalid credentials'});
         }
     });
     // POST /logout
     r.post('/logout', (req, res) => {
-
         req.session.destroy(err => {
-
             if (err) {
                 console.error(err);
                 return res.status(500).json({message: "Logout failed"});
             }
-
-            res.clearCookie('connect.sid'); // default express-session cookie
-
+            res.clearCookie('connect.sid');
             return res.status(200).json({
                 message: "Logged out"
             });
         });
-
     });
+
+
     r.get('/resend', requireAuth, requireServiceRole('unverified'), async (req, res) => {
         const user = (req as any).user;
 
@@ -59,7 +57,7 @@ export function authRouter(auth: AuthService) {
 
     r.put('/account',requireAuth,async (req,res)=>{
         try {
-            let {password,email,new_password} = req.body;
+            const {password,email,new_password} = req.body;
             const user = (req as any).user;
             console.log(user);
             const account = await auth.verifyPassword(user.sub,password);
@@ -133,7 +131,7 @@ export function authRouter(auth: AuthService) {
                     return res.status(500).json({message: "Session error"});
                 }
 
-                let returnBody = {
+                const returnBody = {
                     message: "User created", verified: user.verified
                 }
 
@@ -164,6 +162,70 @@ export function authRouter(auth: AuthService) {
 
         }
 
+    });
+
+
+    // GET /oauth/authorize
+    r.get('/oauth/authorize', async (req, res) => {
+        const {
+            client_id,
+            redirect_uri,
+            code_challenge,
+            code_challenge_method,
+            state,
+            prompt
+        } = req.query as any;
+        try {
+            console.log(req.session)
+            if (!req.session.userId) {
+                if (prompt === "none") {
+
+                    const redirect = new URL(redirect_uri);
+
+                    redirect.search = new URLSearchParams({
+                        error: "login_required",
+                        state: state ?? ""
+                    }).toString();
+
+                    return res.redirect(redirect.toString());
+                }
+
+                const redirectBack = encodeURIComponent(req.originalUrl);
+                if (client_id !== 'apidog') {
+                    return res.redirect(`http://localhost:4200/login?redirect=${redirectBack}`);
+                } else {
+                    return res.status(200).json({redirect:req.originalUrl});
+                }
+
+            }
+
+            const code = await auth.createAuthorizationCode({
+                client_id,
+                redirect_uri,
+                code_challenge,
+                code_challenge_method,
+                user_id: req.session.userId
+            });
+
+            const redirect = `${redirect_uri}?code=${code}${state ? `&state=${state}` : ''}`;
+            return res.redirect(redirect);
+
+        } catch (err) {
+            console.error(err);
+            return res.status(400).json({ error: 'authorization_failed' });
+        }
+    });
+    // POST /oauth/token
+    r.post('/oauth/token', async (req, res) => {
+        try {
+            console.log(req.body);
+            const result = await auth.oauthToken(req.body.grant_type, req.body, req);
+            console.log(result);
+            return res.json(result);
+        } catch (err:any) {
+            console.log(err)
+            return res.status(400).json({ error: err.message });
+        }
     });
 
 

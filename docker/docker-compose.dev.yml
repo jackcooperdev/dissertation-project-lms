@@ -16,7 +16,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   assignment:
     build:
@@ -35,7 +35,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/assignment
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   content:
     build:
@@ -54,7 +54,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/content
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   course:
     build:
@@ -73,7 +73,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/course
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   translate:
     build:
@@ -92,7 +92,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/translate
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   submission:
     build:
@@ -111,7 +111,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/submission
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   user:
     build:
@@ -130,7 +130,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   notify:
     build:
@@ -149,7 +149,7 @@ services:
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
       - ../.env
-    command: sh -c "pnpm install && pnpm run dev"
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   gateway:
     build:
@@ -165,9 +165,14 @@ services:
     environment:
       - NODE_ENV=development
       - CI=true
-    command: sh -c "pnpm install && pnpm run dev"
+      - MONGODB_URI=mongodb://mongo:27017/system
+    env_file:
+      - ../.env
+    command: sh -c "pnpm install --no-frozen-lockfile && pnpm run dev"
 
   frontend:
+    profiles:
+      - donotstart
     image: node:20
     working_dir: /app
     ports:
@@ -177,7 +182,7 @@ services:
       - frontend_node_modules:/app/node_modules
     environment:
       - NODE_ENV=development
-    command: sh -c "npm install -g @angular/cli && npm install && ng serve --host 0.0.0.0 --poll 2000"
+    command: sh -c "npm install -g @angular/cli && npm install --legacy-peer-deps && ng serve --host 0.0.0.0 --poll 2000"
 
 volumes:
   auth_node_modules:

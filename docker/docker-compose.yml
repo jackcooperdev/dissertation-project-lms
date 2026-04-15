@@ -15,6 +15,8 @@ services:
         SERVICE_PATH: services/auth-service
     ports:
       - "3000:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
@@ -28,6 +30,8 @@ services:
         SERVICE_PATH: services/assignment-service
     ports:
       - "3001:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/assignment
     env_file:
@@ -41,6 +45,8 @@ services:
         SERVICE_PATH: services/content-service
     ports:
       - "3002:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/content
     env_file:
@@ -54,6 +60,8 @@ services:
         SERVICE_PATH: services/course-service
     ports:
       - "3003:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/course
     env_file:
@@ -67,6 +75,8 @@ services:
         SERVICE_PATH: services/localization-service
     ports:
       - "3004:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/translate
     env_file:
@@ -80,6 +90,8 @@ services:
         SERVICE_PATH: services/submission-service
     ports:
       - "3005:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/submission
     env_file:
@@ -93,10 +105,13 @@ services:
         SERVICE_PATH: services/user-service
     ports:
       - "3006:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:
       - ../.env
+
   notify:
     build:
       context: ../
@@ -105,6 +120,8 @@ services:
         SERVICE_PATH: services/notification-service
     ports:
       - "3007:3000"
+    depends_on:
+      - mongo
     environment:
       - MONGODB_URI=mongodb://mongo:27017/auth
     env_file:

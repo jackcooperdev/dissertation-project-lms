@@ -15,7 +15,7 @@ export async function registerUser(
   }
 
   // Check if Email is in allowed domains.
-  let allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
+  const allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
 
   const regex = /^([A-Za-z0-9._%+-]+)(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
 
@@ -36,7 +36,7 @@ export async function registerUser(
   const passwordHash = await bcrypt.hash(password, 10);
   const { token, tokenHash, expiresAt } = generateVerificationToken();
 
-  let newUser = new UserModel({
+  const newUser = new UserModel({
     name,
     email,
     passwordHash,

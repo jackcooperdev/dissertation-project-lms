@@ -196,13 +196,13 @@ export class AuthService {
 
     async resendVerificationEmail(userId:any, emailSender:EmailSender) {
         console.log('CALL')
-        let foundUser = await UserModel.findOne({_id:userId});
+        const foundUser = await UserModel.findOne({_id:userId});
         if (!foundUser) {
             console.log("INVALID_USER");
             return false;
         }
 
-        let email = foundUser.email;
+        const email = foundUser.email;
 
         const {token ,tokenHash, expiresAt}  = generateVerificationToken();
 
@@ -233,7 +233,7 @@ export class AuthService {
         }
 
         // Check if Email is in allowed domains.
-        let allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
+        const allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
 
         const regex = /^([A-Za-z0-9._%+-]+)(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
 
@@ -265,7 +265,7 @@ export class AuthService {
         if (!user) {
             throw new Error("INVALID_USER");
         }
-        let passCompare = await bcrypt.compare(password,user.passwordHash);
+        const passCompare = await bcrypt.compare(password,user.passwordHash);
         console.log("passCompare:", passCompare);
 
         if (!passCompare) {
@@ -298,10 +298,10 @@ export class AuthService {
         user.verified = true;
         user.verifyTokenHash = null;
         user.verifyTokenExpiresAt = null;
-        let userRoles = [];
+        const userRoles = [];
         // Determine Role
 
-        let admin_accounts = process.env.ADMIN_ACCOUNTS!.split(",");
+        const admin_accounts = process.env.ADMIN_ACCOUNTS!.split(",");
 
         // Check if is admin
         if (admin_accounts.includes(user.email)) {

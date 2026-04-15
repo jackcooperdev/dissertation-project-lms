@@ -1,15 +1,18 @@
-import dotenv from "dotenv";
 import { createGatewayApp } from "./app.js";
-
-dotenv.config();
-
-const port = Number(process.env.PORT ?? 8080);
+import mongoose from "mongoose";
 const jwtAccessSecret = process.env.JWT_ACCESS_SECRET!;
 
-const app = createGatewayApp({
-  jwtAccessSecret
-});
+async function main() {
+  const port = Number(process.env.PORT || 8080);
+  const mongoURI = process.env.MONGODB_URI!;
 
-app.listen(port, () => {
-  console.log(`[gateway] listening  on ${port}`);
-});
+  await mongoose.connect(mongoURI)
+
+  const app = await createGatewayApp({
+    jwtAccessSecret
+  });
+
+  app.listen(port, () => console.log(`[gateway] listening on ${port}`));
+}
+
+main().catch(console.error);

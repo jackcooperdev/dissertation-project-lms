@@ -8,6 +8,7 @@ async function main() {
   const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET!;
   await mongoose.connect(mongoUri);
   const app = createApp({ jwtAccessSecret, jwtRefreshSecret });
+ 
   app.listen(port, () =>
     console.log(`[auth-service] listening on ${port}`)
   );
