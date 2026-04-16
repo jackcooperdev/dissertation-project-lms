@@ -41,7 +41,7 @@
     <div class="domain-add-row">
       <mat-form-field appearance="outline">
         <mat-label>{{ 'ADMIN.NEW_DOMAIN' | translate }}</mat-label>
-        <input matInput [formControl]="newDomain" placeholder="example.com">
+        <input matInput [formControl]="newDomain" placeholder="@example.com">
         @if (newDomain.hasError('pattern')) {
           <mat-error>{{ 'ADMIN.INVALID_DOMAIN' | translate }}</mat-error>
         }

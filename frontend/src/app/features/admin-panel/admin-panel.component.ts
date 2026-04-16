@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, Validators} from '@angular/forms';
 import {TranslateService} from '@ngx-translate/core';
+import {WorkService} from '../../core/services/work.service';
 interface AdminUser {
   _id: string;
   name: string;
@@ -14,27 +15,25 @@ interface AdminUser {
 })
 
 
-export class AdminPanelComponent {
-  constructor(public translate: TranslateService) {
+export class AdminPanelComponent implements OnInit {
+  constructor(public translate: TranslateService, private workService: WorkService) {
   }
+  allowedDomains: string[] = [
+  ];
   lmsName = new FormControl('My LMS', {
     nonNullable: true,
     validators: [Validators.required]
   });
 
-  forceEmailVerification = new FormControl(true, {nonNullable: true});
+  forceEmailVerification = new FormControl(false, {nonNullable: true});
 
   newDomain = new FormControl('', {
     nonNullable: true,
     validators: [
-      Validators.pattern(/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)
+      Validators.pattern(/^@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)
     ]
   });
 
-  allowedDomains: string[] = [
-    'qub.ac.uk',
-    'example.com'
-  ];
 
   instructors: AdminUser[] = [
     {_id: '1', name: 'Jane Smith', email: 'jane@example.com'},
@@ -46,19 +45,63 @@ export class AdminPanelComponent {
     {_id: '4', name: 'Tom Wilson', email: 'tom@example.com'}
   ];
 
+  ngOnInit() {
+
+    this.workService.getPrivConfig().subscribe({
+      next: (data) => {
+        this.allowedDomains = data.allowed_domains;
+        this.lmsName.setValue(data.name);
+        this.forceEmailVerification.setValue(data.require_verification);
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
+  }
+
+
+
   saveSystemSettings(): void {
     const payload = {
       lmsName: this.lmsName.value,
       forceEmailVerification: this.forceEmailVerification.value
     };
+    this.workService.updateConfig('toggle_verification',{data:payload.forceEmailVerification}).subscribe({
+      next: () => {
+        console.log('saved')
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
+    this.workService.updateConfig('change_name',{data:payload.lmsName}).subscribe({
+      next: () => {
+        console.log('saved')
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
+
   }
   addDomain(): void {
     const domain = this.newDomain.value.trim().toLowerCase();
+    if (this.newDomain.value[0] === '@') {
 
+    }
     if (!domain || this.newDomain.invalid) return;
     if (this.allowedDomains.includes(domain)) return;
 
     this.allowedDomains = [...this.allowedDomains, domain];
+
+    this.workService.updateConfig('add_domain',{data:this.newDomain.value}).subscribe({
+      next: () => {
+        console.log('saved')
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
     this.newDomain.setValue('');
   }
 
@@ -70,6 +113,14 @@ export class AdminPanelComponent {
     if (!confirmed) return;
 
     this.allowedDomains = this.allowedDomains.filter(d => d !== domain);
+    this.workService.updateConfig('remove_domain',{data:domain}).subscribe({
+      next: () => {
+        console.log('saved')
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
   }
 
   demoteToStudent(user: AdminUser): void {

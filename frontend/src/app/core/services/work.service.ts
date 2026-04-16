@@ -53,6 +53,15 @@ export class WorkService {
     return this.assignUpdated.asObservable();
   }
 
+  updateConfig(type:string,data:object) {
+    console.log('CALL')
+    return this.http.put<{ ok: boolean }>(
+      `http://localhost:8080/api/config?type=${type}`,data
+    ).pipe(
+      map((res: { ok: boolean; }) => res.ok)
+    );
+  }
+
   getAssignment(courseId: string, assignmentId: string) {
     return this.http.get<{ assignment: any }>(
       `http://localhost:8080/api/assignment?assignmentId=${assignmentId}`
@@ -66,6 +75,14 @@ export class WorkService {
       `http://localhost:8080/api/content/${fileID}`
     ).pipe(
       map((res: { url: any; }) => res.url)
+    );
+  }
+
+  getPrivConfig() {
+    return this.http.get<{ data: any }>(
+      `http://localhost:8080/api/config/private`
+    ).pipe(
+      map((res: { data: any; }) => res.data)
     );
   }
 
