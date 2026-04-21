@@ -26,7 +26,7 @@ export function createApp() {
     app.use(morgan('dev'))
 
     app.use("/", courseRouter(courseService));
-    app.use("/module",moduleRouter(moduleService));
+    app.use("/module",moduleRouter(moduleService,courseService));
 
     app.get("/health", (_req, res) => res.json({ok: true}));
 

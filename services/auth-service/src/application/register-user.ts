@@ -7,15 +7,16 @@ export async function registerUser(
     name:string,
   email: string,
   password: string,
-  emailSender: EmailSender
+  emailSender: EmailSender,
+    systemConfig:any
 ) {
   const existing = await UserModel.findOne({ email });
   if (existing) {
     throw new Error("USER_EXISTS");
   }
-
+console.log(systemConfig)
   // Check if Email is in allowed domains.
-  const allowed_emails = process.env.ALLOWED_DOMAINS!.split(",");
+  const allowed_emails = systemConfig?.allowed_domains
 
   const regex = /^([A-Za-z0-9._%+-]+)(@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
 
@@ -36,22 +37,49 @@ export async function registerUser(
   const passwordHash = await bcrypt.hash(password, 10);
   const { token, tokenHash, expiresAt } = generateVerificationToken();
 
+  let verified = false;
+  if (!systemConfig.require_verification) {
+    verified = true;
+  }
+
   const newUser = new UserModel({
     name,
     email,
     passwordHash,
-    verified: false,
+    verified,
     roles: ["unverified"],
     verifyTokenHash: tokenHash,
     verifyTokenExpiresAt: expiresAt
   })
 
-  await newUser.save();
+
 
   // Only plaintext ever leaves the system via email
-  emailSender.sendVerificationEmail(email, token).then(r => {
-    console.log('Sent verification email '+r);
-  });
+  if (!verified) {
+    emailSender.sendVerificationEmail(email, token).then(r => {
+      console.log('Sent verification email '+r);
+    });
+  } else {
+    const userRoles = [];
+    // Determine Role
+    const admin_accounts = systemConfig.admin_accounts;
 
-  return { verifyToken: token, expiresAt,user:newUser };
+    // Check if is admin
+    if (admin_accounts.includes(newUser.email)) {
+      userRoles.push('admin')
+      userRoles.push('instructor')
+    }
+
+    // TODO Impment Auto Teacher Sysyten
+
+    // If still blank make student
+    if (userRoles.length == 0) {
+      userRoles.push('student')
+    }
+
+    newUser.roles = userRoles;
+  }
+  await newUser.save();
+
+  return { verifyToken: token, expiresAt,user:newUser,verified };
 }

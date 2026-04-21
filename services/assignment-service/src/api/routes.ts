@@ -94,7 +94,7 @@ export function assignmentRouter(assignment: AssignmentService) {
 
         if (req.query.courseId) {
             let allAssignments = await assignment.getAssignments(req.query.courseId.toString(),role);
-            console.log(req.query.courseId)
+            console.log(req.query.courseId.toString())
             console.log(allAssignments);
             if (role === 'student') {
                 for (let ind_assignment of allAssignments) {
@@ -193,7 +193,7 @@ export function assignmentRouter(assignment: AssignmentService) {
             const r = await callCourseService(process.env.SVC_COURSE_URL!, `?course=${course}`, user, {method: 'GET'});
 
             if (!r.ok) {
-                return res.sendStatus(400);
+                return res.sendStatus(402);
             }
 
             let data = await r.json()

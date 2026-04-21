@@ -9,6 +9,7 @@ import {Router} from '@angular/router';
 interface DecodedToken {
   role?: string;
   avatar?: string;
+  sub?:string;
 }
 
 @Injectable({ providedIn: "root" })
@@ -132,7 +133,6 @@ export class OAuthWrapperService {
 
   get userRole(): string | null {
     const role = this.decoded?.role;
-
     if (role === "admin") return "instructor";
 
     return role ?? null;
@@ -147,6 +147,10 @@ get decoded(): DecodedToken | null {
 
   get userGrav(): string | null {
     return this.decoded?.avatar ?? null;
+  }
+
+  get userId(): string | null {
+    return this.decoded?.sub ?? null;
   }
 
   get app_name(): string {

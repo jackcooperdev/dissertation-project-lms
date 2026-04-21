@@ -11,10 +11,10 @@ interface User {
 }
 
 interface NotificationSettings {
-  studentSubmission: boolean
-  newModule: boolean
-  newAssignment: boolean
-  submissionMarked: boolean
+  submissions_marked: boolean
+  modules: boolean
+  assignments: boolean
+  submissions: boolean
 }
 
 @Component({
@@ -33,14 +33,16 @@ export class ManageCourseComponent implements OnInit {
   ]
 
   notifications: NotificationSettings = {
-    studentSubmission: true,
-    newModule: true,
-    newAssignment: true,
-    submissionMarked: true
+    submissions: false,
+    submissions_marked: false,
+    assignments: false,
+    modules: false
   }
 
   courseIdent:any;
   userRole:any;
+  isInstructor: boolean = false;
+  isAdmin: boolean = false;
   courseId:any;
 
   constructor(private auth: OAuthWrapperService,private courseService:CourseService, private translate: TranslateService,private router: Router,private route: ActivatedRoute) {
@@ -54,11 +56,15 @@ export class ManageCourseComponent implements OnInit {
     });
     console.log(this.courseIdent);
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
-
+    this.isInstructor = this.courseService.grabCoursePerms()[this.courseId].isInstructor;
+    this.isAdmin = this.courseService.grabCoursePerms()[this.courseId].isAdmin;
     this.courseService.getCourseData(this.courseId).subscribe(data => {
       this.students = data.students;
       this.instructors = data.instructors;
-      console.log(data);
+      console.log(this.notifications)
+      console.log(data.notifs)
+      this.notifications = data.notifs;
+      console.log(this.notifications);
     })
 
   }
@@ -95,7 +101,7 @@ export class ManageCourseComponent implements OnInit {
     console.log('Updated notifications', this.notifications)
 
     // backend call here
-    // this.courseService.updateNotifications(courseId, this.notifications)
+    this.courseService.updateNotifications(this.courseId, this.notifications).subscribe()
   }
 
   /* ---------------- COURSE ---------------- */

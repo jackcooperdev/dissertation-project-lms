@@ -19,7 +19,7 @@ export class QuizListComponent implements OnInit {
   activeAssignments: any[] = [];
   pastAssignments: any[] = [];
   userRole:any = "student"
-
+  isInstructor: boolean = false;
   private asSub: Subscription;
   courseIdent: any = "";
   courseId: any;
@@ -35,7 +35,7 @@ export class QuizListComponent implements OnInit {
       //this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
-
+    this.isInstructor = this.courseService.grabCoursePerms()[this.courseId].isInstructor;
     this.assignService.getAssignmentList(this.courseId);
     this.asSub = this.assignService.getAssignUpdateListener().subscribe(assignment => {
       this.assignments = assignment.quizzes;

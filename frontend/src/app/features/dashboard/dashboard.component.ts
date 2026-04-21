@@ -18,6 +18,8 @@ export class DashboardComponent implements OnInit {
   joinCourseText = 'COURSE.JOIN'
   courses:any[] = [];
   userRole:string | null = "student";
+  coursePerms:any;
+  userId:string | null = null;
   // @ts-ignore
   private courseSub: Subscription;
 
@@ -27,14 +29,20 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit() {
     this.userRole = this.auth.userRole;
+    this.userId = this.auth.userId;
     //this.userRole = 'CHANGE_ME'
      // @ts-ignore
     if (this.userRole !== 'student') {
       this.joinCourseText = "COURSE.JOIN_TEACHER"
     }
     this.courseSub = this.courseService.getCourseUpdateListener().subscribe((courseData: { courses: any[] }) => {
+
       this.courses = courseData.courses;
+
     });
+    this.coursePerms = this.courseService.grabCoursePerms()
+    console.log(this.coursePerms);
+
     this.courseService.getCourses();
 
   }

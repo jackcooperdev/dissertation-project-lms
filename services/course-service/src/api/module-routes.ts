@@ -2,8 +2,9 @@ import {ModuleService} from "../application/module-service.js";
 import {Router} from "express";
 import {requireServiceRole} from "../security/require-role.js";
 import {createInternalClient} from "../infrastructure/internal-client.js";
+import {CourseService} from "../application/course-service.js";
 
-export function moduleRouter(module: ModuleService) {
+export function moduleRouter(module: ModuleService, course:CourseService) {
     const r = Router();
 
     const callContentService = createInternalClient({
@@ -20,8 +21,11 @@ export function moduleRouter(module: ModuleService) {
         let courseId = req.params.course;
         let specPage = req.query.specPage;
         const user = (req as any).user;
+        let courseData:{ courses: any[] } = await course.getCourses('spec',user.sub,courseId);
+        console.log(courseData);
+        console.log(user)
         let out = await module.getModules(courseId, specPage);
-
+        console.log(out);
         if (specPage) {
             // @ts-ignore
             const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
@@ -32,10 +36,6 @@ export function moduleRouter(module: ModuleService) {
             let data = await r.json();
             // @ts-ignore
             out.found.files = data.files;
-            // @ts-ignore
-             console.log(out.found.pageContent)
-            // Translate
-            console.log(req.headers)
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
                 console.log('NOT ENGLISH')
                 const t = await callTranslateService(process.env.SVC_TRANSLATE_URL!, `/`, user, {method: 'POST',body:JSON.stringify({
@@ -51,14 +51,11 @@ export function moduleRouter(module: ModuleService) {
                 //@ts-ignore
                 out.found.pageContent = tData.text;
             }
-
-
+            return res.status(200).json({found:out.found,isOwner:courseData.courses[0].isOwner,isInstructor:courseData.courses[0].isInstructor})
+        } else {
+            return res.status(200).json({...out,isOwner:courseData.courses[0].isOwner,isInstructor:courseData.courses[0].isInstructor})
         }
 
-
-
-
-        return res.status(200).json(out)
 
     })
 

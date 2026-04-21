@@ -167,7 +167,10 @@ export class AssignmentService {
             throw new Error('INVALID_DATES')
         }
 
-
+        let locked = false
+        if (type !== 'quiz') {
+            locked = true
+        }
         const newAssignment = new AssignmentModel({
             _id: new mongoose.Types.ObjectId(),
             title,
@@ -177,7 +180,7 @@ export class AssignmentService {
             description: desc,
             dueDate,
             maxMarks,
-            locked:false,
+            locked,
             content,
             createdBy: userId,
             submissionMetaData: subMeta,

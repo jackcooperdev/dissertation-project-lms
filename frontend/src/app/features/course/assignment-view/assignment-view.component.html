@@ -29,7 +29,7 @@
     }
 
     <!-- INSTRUCTOR EDITOR -->
-    @if (userRole === 'instructor' && userLang === 'en') {
+    @if (isInstructor && userLang === 'en') {
       <div class="section-card">
         <div class="section-header">{{ 'ASSIGNMENT.EDIT' | translate }}</div>
 
@@ -58,7 +58,7 @@
     }
 
     <!-- STUDENT SUBMISSIONS -->
-    @if (userRole === 'instructor') {
+    @if (isInstructor) {
       <div class="section-card">
         <div class="section-header">
           {{ 'SUBMISSIONS.STUDENT' | translate }}
@@ -83,7 +83,7 @@
                         class="status"
                         [class.submitted]="row.submitted"
                         [class.not-submitted]="!row.submitted">
-                        {{ row.submitted ? 'GENERIC.YES' : 'GENERIC.NO' | translate}}
+                 {{ (row.submitted ? 'GENERIC.YES' : 'GENERIC.NO') | translate }}
                       </span>
                     }
 

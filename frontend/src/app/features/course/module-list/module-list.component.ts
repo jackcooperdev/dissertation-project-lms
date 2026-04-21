@@ -22,6 +22,8 @@ export class ModuleListComponent implements OnInit {
   courseId: any;
   userRole: string | null = "student";
   courses: any[] = [];
+  coursePerms:any
+  isInstructor: boolean = false;
   // @ts-ignore
 
   constructor(private http: HttpClient,private auth:OAuthWrapperService, private router: Router, private moduleService: ModuleService, public route: ActivatedRoute, private courseService: CourseService, private dialog: MatDialog ) {
@@ -39,11 +41,15 @@ export class ModuleListComponent implements OnInit {
 
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+    this.coursePerms = this.courseService.grabCoursePerms()
     console.log(this.courseId);
+
     this.moduleService.getModules(this.courseId);
     this.modSub = this.moduleService.getModulesUpdateListener().subscribe(module => {
       this.module = module.mods;
       this.userRole = this.auth.userRole;
+      this.isInstructor = this.courseService.grabCoursePerms()[this.courseId].isInstructor;
+      console.log(this.userRole)
       //this.userRole = 'CHANGE_ME'
     })
   }

@@ -17,10 +17,8 @@ export function createAuthMiddleware(cfg: {
     res: Response,
     next: NextFunction
   ) {
-    console.log('starting auth middleware');
     const auth = req.headers.authorization || "";
     if (!auth.startsWith("Bearer ")) {
-      console.log('Missing Bearer token');
       return res.status(401).json({ message: "Missing bearer token" });
     }
 
@@ -45,7 +43,6 @@ export function createAuthMiddleware(cfg: {
       };
 
       (req as any).user = claims;
-      console.log('pass')
       next();
     } catch (e) {
       console.log(auth)

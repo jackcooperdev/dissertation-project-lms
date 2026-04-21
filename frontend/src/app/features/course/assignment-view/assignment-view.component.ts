@@ -29,6 +29,7 @@ export interface AssignmentSubmission {
   grade?: number | null;
   files: SubmissionFile[];
   studentId: string;
+
   // UI state
   _editingGrade?: boolean;
   _draftGrade?: number | null;
@@ -52,6 +53,7 @@ export class AssignmentViewComponent implements OnInit {
   markdownContent = ``;
   assignmentData: any = {};
   submissionData: any = null;
+  isInstructor: boolean = false;
   fileList: any[] = [];
   markdownPreview = '';
   courseId: any = "";
@@ -107,6 +109,7 @@ export class AssignmentViewComponent implements OnInit {
       //this.userRole = 'CHANGE_ME'
     });
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
+    this.isInstructor = this.courseService.grabCoursePerms()[this.courseId].isInstructor;
     console.log(this.courseId)
     this.workService.getAssignment(this.courseId, this.assignmentId).subscribe(data => {
       this.assignmentData = data;

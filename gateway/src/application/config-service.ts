@@ -6,7 +6,6 @@ export class ConfigService {
     async checkSystem() {
         console.log('Checking System...');
         let systemConfigExists = await InfoModel.findOne({});
-
         if (!systemConfigExists) {
             console.log('No system config found, creating default config...');
             let {ADMIN_ACCOUNTS,APP_NAME,REQUIRE_VERIFICATION,ALLOWED_DOMAINS } = process.env;
@@ -32,10 +31,27 @@ export class ConfigService {
         }
         let systemConfigExists = await InfoModel.findOne({}).select(select);
         if (!systemConfigExists) {
-             // @ts-ignore
+            // @ts-ignore
             systemConfigExists = await this.checkSystem();
         }
 
         return systemConfigExists;
     }
+
+    async changeVerificationState(state:boolean) {
+        await InfoModel.updateOne({}, {require_verification: state});
+    }
+
+    async addDomain(domain: string) {
+        await InfoModel.updateOne({}, {$addToSet: {allowed_domains: domain}});
+    }
+
+    async removeDomain(domain: string) {
+        await InfoModel.updateOne({}, {$pull: {allowed_domains: domain}});
+    }
+
+    async changeName(name:string) {
+        await InfoModel.updateOne({}, {$set: {name:name}});
+    }
+
 }

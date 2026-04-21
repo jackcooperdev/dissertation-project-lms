@@ -110,14 +110,13 @@ export function authRouter(auth: AuthService) {
     });
     r.post("/register", async (req, res) => {
         const {name, email, password} = req.body ?? {};
-
         if (!email || !password || !name) {
             return res.status(400).json({message: "Invalid request"});
         }
 
         try {
 
-            const result = await registerUser(name, email, password, emailSender);
+            const result = await registerUser(name, email, password, emailSender,JSON.parse(atob(<string>req.headers['x-system-config'])));
 
             const user = result.user;
 

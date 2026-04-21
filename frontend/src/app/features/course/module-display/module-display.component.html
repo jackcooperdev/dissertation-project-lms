@@ -5,7 +5,7 @@
   }
 
   <!-- EDITOR -->
-  @if (userRole !== 'student') {
+  @if (isInstructor) {
     @if (userLang === 'en') {
       <div class="section-card editor-card">
         <div class="section-header"> {{ 'MODULE.EDITOR' | translate }}</div>
@@ -34,7 +34,7 @@
   }
 
   <!-- FILE UPLOAD -->
-  @if (userRole !== 'student') {
+  @if (isInstructor) {
     <div class="section-card">
 
       <div class="section-header"> {{ 'MODULE.FILES' | translate }}</div>
@@ -119,7 +119,7 @@
 
   <!-- STUDENT VIEW -->
   <div class="section-card">
-    @if (userRole === 'instructor') {
+    @if (isInstructor) {
       <div class="section-header">
         {{ 'GENERIC.STUDENT' | translate }} {{ 'GENERIC.VIEW' | translate }}
       </div>

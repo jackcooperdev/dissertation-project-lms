@@ -10,10 +10,10 @@ import {catchError, tap} from 'rxjs/operators';
 
 export class ModuleService {
   private module: any = {};
-  private modulesUpdated = new Subject<{ mod: any }>()
+  private modulesUpdated = new Subject<{ mod: any,isInstructor:boolean, isOwner:boolean }>()
 
   private modules: any[] = [];
-  private moduleListUpdated = new Subject<{ mods: any[] }>()
+  private moduleListUpdated = new Subject<{ mods: any[],isInstructor:boolean, isOwner:boolean }>()
 
   private api = 'http://localhost:8080/api/courses';
 
@@ -34,18 +34,19 @@ export class ModuleService {
     }*/
 
   getModule(course: string, moduleID: string) {
-    this.http.get<{ found: any }>(`http://localhost:8080/api/courses/module/${course}?specPage=${moduleID}`)
+    this.http.get<{ found: any,isOwner:boolean,isInstructor:boolean }>(`http://localhost:8080/api/courses/module/${course}?specPage=${moduleID}`)
       .subscribe(moduleFound => {
         this.module = moduleFound.found;
-        this.modulesUpdated.next({mod: this.module});
+        console.log(moduleFound);
+        this.modulesUpdated.next({mod: this.module,isOwner:moduleFound.isOwner,isInstructor:moduleFound.isInstructor});
       })
   }
 
   getModules(course: string) {
-    this.http.get<{ cats: any[] }>(`http://localhost:8080/api/courses/module/${course}`)
+    this.http.get<{ cats: any[],isInstructor:boolean, isOwner:boolean }>(`http://localhost:8080/api/courses/module/${course}`)
       .subscribe(moduleFound => {
         this.modules = [...moduleFound.cats];
-        this.moduleListUpdated.next({mods: [...this.modules]});
+        this.moduleListUpdated.next({mods: [...this.modules],isInstructor:moduleFound.isInstructor, isOwner:moduleFound.isOwner});
       })
   }
 

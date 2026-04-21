@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, {Types} from "mongoose";
 import {CourseModel} from "../infrastructure/models/Course.js";
 import {ModuleModel} from "../infrastructure/models/Module.js";
 
@@ -102,7 +102,39 @@ export class CourseService {
         }
 
         const courses = await CourseModel.find(courseGetTypes[type]).lean();
-        return {courses}
+        let tempData = [];
+        for (let course of courses) {
+            let obj:any = {
+                ...course
+            }
+            // @ts-ignore
+            obj['isOwner'] = course.owner.toString() === userId;
+            // @ts-ignore
+            obj['isInstructor'] = !!obj.instructors.find((item: any) => item.instructor.toString() === userId);
+            if (!obj.isOwner || !obj.isInstructor) {
+                //delete obj.students;
+                delete obj.instructors;
+            }
+
+            tempData.push(obj);
+        }
+        return {courses : tempData}
+    }
+    async updateUserNotifications(courseId:string, userId:any, userRole:any, newNotifs:any) {
+        let original = userRole
+        userRole += 's'
+        const updatePath = `${userRole}.$.notifications`;
+        console.log(newNotifs);
+        console.log(updatePath)
+        return CourseModel.updateOne(
+            {
+                _id: new Types.ObjectId(courseId),
+                [`${userRole}.${original}`]: new Types.ObjectId(userId)
+            },
+            {
+                $set: {[updatePath]: newNotifs}
+            }
+        );
     }
 
     async editCourse(courseID: any, title: string, description: string, courseCode: any, userID: any) {
@@ -168,7 +200,7 @@ export class CourseService {
                 console.log('NO_COURSE');
                 throw new Error('NO_PERMISSION');
             }
-            if (role === 'admin' || role === 'instructor') {
+            if (role === 'admin') {
                 if (!course.instructors.includes(userID)) {
                     console.log('heere')
                     course.instructors.push({

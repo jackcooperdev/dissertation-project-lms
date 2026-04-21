@@ -39,7 +39,7 @@ export function createApp(cfg: {
   app.use(morgan('dev'))
   app.use("/", authRouter(authService));
 
-  app.get("/health", (_req, res) => res.json({ ok: true }));
+  app.get("/health", (_req, res) => res.json({ ok: true,headers:_req.headers }));
 
   return app;
 }

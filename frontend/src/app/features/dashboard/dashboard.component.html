@@ -40,9 +40,14 @@
               </mat-card-subtitle>
             </div>
 
-            @if (userRole !== 'student') {
+            @if (course.isInstructor) {
               <span class="role-badge">
                 {{ 'ROLES.INSTRUCTOR' | translate }}
+              </span>
+            }
+            @if (course.isOwner) {
+              <span class="role-badge">
+                {{ 'ROLES.OWNER' | translate }}
               </span>
             }
 

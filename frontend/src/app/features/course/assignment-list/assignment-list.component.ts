@@ -19,7 +19,7 @@ export class AssignmentListComponent implements OnInit {
   activeAssignments: any[] = [];
   pastAssignments: any[] = [];
   userRole:any = "student"
-
+  isInstructor: boolean = false;
   private asSub: Subscription;
   courseIdent: any = "";
   courseId: any;
@@ -38,6 +38,7 @@ export class AssignmentListComponent implements OnInit {
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
 
     this.assignService.getAssignmentList(this.courseId);
+    this.isInstructor = this.courseService.grabCoursePerms()[this.courseId].isInstructor;
     this.asSub = this.assignService.getAssignUpdateListener().subscribe(assignment => {
       this.assignments = assignment.assignments;
       this.pastAssignments = []

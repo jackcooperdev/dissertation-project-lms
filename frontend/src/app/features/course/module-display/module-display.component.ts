@@ -51,8 +51,11 @@ export class ModuleDisplayComponent implements OnInit {
   modID: any = "";
   realModId: any = "";
   modInformation: any = {}
+  isInstructor: boolean = false;
+  isOwner: boolean = false;
   moduleFiles: any[] = [];
   courses: any[] = [];
+  userRoles:any;
   // @ts-ignore
   private modSub: Subscription;
   constructor(private http: HttpClient, private router: Router, private moduleService: ModuleService, private route: ActivatedRoute, private courseService: CourseService, private workService: WorkService,private authService:OAuthWrapperService) {
@@ -71,6 +74,7 @@ export class ModuleDisplayComponent implements OnInit {
       });
     }
     this.courseId = this.courseService.exchangeIdent(this.courseId);
+    this.userRoles = this.courseService.grabCoursePerms();
     if (this.modID === null) {
       // Default to main page (fallback)
       this.modID = "main"
@@ -79,8 +83,12 @@ export class ModuleDisplayComponent implements OnInit {
     }
     this.moduleService.getModule(this.courseId, this.modID);
 
+
     if (this.modID !== null) {
       this.modSub = this.moduleService.getModuleUpdateListener().subscribe(module => {
+        console.log(module);
+        this.isInstructor = this.userRoles[this.courseId].isInstructor;
+        this.isOwner = this.userRoles[this.courseId].isOwner;
         if (module.mod) {
           console.log(module.mod);
           this.realModId = module.mod._id;

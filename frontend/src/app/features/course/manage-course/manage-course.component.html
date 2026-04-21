@@ -3,7 +3,7 @@
   <h1 class="title">{{ 'MANAGE.COURSE' | translate }}</h1>
 
   <!-- STUDENTS -->
-  @if (userRole === 'instructor') {
+  @if (isInstructor) {
     <mat-card appearance="outlined" class="section-card">
       <h2 class="section-title">{{ 'GENERIC.STUDENTS' | translate }}</h2>
 
@@ -47,9 +47,9 @@
 
     <div class="notification-grid">
 
-      @if (userRole !== 'student') {
+      @if (isInstructor) {
         <mat-slide-toggle
-          [(ngModel)]="notifications.studentSubmission"
+          [(ngModel)]="notifications.submissions"
           (change)="updateNotifications()">
           <span class="toggle-label">
             {{ 'MANAGE.STUDENT_SUBS' | translate }}
@@ -58,7 +58,7 @@
       }
 
       <mat-slide-toggle
-        [(ngModel)]="notifications.newAssignment"
+        [(ngModel)]="notifications.assignments"
         (change)="updateNotifications()">
         <span class="toggle-label">
           {{ 'MANAGE.ASSIGNMENT_SUB' | translate }}
@@ -66,7 +66,7 @@
       </mat-slide-toggle>
 
       <mat-slide-toggle
-        [(ngModel)]="notifications.submissionMarked"
+        [(ngModel)]="notifications.submissions_marked"
         (change)="updateNotifications()">
         <span class="toggle-label">
           {{ 'MANAGE.SUBMISSION_MARKED' | translate }}
@@ -74,7 +74,7 @@
       </mat-slide-toggle>
 
       <mat-slide-toggle
-        [(ngModel)]="notifications.newModule"
+        [(ngModel)]="notifications.modules"
         (change)="updateNotifications()">
         <span class="toggle-label">
           {{ 'MANAGE.MODULE_CREATED' | translate }}
@@ -86,19 +86,22 @@
 
 
   <!-- DANGER ZONE -->
-  <mat-card appearance="outlined" class="danger-card">
-    <h2 class="danger-title">{{ 'MANAGE.DANGER_ZONE' | translate }}</h2>
+  @if (isAdmin) {
+    <mat-card appearance="outlined" class="danger-card">
+      <h2 class="danger-title">{{ 'MANAGE.DANGER_ZONE' | translate }}</h2>
 
-    <p class="danger-text">
-      {{ 'MANAGE.DELETE_WARNING' | translate }}
-    </p>
+      <p class="danger-text">
+        {{ 'MANAGE.DELETE_WARNING' | translate }}
+      </p>
 
-    <button
-      mat-flat-button
-      color="warn"
-      (click)="deleteCourse()">
-      {{ 'MANAGE.DELETE_COURSE' | translate }}
-    </button>
-  </mat-card>
+      <button
+        mat-flat-button
+        color="warn"
+        (click)="deleteCourse()">
+        {{ 'MANAGE.DELETE_COURSE' | translate }}
+      </button>
+    </mat-card>
 
+
+  }
 </div>
