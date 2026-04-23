@@ -12,9 +12,10 @@ import { OAuthWrapperService } from '../../../core/services/oauth.service';
 
 @Pipe({ name: 'translate', standalone: true })
 class MockTranslatePipe implements PipeTransform {
-  transform(value: string): string { return value; }
+  transform(value: string): string {
+    return value;
+  }
 }
-
 
 const MOCK_ASSIGNMENT = {
   _id: 'assign123',
@@ -25,13 +26,12 @@ const MOCK_ASSIGNMENT = {
 };
 
 const MOCK_PARAM_MAP = {
-  get: (key: string) => key === 'assignID' ? 'assign123' : null,
+  get: (key: string) => (key === 'assignID' ? 'assign123' : null),
 };
 
 const MOCK_PARENT_PARAM_MAP = {
-  get: (key: string) => key === 'id' ? 'course-ident-1' : null,
+  get: (key: string) => (key === 'id' ? 'course-ident-1' : null),
 };
-
 
 describe('AssignmentViewComponent', () => {
   let component: AssignmentViewComponent;
@@ -43,24 +43,52 @@ describe('AssignmentViewComponent', () => {
 
   beforeEach(async () => {
     workServiceSpy = jasmine.createSpyObj('WorkService', [
-      'getAssignment', 'getSubmission', 'gradeSubmission',
-      'getFileURL', 'sendSubmission', 'updateContent',
+      'getAssignment',
+      'getSubmission',
+      'gradeSubmission',
+      'getFileURL',
+      'sendSubmission',
+      'updateContent',
     ]);
-    courseServiceSpy = jasmine.createSpyObj('CourseService', ['exchangeIdent']);
-    oauthServiceSpy = jasmine.createSpyObj('OAuthWrapperService', [], { userRole: 'student', token: 'mock-token' });
-    routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl', 'navigate'], { url: '/course/1/assign/assign123' });
+    courseServiceSpy = jasmine.createSpyObj('CourseService', [
+      'exchangeIdent',
+      'grabCoursePerms',
+    ]);
+    oauthServiceSpy = jasmine.createSpyObj(
+      'OAuthWrapperService',
+      [],
+      { userRole: 'student', token: 'mock-token' }
+    );
+    routerSpy = jasmine.createSpyObj(
+      'Router',
+      ['navigateByUrl', 'navigate'],
+      { url: '/course/1/assign/assign123' }
+    );
 
     workServiceSpy.getAssignment.and.returnValue(of({ ...MOCK_ASSIGNMENT }));
-    workServiceSpy.getSubmission.and.returnValue(of({
-      submission: null, submissions: [], course: { students: [] }, assignment: null,
-    }));
+    workServiceSpy.getSubmission.and.returnValue(
+      of({
+        submission: null,
+        submissions: [],
+        course: { students: [] },
+        assignment: null,
+      })
+    );
     courseServiceSpy.exchangeIdent.and.returnValue('course123');
+    courseServiceSpy.grabCoursePerms.and.returnValue({
+      course123: { isInstructor: false },
+    });
     routerSpy.navigateByUrl.and.returnValue(Promise.resolve(true));
     routerSpy.navigate.and.returnValue(Promise.resolve(true));
 
     await TestBed.configureTestingModule({
       declarations: [AssignmentViewComponent],
-      imports: [CommonModule, ReactiveFormsModule, HttpClientTestingModule, MockTranslatePipe],
+      imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        HttpClientTestingModule,
+        MockTranslatePipe,
+      ],
       providers: [
         { provide: WorkService, useValue: workServiceSpy },
         { provide: CourseService, useValue: courseServiceSpy },
@@ -83,14 +111,12 @@ describe('AssignmentViewComponent', () => {
   });
 
   afterEach(() => {
-    if (component) {                            }
+    if (component) { }
   });
-
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
 
   it('should load assignment data on init', () => {
     expect(workServiceSpy.getAssignment).toHaveBeenCalledWith('course123', 'assign123');
@@ -108,9 +134,14 @@ describe('AssignmentViewComponent', () => {
 
   it('should set submissionData when student has a prior submission', () => {
     const submission = { _id: 'sub1', createdAt: new Date(), files: [] };
-    workServiceSpy.getSubmission.and.returnValue(of({
-      submission, submissions: [], course: { students: [] }, assignment: null,
-    }));
+    workServiceSpy.getSubmission.and.returnValue(
+      of({
+        submission,
+        submissions: [],
+        course: { students: [] },
+        assignment: null,
+      })
+    );
 
     component.ngOnInit();
 
@@ -119,9 +150,14 @@ describe('AssignmentViewComponent', () => {
 
   it('should not set submissionData when submission lacks createdAt', () => {
     const submission = { _id: 'sub1', files: [] };
-    workServiceSpy.getSubmission.and.returnValue(of({
-      submission, submissions: [], course: { students: [] }, assignment: null,
-    }));
+    workServiceSpy.getSubmission.and.returnValue(
+      of({
+        submission,
+        submissions: [],
+        course: { students: [] },
+        assignment: null,
+      })
+    );
 
     component.ngOnInit();
 
@@ -130,13 +166,26 @@ describe('AssignmentViewComponent', () => {
 
   it('should populate dataSource for instructor with students', () => {
     Object.defineProperty(oauthServiceSpy, 'userRole', { get: () => 'instructor' });
+    courseServiceSpy.grabCoursePerms.and.returnValue({
+      course123: { isInstructor: true },
+    });
     workServiceSpy.getFileURL.and.returnValue(of('http://example.com/file'));
-    workServiceSpy.getSubmission.and.returnValue(of({
-      submission: null,
-      submissions: [{ student: 'student1', files: [{ _id: 'f1' }], createdAt: new Date(), _id: 'sub1', graded: false }],
-      course: { students: [{ name: 'Alice', _id: 'student1' }] },
-      assignment: null,
-    }));
+    workServiceSpy.getSubmission.and.returnValue(
+      of({
+        submission: null,
+        submissions: [
+          {
+            student: 'student1',
+            files: [{ _id: 'f1' }],
+            createdAt: new Date(),
+            _id: 'sub1',
+            graded: false,
+          },
+        ],
+        course: { students: [{ name: 'Alice', _id: 'student1' }] },
+        assignment: null,
+      })
+    );
 
     component.ngOnInit();
 
@@ -145,11 +194,9 @@ describe('AssignmentViewComponent', () => {
     expect(component.dataSource.data[0].submitted).toBeTrue();
   });
 
-
   it('displayedColumns should return column keys', () => {
     expect(component.displayedColumns).toEqual(['studentName', 'submitted', 'grade', 'files']);
   });
-
 
   it('addStudentRow should add a new row', () => {
     component.addStudentRow('Alice', 'student1');
@@ -169,7 +216,6 @@ describe('AssignmentViewComponent', () => {
     component.addStudentRow('Bob', 's2');
     expect(component.dataSource.data.length).toBe(2);
   });
-
 
   it('updateSubmission should mark matching row as submitted with files', () => {
     component.addStudentRow('Alice', 'student1');
@@ -194,7 +240,6 @@ describe('AssignmentViewComponent', () => {
     expect(component.dataSource.data[1].submitted).toBeFalse();
   });
 
-
   it('updateGrade should set grade on matching row', () => {
     component.addStudentRow('Alice', 's1');
     component.updateGrade('Alice', 85);
@@ -209,12 +254,14 @@ describe('AssignmentViewComponent', () => {
     expect(component.dataSource.data[1].grade).toBeNull();
   });
 
-
   it('startGradeEdit should set _editingGrade and _draftGrade for instructor on submitted row', () => {
     component.userRole = 'instructor';
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true,
-      grade: 75, files: [],
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 75,
+      files: [],
     };
 
     component.startGradeEdit(row);
@@ -226,7 +273,11 @@ describe('AssignmentViewComponent', () => {
   it('startGradeEdit should do nothing if role is not instructor', () => {
     component.userRole = 'student';
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true, grade: 75, files: [],
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 75,
+      files: [],
     };
 
     component.startGradeEdit(row);
@@ -237,7 +288,11 @@ describe('AssignmentViewComponent', () => {
   it('startGradeEdit should do nothing if row is not submitted', () => {
     component.userRole = 'instructor';
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: false, grade: null, files: [],
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: false,
+      grade: null,
+      files: [],
     };
 
     component.startGradeEdit(row);
@@ -245,11 +300,15 @@ describe('AssignmentViewComponent', () => {
     expect(row._editingGrade).toBeUndefined();
   });
 
-
   it('cancelGradeEdit should clear _editingGrade and _draftGrade', () => {
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true,
-      grade: 80, files: [], _editingGrade: true, _draftGrade: 80,
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 80,
+      files: [],
+      _editingGrade: true,
+      _draftGrade: 80,
     };
 
     component.cancelGradeEdit(row);
@@ -258,11 +317,14 @@ describe('AssignmentViewComponent', () => {
     expect(row._draftGrade).toBeNull();
   });
 
-
   it('saveGradeEdit should no-op if row is not in edit mode', () => {
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true,
-      grade: 80, files: [], _editingGrade: false,
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 80,
+      files: [],
+      _editingGrade: false,
     };
 
     component.saveGradeEdit(row);
@@ -272,8 +334,13 @@ describe('AssignmentViewComponent', () => {
 
   it('saveGradeEdit should cancel if draft grade is null', () => {
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true,
-      grade: 80, files: [], _editingGrade: true, _draftGrade: null,
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 80,
+      files: [],
+      _editingGrade: true,
+      _draftGrade: null,
     };
 
     component.saveGradeEdit(row);
@@ -284,8 +351,13 @@ describe('AssignmentViewComponent', () => {
 
   it('saveGradeEdit should cancel if draft grade is negative', () => {
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true,
-      grade: 80, files: [], _editingGrade: true, _draftGrade: -1,
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 80,
+      files: [],
+      _editingGrade: true,
+      _draftGrade: -1,
     };
 
     component.saveGradeEdit(row);
@@ -295,8 +367,13 @@ describe('AssignmentViewComponent', () => {
 
   it('saveGradeEdit should cancel if draft grade exceeds 100', () => {
     const row: AssignmentSubmission = {
-      studentName: 'Alice', studentId: 's1', submitted: true,
-      grade: 80, files: [], _editingGrade: true, _draftGrade: 101,
+      studentName: 'Alice',
+      studentId: 's1',
+      submitted: true,
+      grade: 80,
+      files: [],
+      _editingGrade: true,
+      _draftGrade: 101,
     };
 
     component.saveGradeEdit(row);
@@ -321,7 +398,6 @@ describe('AssignmentViewComponent', () => {
     expect(row._draftGrade).toBeNull();
   });
 
-
   it('onEditorChange should update markdownPreview and currentSendValue', () => {
     component.onEditorChange({ target: { value: 'new content' } });
     expect(component.markdownPreview).toBe('new content');
@@ -344,7 +420,6 @@ describe('AssignmentViewComponent', () => {
     component.onEditorChange({});
     expect(component.markdownPreview).toBe('');
   });
-
 
   it('addFiles should add PDF files to the files list', () => {
     const pdfFile = new File(['content'], 'doc.pdf', { type: 'application/pdf' });
@@ -369,7 +444,6 @@ describe('AssignmentViewComponent', () => {
     expect(component.files.length).toBe(1);
   });
 
-
   it('removeFile should remove file at given index', () => {
     const pdf1 = new File([''], 'a.pdf', { type: 'application/pdf' });
     const pdf2 = new File([''], 'b.pdf', { type: 'application/pdf' });
@@ -381,7 +455,6 @@ describe('AssignmentViewComponent', () => {
     expect(component.files[0].file).toBe(pdf2);
   });
 
-
   it('uploadAll should set uploading to true and start sequential upload', () => {
     spyOn(component, 'uploadSequential');
     component.uploadAll();
@@ -389,14 +462,12 @@ describe('AssignmentViewComponent', () => {
     expect(component.uploadSequential).toHaveBeenCalledWith(0);
   });
 
-
   it('uploadSequential should set uploading to false when index >= files length', () => {
     component.uploading = true;
     component.files = [];
     component.uploadSequential(0);
     expect(component.uploading).toBeFalse();
   });
-
 
   it('onDragOver should set isDragging to true', () => {
     const event = { preventDefault: jasmine.createSpy() } as any;
@@ -434,7 +505,6 @@ describe('AssignmentViewComponent', () => {
     component.onDrop(event);
     expect(component.addFiles).toHaveBeenCalledWith([]);
   });
-
 
   it('onFileSelected should call addFiles with selected files', () => {
     spyOn(component, 'addFiles');

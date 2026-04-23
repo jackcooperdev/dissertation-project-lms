@@ -1,0 +1,574 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":construction: admin panel continted">
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/csc3002-lms.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/db-forest-config.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/assignment_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/auth_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/content_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/course_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/frontend___start.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/gateway___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/localization_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/submission_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/user_service___dev.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/watcherTasks.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/angular.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-list/assignment-list.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-list/assignment-list.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/module-list/module-list.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/module-list/module-list.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/quiz-list/quiz-list.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/quiz-list/quiz-list.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/tests/api/gateway.app.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/tests/api/gateway.app.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/tests/api/gateway.auth.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/tests/api/gateway.auth.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/tests/unit/proxy.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/tests/unit/proxy.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pnpm-lock.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pnpm-workspace.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-workspace.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/auth-service/tests/api/auth.app.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/tests/api/auth.app.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/course-service/tests/api/course.api.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/tests/api/course.api.test.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/Users/jack/uni-projects/csc3002-lms" value="3AfVd7E37V1R5P9ROqzjy6SvUTk" />
+    </persistenceIdMap>
+  </component>
+  <component name="CopilotUserSelectedChatMode">
+    <option name="chatModeId" value="Ask" />
+  </component>
+  <component name="CopilotUserSelectedModel">
+    <selectedModels>
+      <entry key="chat-panel" value="Auto" />
+      <entry key="agent-panel" value="Auto" />
+    </selectedModels>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Dockerfile" />
+        <option value="JavaScript File" />
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="SET_USER_NAME_GLOBALLY" value="false" />
+  </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="NamedScopeManager">
+    <scope name="Frontend\" pattern="file[csc3002-lms]:frontend//*&amp;&amp;!file[csc3002-lms]:frontend/coverage//*&amp;&amp;!file[csc3002-lms]:frontend/playwright-report//*&amp;&amp;!file[csc3002-lms]:frontend/test-results//*" />
+    <scope name="Auth Service" pattern="(!file[csc3002-lms]:services/auth-service/*&amp;&amp;!file[csc3002-lms]:*/||file[csc3002-lms]:services/auth-service//*)&amp;&amp;!file[csc3002-lms]:services/auth-service/coverage/*&amp;&amp;!file[csc3002-lms]:services/auth-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/auth-service/tests//*" />
+  </component>
+  <component name="PackageJsonUpdateNotifier">
+    <dismissed value="$PROJECT_DIR$/package.json" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="3AfVd7E37V1R5P9ROqzjy6SvUTk" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "Docker.docker.notify: Compose Deployment.executor": "Run",
+    "Karma.AdminPanelComponent.executor": "Run",
+    "Karma.AssignmentListComponent.executor": "Run",
+    "Karma.AssignmentListComponent.should create.executor": "Run",
+    "Karma.AssignmentViewComponent.executor": "Run",
+    "Karma.CallbackComponent.executor": "Run",
+    "Karma.CourseService.executor": "Run",
+    "Karma.LoginComponent.executor": "Run",
+    "Karma.ManageComponent.executor": "Run",
+    "Karma.ManageComponent.loadUserSettings should read lang from localStorage.executor": "Run",
+    "Karma.ManageCourseComponent.executor": "Run",
+    "Karma.ManageCourseComponent.should initialise notifications with all toggles on.executor": "Run",
+    "Karma.ModuleDisplayComponent.executor": "Run",
+    "Karma.ModuleListComponent.executor": "Run",
+    "Karma.QuizListComponent.executor": "Run",
+    "Karma.RegisterComponent.executor": "Run",
+    "Karma.VerifyConfirmedComponent.executor": "Run",
+    "Karma.VerifyEmailComponent.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Vitest.Course API.executor": "Run",
+    "Vitest.CourseService (unit).joinCourseByCode adds student to course.executor": "Run",
+    "Vitest.Gateway Auth Boundary.executor": "Run",
+    "Vitest.Gateway app API.executor": "Run",
+    "Vitest.Submission API (internal service auth).instructor can grade submission.executor": "Run",
+    "Vitest.auth app api.executor": "Run",
+    "Vitest.createServiceProxy.executor": "Run",
+    "Vitest.sanity test.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.github.patou.gitmoji.migration-offered": "true",
+    "git-widget-placeholder": "development",
+    "javascript.nodejs.core.library.configured.version": "25.9.0",
+    "javascript.nodejs.core.library.typings.version": "25.6.0",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "/Users/jack/uni-projects/csc3002-lms",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "pnpm",
+    "npm.assignment-service > dev.executor": "Run",
+    "npm.assignment-service > test.executor": "Run",
+    "npm.auth-service > dev.executor": "Run",
+    "npm.content-service > dev.executor": "Run",
+    "npm.course-service > dev.executor": "Run",
+    "npm.coverage.executor": "Run",
+    "npm.frontend > coverage.executor": "Run",
+    "npm.frontend > start.executor": "Run",
+    "npm.frontend > test.executor": "Run",
+    "npm.gateway > dev.executor": "Run",
+    "npm.localization-service > dev.executor": "Run",
+    "npm.submission-service > dev.executor": "Run",
+    "npm.user-service > dev.executor": "Run",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "settings.typescriptcompiler",
+    "ts.external.directory.path": "/Users/jack/uni-projects/csc3002-lms/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/services/course-service/src/application" />
+      <recent name="$PROJECT_DIR$/services/auth-service/tests" />
+      <recent name="$PROJECT_DIR$/frontend/public" />
+      <recent name="$PROJECT_DIR$/services/auth-service/src/api" />
+      <recent name="$PROJECT_DIR$/services/auth-service/src" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/services/auth-service/src/oauth" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/docker" />
+      <recent name="$PROJECT_DIR$/Dockerfile.template" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Vitest.Course API">
+    <configuration name="Course API" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/services/course-service/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/services/course-service" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/services/course-service/tests/api/course.api.test.ts" />
+      <test-names>
+        <test-name value="Course API" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="Gateway app API" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/gateway/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/gateway" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/gateway/tests/api/gateway.app.test.ts" />
+      <test-names>
+        <test-name value="Gateway app API" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="auth app api" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/services/auth-service/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/services/auth-service" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/services/auth-service/tests/api/auth.app.test.ts" />
+      <test-names>
+        <test-name value="auth app api" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="sanity test" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/services/localization-service/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/services/localization-service" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/services/localization-service/tests/sanity.test.ts" />
+      <test-names>
+        <test-name value="sanity test" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="coverage" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="coverage" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="npm.coverage" />
+      <item itemvalue="Vitest.Course API" />
+      <item itemvalue="Vitest.Gateway app API" />
+      <item itemvalue="Vitest.auth app api" />
+      <item itemvalue="Vitest.sanity test" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Vitest.Course API" />
+        <item itemvalue="Vitest.sanity test" />
+        <item itemvalue="npm.coverage" />
+        <item itemvalue="Vitest.auth app api" />
+        <item itemvalue="Vitest.Gateway app API" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-3bd3a6803838-JavaScript-WS-261.22158.274" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment="" />
+      <created>1772983695780</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1772983695780</updated>
+      <workItem from="1772983696796" duration="17000" />
+      <workItem from="1772983837795" duration="1645000" />
+      <workItem from="1773054662369" duration="52000" />
+      <workItem from="1773054721953" duration="1209000" />
+      <workItem from="1773055943815" duration="11640000" />
+      <workItem from="1773256040779" duration="9186000" />
+      <workItem from="1773344538040" duration="952000" />
+      <workItem from="1773345594870" duration="11828000" />
+      <workItem from="1773519694359" duration="30454000" />
+      <workItem from="1773705371040" duration="13733000" />
+      <workItem from="1773735016261" duration="7877000" />
+      <workItem from="1773889130968" duration="14186000" />
+      <workItem from="1773935595343" duration="3014000" />
+      <workItem from="1774072920688" duration="2953000" />
+      <workItem from="1774177965548" duration="4154000" />
+      <workItem from="1774266758283" duration="13717000" />
+      <workItem from="1774293777686" duration="7000" />
+      <workItem from="1774394169950" duration="32249000" />
+      <workItem from="1774565459719" duration="309000" />
+      <workItem from="1774565841401" duration="802000" />
+      <workItem from="1775043885123" duration="14194000" />
+      <workItem from="1775120784030" duration="594000" />
+      <workItem from="1775121391066" duration="1095000" />
+      <workItem from="1775122746699" duration="10480000" />
+      <workItem from="1775134070946" duration="14078000" />
+      <workItem from="1775673908159" duration="673000" />
+      <workItem from="1775757307102" duration="12126000" />
+      <workItem from="1775936328984" duration="98000" />
+      <workItem from="1776018869383" duration="12899000" />
+      <workItem from="1776101152429" duration="11622000" />
+      <workItem from="1776195120074" duration="8000" />
+      <workItem from="1776280548930" duration="1548000" />
+      <workItem from="1776282121615" duration="1542000" />
+      <workItem from="1776283688152" duration="166000" />
+      <workItem from="1776283870981" duration="22232000" />
+      <workItem from="1776475171314" duration="2653000" />
+      <workItem from="1776691536076" duration="97000" />
+      <workItem from="1776695996757" duration="15423000" />
+      <workItem from="1776796522328" duration="29000" />
+      <workItem from="1776796565289" duration="461000" />
+      <workItem from="1776797043067" duration="22000" />
+      <workItem from="1776797218791" duration="5120000" />
+      <workItem from="1776964964634" duration="4961000" />
+    </task>
+    <task id="LOCAL-00001" summary=":sparkles: notification service start and add run configs to idea">
+      <option name="closed" value="true" />
+      <created>1773055152544</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1773055152544</updated>
+    </task>
+    <task id="LOCAL-00002" summary=":rocket: Update and fix docker deployment scripts">
+      <option name="closed" value="true" />
+      <created>1773068291757</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1773068291757</updated>
+    </task>
+    <task id="LOCAL-00003" summary=":construction: Norification Service">
+      <option name="closed" value="true" />
+      <created>1773266652650</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1773266652650</updated>
+    </task>
+    <task id="LOCAL-00004" summary=":sparkles: submission notifications">
+      <option name="closed" value="true" />
+      <created>1773437153392</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1773437153392</updated>
+    </task>
+    <task id="LOCAL-00005" summary=":boom: Remove .js and .js.map files">
+      <option name="closed" value="true" />
+      <created>1773529747267</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1773529747267</updated>
+    </task>
+    <task id="LOCAL-00006" summary=":passport_control: Move to Oauth2 compliance">
+      <option name="closed" value="true" />
+      <created>1773705270514</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1773705270514</updated>
+    </task>
+    <task id="LOCAL-00007" summary=":construction: Code Cleanup">
+      <option name="closed" value="true" />
+      <created>1773733494180</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1773733494180</updated>
+    </task>
+    <task id="LOCAL-00008" summary=":construction: Final Modules">
+      <option name="closed" value="true" />
+      <created>1773938614118</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1773938614118</updated>
+    </task>
+    <task id="LOCAL-00009" summary=":zap: Account Managment and auth service cleanup">
+      <option name="closed" value="true" />
+      <created>1774182712918</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1774182712918</updated>
+    </task>
+    <task id="LOCAL-00010" summary=":recycle: Style Refresh and Localization Reset">
+      <option name="closed" value="true" />
+      <created>1774712248491</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1774712248491</updated>
+    </task>
+    <task id="LOCAL-00011" summary=":art: Improve Styling">
+      <option name="closed" value="true" />
+      <created>1775121171197</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1775121171197</updated>
+    </task>
+    <task id="LOCAL-00012" summary=":globe_with_meridians: EN Localization Update">
+      <option name="closed" value="true" />
+      <created>1775121322550</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1775121322550</updated>
+    </task>
+    <task id="LOCAL-00013" summary=":wastebasket: Code cleanup (frontend)">
+      <option name="closed" value="true" />
+      <created>1775125783329</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1775125783329</updated>
+    </task>
+    <task id="LOCAL-00014" summary=":wastebasket: Code cleanup (frontend)">
+      <option name="closed" value="true" />
+      <created>1775125796229</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1775125796229</updated>
+    </task>
+    <task id="LOCAL-00015" summary=":test_tube: update frontend tests (~80% coverage)">
+      <option name="closed" value="true" />
+      <created>1775137407943</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1775137407943</updated>
+    </task>
+    <task id="LOCAL-00016" summary=":test_tube: Assignment Service Tests replaced">
+      <option name="closed" value="true" />
+      <created>1775233397051</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1775233397051</updated>
+    </task>
+    <task id="LOCAL-00017" summary=":test_tube: final tests &amp; global coverage report">
+      <option name="closed" value="true" />
+      <created>1775237745628</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1775237745628</updated>
+    </task>
+    <task id="LOCAL-00018" summary=":test_tube: Fix Frontend Coverage Reporting Bug">
+      <option name="closed" value="true" />
+      <created>1776092143032</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1776092143032</updated>
+    </task>
+    <task id="LOCAL-00019" summary=":sparkles: Add APIDOG Test capabilities">
+      <option name="closed" value="true" />
+      <created>1776108466170</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1776108466170</updated>
+    </task>
+    <task id="LOCAL-00020" summary=":sparkles: Create playright func">
+      <option name="closed" value="true" />
+      <created>1776110109983</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1776110109983</updated>
+    </task>
+    <task id="LOCAL-00021" summary=":test_tube: Fix Compile bug w spec tests">
+      <option name="closed" value="true" />
+      <created>1776289694883</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1776289694883</updated>
+    </task>
+    <task id="LOCAL-00022" summary=":construction: flexible config">
+      <option name="closed" value="true" />
+      <created>1776289758164</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1776289758164</updated>
+    </task>
+    <task id="LOCAL-00023" summary=":construction: admin panel start + auth bug fixes">
+      <option name="closed" value="true" />
+      <created>1776289799085</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1776289799085</updated>
+    </task>
+    <task id="LOCAL-00024" summary=":construction: admin panel continted">
+      <option name="closed" value="true" />
+      <created>1776369225081</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1776369225081</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.template" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value=":sparkles: notification service start and add run configs to idea" />
+    <MESSAGE value=":rocket: Update and fix docker deployment scripts" />
+    <MESSAGE value=":construction: Norification Service" />
+    <MESSAGE value=":sparkles: submission notifications" />
+    <MESSAGE value=":boom: Remove .js and .js.map files" />
+    <MESSAGE value=":passport_control: Move to Oauth2 compliance" />
+    <MESSAGE value=":construction: Code Cleanup" />
+    <MESSAGE value=":construction: Final Modules" />
+    <MESSAGE value=":zap: Account Managment and auth service cleanup" />
+    <MESSAGE value=":recycle: Style Refresh and Localization Reset" />
+    <MESSAGE value=":art: Improve Styling" />
+    <MESSAGE value=":globe_with_meridians: EN Localization Update" />
+    <MESSAGE value=":wastebasket: Code cleanup (frontend)" />
+    <MESSAGE value=":test_tube: update frontend tests (~80% coverage)" />
+    <MESSAGE value=":test_tube: Assignment Service Tests replaced" />
+    <MESSAGE value=":test_tube: final tests &amp; global coverage report" />
+    <MESSAGE value=":test_tube: Fix Frontend Coverage Reporting Bug" />
+    <MESSAGE value=":sparkles: Add APIDOG Test capabilities" />
+    <MESSAGE value=":sparkles: Create playright func" />
+    <MESSAGE value=":test_tube: Fix Compile bug w spec tests" />
+    <MESSAGE value=":construction: flexible config" />
+    <MESSAGE value=":construction: admin panel start + auth bug fixes" />
+    <MESSAGE value=":construction: admin panel continted" />
+    <option name="LAST_COMMIT_MESSAGE" value=":construction: admin panel continted" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/frontend/node_modules/@types/jasmine/index.d.ts</url>
+          <line>33</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

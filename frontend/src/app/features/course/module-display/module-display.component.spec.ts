@@ -12,7 +12,9 @@ import { OAuthWrapperService } from '../../../core/services/oauth.service';
 
 @Pipe({ name: 'translate', standalone: true })
 class MockTranslatePipe implements PipeTransform {
-  transform(value: string): string { return value; }
+  transform(value: string): string {
+    return value;
+  }
 }
 
 describe('ModuleDisplayComponent', () => {
@@ -23,20 +25,37 @@ describe('ModuleDisplayComponent', () => {
   let workServiceSpy: jasmine.SpyObj<WorkService>;
   let oauthServiceSpy: jasmine.SpyObj<OAuthWrapperService>;
   let routerSpy: jasmine.SpyObj<Router>;
-  let moduleUpdateSubject: Subject<{ mod: any }>;
+  let moduleUpdateSubject: Subject<{ mod: any; isInstructor: boolean; isOwner: boolean }>;
 
   beforeEach(async () => {
     moduleUpdateSubject = new Subject();
 
-    moduleServiceSpy = jasmine.createSpyObj('ModuleService', ['getModule', 'getModuleUpdateListener', 'updateContent']);
-    courseServiceSpy = jasmine.createSpyObj('CourseService', ['exchangeIdent', 'getCourses']);
+    moduleServiceSpy = jasmine.createSpyObj('ModuleService', [
+      'getModule',
+      'getModuleUpdateListener',
+      'updateContent',
+    ]);
+    courseServiceSpy = jasmine.createSpyObj('CourseService', [
+      'exchangeIdent',
+      'getCourses',
+      'grabCoursePerms',
+    ]);
     workServiceSpy = jasmine.createSpyObj('WorkService', ['getFileURL']);
-    oauthServiceSpy = jasmine.createSpyObj('OAuthWrapperService', [], { userRole: 'student', token: 'mock-token' });
+    oauthServiceSpy = jasmine.createSpyObj(
+      'OAuthWrapperService',
+      [],
+      { userRole: 'student', token: 'mock-token' }
+    );
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
-    moduleServiceSpy.getModuleUpdateListener.and.returnValue(moduleUpdateSubject.asObservable());
+    moduleServiceSpy.getModuleUpdateListener.and.returnValue(
+      moduleUpdateSubject.asObservable()
+    );
     moduleServiceSpy.updateContent.and.returnValue(of({ message: 'ok' }));
     courseServiceSpy.exchangeIdent.and.returnValue('course123');
+    courseServiceSpy.grabCoursePerms.and.returnValue({
+      course123: { isInstructor: false, isOwner: false },
+    });
     workServiceSpy.getFileURL.and.returnValue(of('http://example.com/file.pdf'));
 
     await TestBed.configureTestingModule({
@@ -98,6 +117,8 @@ describe('ModuleDisplayComponent', () => {
         files: [{ _id: 'file-1' }],
         course: 'course123',
       },
+      isInstructor: false,
+      isOwner: false,
     });
 
     expect(component.realModId).toBe('real-mod-1');
@@ -106,6 +127,8 @@ describe('ModuleDisplayComponent', () => {
     expect(component.currentSendValue).toBe(encoded);
     expect(workServiceSpy.getFileURL).toHaveBeenCalledWith('file-1');
     expect(component.moduleFiles[0].key).toBe('http://example.com/file.pdf');
+    expect(component.isInstructor).toBeFalse();
+    expect(component.isOwner).toBeFalse();
   });
 
   it('onEditorChange should update preview, encoded value, and saveUnlocked', () => {

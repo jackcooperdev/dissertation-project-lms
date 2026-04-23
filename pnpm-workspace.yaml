@@ -1,3 +1,13 @@
-packages:
-  - "gateway"
-  - "services/*"
+  packages:
+    - gateway
+    - services/*
+    - frontend
+
+  onlyBuiltDependencies:
+    - '@parcel/watcher'
+    - '@syncfusion/ej2-angular-base'
+    - bcrypt
+    - esbuild
+    - lmdb
+    - mongodb-memory-server
+    - msgpackr-extract

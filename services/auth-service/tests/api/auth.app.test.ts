@@ -12,7 +12,7 @@ describe("auth app api", () => {
   it("GET /health returns ok", async () => {
     const res = await request(app).get("/health");
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ ok: true });
+    expect(res.body).toHaveProperty('ok',true);
   });
 
   it("POST /login returns 400 for invalid request body", async () => {

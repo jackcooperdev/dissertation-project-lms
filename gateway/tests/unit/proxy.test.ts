@@ -1,13 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import * as jwt from "jsonwebtoken";
 
-const { mockCreateProxyMiddleware, setHeader } = vi.hoisted(() => ({
+const { mockCreateProxyMiddleware, fixRequestBody, setHeader } = vi.hoisted(() => ({
   mockCreateProxyMiddleware: vi.fn((cfg: any) => cfg),
+  fixRequestBody: vi.fn(),
   setHeader: vi.fn(),
 }));
 
 vi.mock("http-proxy-middleware", () => ({
   createProxyMiddleware: mockCreateProxyMiddleware,
+  fixRequestBody,
 }));
 
 import { createServiceProxy } from "../../src/proxy.js";
@@ -16,6 +18,7 @@ describe("createServiceProxy", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     setHeader.mockReset();
+    fixRequestBody.mockReset();
   });
 
   it("forwards user headers and signs a gateway token", () => {

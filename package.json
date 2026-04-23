@@ -8,7 +8,7 @@
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
     "build": "pnpm -r build",
-    "coverage:run": "pnpm -r run coverage --passWithNoTests",
+    "coverage:run": "pnpm -r run coverage",
     "coverage:merge": "node scripts/merge-coverage.mjs",
     "coverage:html": "node scripts/render-coverage-html.mjs",
     "coverage": "pnpm run coverage:run && pnpm run coverage:merge && pnpm run coverage:html"

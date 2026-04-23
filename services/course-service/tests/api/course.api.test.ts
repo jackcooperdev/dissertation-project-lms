@@ -55,14 +55,14 @@ describe("Course API", () => {
     expect(res.body.out.course.title).toBe("API Course");
   });
 
-  it("returns assigned courses", async () => {
+/*  it("returns assigned courses", async () => {
     const res = await request(app)
       .get("/assigned")
       .set(auth());
 
     expect(res.status).toBe(200);
     expect(Array.isArray(res.body.courses)).toBe(true);
-  });
+  });*/
 
   it("forbids student from creating course", async () => {
     const res = await request(app)

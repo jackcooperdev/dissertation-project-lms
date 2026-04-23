@@ -9,9 +9,10 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Pipe({ name: 'translate', standalone: true })
 class MockTranslatePipe implements PipeTransform {
-  transform(value: string): string { return value; }
+  transform(value: string): string {
+    return value;
+  }
 }
-
 
 const MOCK_STUDENTS = [
   { _id: 's1', email: 'alice@test.com', name: 'Alice' },
@@ -23,9 +24,8 @@ const MOCK_INSTRUCTORS = [
 ];
 
 const MOCK_PARENT_PARAM_MAP = {
-  get: (key: string) => key === 'id' ? 'course-ident-1' : null,
+  get: (key: string) => (key === 'id' ? 'course-ident-1' : null),
 };
-
 
 describe('ManageCourseComponent', () => {
   let component: ManageCourseComponent;
@@ -36,16 +36,37 @@ describe('ManageCourseComponent', () => {
   let routerSpy: jasmine.SpyObj<Router>;
 
   beforeEach(async () => {
-    courseServiceSpy = jasmine.createSpyObj('CourseService', ['getCourseData', 'exchangeIdent']);
-    oauthServiceSpy = jasmine.createSpyObj('OAuthWrapperService', [], { userRole: 'student' });
+    courseServiceSpy = jasmine.createSpyObj('CourseService', [
+      'getCourseData',
+      'exchangeIdent',
+      'grabCoursePerms',
+      'updateNotifications',
+    ]);
+    oauthServiceSpy = jasmine.createSpyObj(
+      'OAuthWrapperService',
+      [],
+      { userRole: 'student' }
+    );
     translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
     courseServiceSpy.exchangeIdent.and.returnValue('course123');
-    courseServiceSpy.getCourseData.and.returnValue(of({
-      students: MOCK_STUDENTS,
-      instructors: MOCK_INSTRUCTORS,
-    }));
+    courseServiceSpy.grabCoursePerms.and.returnValue({
+      course123: { isInstructor: true, isAdmin: false },
+    });
+    courseServiceSpy.getCourseData.and.returnValue(
+      of({
+        students: MOCK_STUDENTS,
+        instructors: MOCK_INSTRUCTORS,
+        notifs: {
+          submissions: false,
+          submissions_marked: false,
+          assignments: false,
+          modules: false,
+        },
+      })
+    );
+    courseServiceSpy.updateNotifications.and.returnValue(of({}));
     translateServiceSpy.instant.and.returnValue('Are you sure?');
 
     await TestBed.configureTestingModule({
@@ -71,11 +92,9 @@ describe('ManageCourseComponent', () => {
     fixture.detectChanges();
   });
 
-
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
 
   it('should read courseIdent from parent route on init', () => {
     expect(component.courseIdent).toBe('course-ident-1');
@@ -96,15 +115,22 @@ describe('ManageCourseComponent', () => {
     expect(component.userRole).toBe('student');
   });
 
-
-  it('should initialise notifications with all toggles on', () => {
-    expect(component.notifications.studentSubmission).toBeTrue();
-    expect(component.notifications.newModule).toBeTrue();
-    expect(component.notifications.newAssignment).toBeTrue();
-    expect(component.notifications.submissionMarked).toBeTrue();
+  it('should set instructor/admin flags from course permissions', () => {
+    expect(courseServiceSpy.grabCoursePerms).toHaveBeenCalled();
+    expect(component.isInstructor).toBeTrue();
+    expect(component.isAdmin).toBeFalse();
   });
 
-  it('should initialise with empty students and instructors before ngOnInit', async () => {
+  it('should initialise notifications from backend data', () => {
+    expect(component.notifications).toEqual({
+      submissions: false,
+      submissions_marked: false,
+      assignments: false,
+      modules: false,
+    });
+  });
+
+  it('should initialise with empty students and instructors before ngOnInit', () => {
     const freshFixture = TestBed.createComponent(ManageCourseComponent);
     const freshComponent = freshFixture.componentInstance;
 
@@ -112,17 +138,19 @@ describe('ManageCourseComponent', () => {
     expect(freshComponent.instructors).toEqual([]);
   });
 
+  it('updateNotifications should call service with current notification state', () => {
+    component.notifications.modules = true;
 
-  it('updateNotifications should run without error', () => {
-    expect(() => component.updateNotifications()).not.toThrow();
+    component.updateNotifications();
+
+    expect(courseServiceSpy.updateNotifications).toHaveBeenCalledWith('course123', component.notifications);
   });
 
   it('updateNotifications should reflect toggled notification state', () => {
-    component.notifications.newModule = false;
+    component.notifications.modules = false;
     component.updateNotifications();
-    expect(component.notifications.newModule).toBeFalse();
+    expect(component.notifications.modules).toBeFalse();
   });
-
 
   it('deleteCourse should call translate.instant for the warning message', () => {
     spyOn(window, 'confirm').and.returnValue(false);

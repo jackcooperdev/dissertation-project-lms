@@ -13,7 +13,9 @@ import { CreateCatComponent } from '../create-cat/create-cat.component';
 
 @Pipe({ name: 'translate', standalone: true })
 class MockTranslatePipe implements PipeTransform {
-  transform(value: string): string { return value; }
+  transform(value: string): string {
+    return value;
+  }
 }
 
 describe('ModuleListComponent', () => {
@@ -24,19 +26,34 @@ describe('ModuleListComponent', () => {
   let oauthServiceSpy: jasmine.SpyObj<OAuthWrapperService>;
   let dialogSpy: jasmine.SpyObj<MatDialog>;
   let routerSpy: jasmine.SpyObj<Router>;
-  let modulesUpdateSubject: Subject<{ mods: any[] }>;
+  let modulesUpdateSubject: Subject<{ mods: any[]; isInstructor: boolean; isOwner: boolean }>;
 
   beforeEach(async () => {
     modulesUpdateSubject = new Subject();
 
-    moduleServiceSpy = jasmine.createSpyObj('ModuleService', ['getModules', 'getModulesUpdateListener']);
-    courseServiceSpy = jasmine.createSpyObj('CourseService', ['exchangeIdent']);
-    oauthServiceSpy = jasmine.createSpyObj('OAuthWrapperService', [], { userRole: 'student' });
+    moduleServiceSpy = jasmine.createSpyObj('ModuleService', [
+      'getModules',
+      'getModulesUpdateListener',
+    ]);
+    courseServiceSpy = jasmine.createSpyObj('CourseService', [
+      'exchangeIdent',
+      'grabCoursePerms',
+    ]);
+    oauthServiceSpy = jasmine.createSpyObj(
+      'OAuthWrapperService',
+      [],
+      { userRole: 'student' }
+    );
     dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
 
-    moduleServiceSpy.getModulesUpdateListener.and.returnValue(modulesUpdateSubject.asObservable());
+    moduleServiceSpy.getModulesUpdateListener.and.returnValue(
+      modulesUpdateSubject.asObservable()
+    );
     courseServiceSpy.exchangeIdent.and.returnValue('course123');
+    courseServiceSpy.grabCoursePerms.and.returnValue({
+      course123: { isInstructor: false, isOwner: false },
+    });
 
     await TestBed.configureTestingModule({
       declarations: [ModuleListComponent],
@@ -50,8 +67,14 @@ describe('ModuleListComponent', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            parent: { paramMap: of({ get: (k: string) => k === 'id' ? 'course-ident-1' : null }) },
-            paramMap: of({ get: (k: string) => k === 'id' ? 'fallback-ident' : null }),
+            parent: {
+              paramMap: of({
+                get: (k: string) => (k === 'id' ? 'course-ident-1' : null),
+              }),
+            },
+            paramMap: of({
+              get: (k: string) => (k === 'id' ? 'fallback-ident' : null),
+            }),
           },
         },
       ],
@@ -70,6 +93,7 @@ describe('ModuleListComponent', () => {
   it('should resolve course id and request modules on init', () => {
     expect(component.courseIdent).toBe('course-ident-1');
     expect(courseServiceSpy.exchangeIdent).toHaveBeenCalledWith('course-ident-1');
+    expect(courseServiceSpy.grabCoursePerms).toHaveBeenCalled();
     expect(moduleServiceSpy.getModules).toHaveBeenCalledWith('course123');
   });
 
@@ -78,10 +102,13 @@ describe('ModuleListComponent', () => {
 
     modulesUpdateSubject.next({
       mods: [{ _id: 'm1', categoryInfo: { _id: 'c1', title: 'Week 1' } }],
+      isInstructor: false,
+      isOwner: false,
     });
 
     expect(component.module.length).toBe(1);
     expect(component.userRole).toBe('instructor');
+    expect(component.isInstructor).toBeFalse();
   });
 
   it('openCatDialog should refresh modules when dialog returns a value', () => {

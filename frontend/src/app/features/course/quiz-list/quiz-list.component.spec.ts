@@ -8,12 +8,14 @@ import { WorkService } from '../../../core/services/work.service';
 import { CourseService } from '../../../core/services/course.service';
 import { OAuthWrapperService } from '../../../core/services/oauth.service';
 import { MatDialog } from '@angular/material/dialog';
+import { CreateAssignmentComponent } from '../create-assignment/create-assignment.component';
 
 @Pipe({ name: 'translate', standalone: true })
 class MockTranslatePipe implements PipeTransform {
-  transform(value: string): string { return value; }
+  transform(value: string): string {
+    return value;
+  }
 }
-
 
 const PAST_DATE = new Date(Date.now() - 86400000).toISOString();
 const FUTURE_DATE = new Date(Date.now() + 86400000).toISOString();
@@ -28,7 +30,6 @@ function makeQuiz(overrides: any = {}) {
   };
 }
 
-
 describe('QuizListComponent', () => {
   let component: QuizListComponent;
   let fixture: ComponentFixture<QuizListComponent>;
@@ -36,19 +37,33 @@ describe('QuizListComponent', () => {
   let courseServiceSpy: jasmine.SpyObj<CourseService>;
   let oauthServiceSpy: jasmine.SpyObj<OAuthWrapperService>;
   let dialogSpy: jasmine.SpyObj<MatDialog>;
-  let assignUpdateSubject: Subject<{ assignments: any[], quizzes: any[] }>;
+  let assignUpdateSubject: Subject<{ assignments: any[]; quizzes: any[] }>;
 
   beforeEach(async () => {
     assignUpdateSubject = new Subject();
 
-    workServiceSpy = jasmine.createSpyObj('WorkService', ['getAssignmentList', 'getAssignUpdateListener']);
-    courseServiceSpy = jasmine.createSpyObj('CourseService', ['exchangeIdent']);
-    oauthServiceSpy = jasmine.createSpyObj('OAuthWrapperService', [], { userRole: 'student' });
+    workServiceSpy = jasmine.createSpyObj('WorkService', [
+      'getAssignmentList',
+      'getAssignUpdateListener',
+    ]);
+    courseServiceSpy = jasmine.createSpyObj('CourseService', [
+      'exchangeIdent',
+      'grabCoursePerms',
+    ]);
+    oauthServiceSpy = jasmine.createSpyObj(
+      'OAuthWrapperService',
+      [],
+      { userRole: 'student' }
+    );
     dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
 
-    workServiceSpy.getAssignmentList.and.stub();
-    workServiceSpy.getAssignUpdateListener.and.returnValue(assignUpdateSubject.asObservable());
+    workServiceSpy.getAssignUpdateListener.and.returnValue(
+      assignUpdateSubject.asObservable()
+    );
     courseServiceSpy.exchangeIdent.and.returnValue('course123');
+    courseServiceSpy.grabCoursePerms.and.returnValue({
+      course123: { isInstructor: false },
+    });
 
     await TestBed.configureTestingModule({
       declarations: [QuizListComponent],
@@ -61,7 +76,11 @@ describe('QuizListComponent', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            parent: { paramMap: of({ get: (k: string) => k === 'id' ? 'course-ident-1' : null }) },
+            parent: {
+              paramMap: of({
+                get: (k: string) => (k === 'id' ? 'course-ident-1' : null),
+              }),
+            },
           },
         },
       ],
@@ -73,15 +92,15 @@ describe('QuizListComponent', () => {
     fixture.detectChanges();
   });
 
-
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-
   it('should read courseIdent from parent route and call getAssignmentList', () => {
     expect(component.courseIdent).toBe('course-ident-1');
     expect(courseServiceSpy.exchangeIdent).toHaveBeenCalledWith('course-ident-1');
+    expect(courseServiceSpy.grabCoursePerms).toHaveBeenCalled();
+    expect(component.isInstructor).toBeFalse();
     expect(workServiceSpy.getAssignmentList).toHaveBeenCalledWith('course123');
   });
 
@@ -89,9 +108,11 @@ describe('QuizListComponent', () => {
     expect(workServiceSpy.getAssignUpdateListener).toHaveBeenCalled();
   });
 
-
   it('should place a future quiz in activeAssignments', () => {
-    assignUpdateSubject.next({ assignments: [], quizzes: [makeQuiz({ dueDate: FUTURE_DATE })] });
+    assignUpdateSubject.next({
+      assignments: [],
+      quizzes: [makeQuiz({ dueDate: FUTURE_DATE })],
+    });
 
     expect(component.activeAssignments.length).toBe(1);
     expect(component.overdue.length).toBe(0);
@@ -110,7 +131,6 @@ describe('QuizListComponent', () => {
     expect(component.activeAssignments.length).toBe(2);
   });
 
-
   it('should place a past unsubmitted quiz in overdue for a student', () => {
     assignUpdateSubject.next({
       assignments: [],
@@ -122,7 +142,6 @@ describe('QuizListComponent', () => {
     expect(component.pastAssignments.length).toBe(0);
   });
 
-
   it('should place a past submitted quiz in pastAssignments for a student', () => {
     assignUpdateSubject.next({
       assignments: [],
@@ -132,7 +151,6 @@ describe('QuizListComponent', () => {
     expect(component.pastAssignments.length).toBe(1);
     expect(component.overdue.length).toBe(0);
   });
-
 
   it('should place past unsubmitted quizzes in pastAssignments for instructor', () => {
     Object.defineProperty(oauthServiceSpy, 'userRole', { get: () => 'instructor' });
@@ -147,7 +165,6 @@ describe('QuizListComponent', () => {
     expect(component.pastAssignments.length).toBe(1);
     expect(component.overdue.length).toBe(0);
   });
-
 
   it('should reset categories on each new emission', () => {
     assignUpdateSubject.next({
@@ -188,7 +205,6 @@ describe('QuizListComponent', () => {
     expect(component.overdue.length).toBe(1);
     expect(component.pastAssignments.length).toBe(1);
   });
-
 
   it('openCreateDialog should open dialog with correct config', () => {
     const dialogRefMock = { afterClosed: () => of(null) };
