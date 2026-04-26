@@ -47,6 +47,8 @@ export async function createGatewayApp(cfg: {
         }
     });
 
+    console.log(process.env.TEST_VAR)
+
     app.get("/health", (_req, res) => res.status(200).json({ok: true}));
     app.put("/api/config", requireAuth, requireRole('admin'), async (req, res) => {
         let {type} = req.query;
@@ -110,13 +112,16 @@ export async function createGatewayApp(cfg: {
                     proxyReq.setHeader('Cookie', req.headers.cookie);
                 }
 
+                    const encoded = Buffer.from(JSON.stringify(services), "utf8").toString("base64url");
+                    proxyReq.setHeader("X-System-Paths", encoded);
+
+
                 const systemConfig = (req as any).systemConfig;
                 if (systemConfig) {
                     // Single compact header for full object
                     const encoded = Buffer.from(JSON.stringify(systemConfig), "utf8").toString("base64url");
                     proxyReq.setHeader("X-System-Config", encoded);
 
-                    // Optional convenience scalar headers
                     if (systemConfig.name) {
                         proxyReq.setHeader("X-System-Name", String(systemConfig.name));
                     }
@@ -150,7 +155,8 @@ export async function createGatewayApp(cfg: {
             target: services.course,
             rewritePrefix: "/api/courses",
             serviceName: "course-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
 
@@ -163,7 +169,8 @@ export async function createGatewayApp(cfg: {
             target: services.assignment,
             rewritePrefix: "/api/assignment",
             serviceName: "assignment-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
 
@@ -176,7 +183,8 @@ export async function createGatewayApp(cfg: {
             target: services.submission,
             rewritePrefix: "/api/submission",
             serviceName: "submission-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
 
@@ -189,7 +197,8 @@ export async function createGatewayApp(cfg: {
             target: services.content,
             rewritePrefix: "/api/content",
             serviceName: "content-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
 
@@ -201,7 +210,8 @@ export async function createGatewayApp(cfg: {
             target: services.user,
             rewritePrefix: "/api/user",
             serviceName: "user-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
     app.use(
@@ -212,7 +222,8 @@ export async function createGatewayApp(cfg: {
             target: services.local,
             rewritePrefix: "/api/translate",
             serviceName: "localization-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
     app.use(
@@ -223,33 +234,10 @@ export async function createGatewayApp(cfg: {
             target: services.notify,
             rewritePrefix: "/api/notify",
             serviceName: "notification-service",
-            serviceSecret: process.env.SERVICE_JWT_SECRET!
+            serviceSecret: process.env.SERVICE_JWT_SECRET!,
+            services:services
         })
     );
-
-    /*  // Example: instructor/admin-only route
-      app.use(
-        "/api/courses",
-        requireAuth,
-        requireRole("instructor", "admin"),
-        createProxyMiddleware({
-          target: "http://course-service:3000",
-          changeOrigin: true,
-          pathRewrite: { "^/api/courses": "" }
-        })
-      );
-
-      // Example: any authenticated user
-      app.use(
-        "/api/submissions",
-        requireAuth,
-        createProxyMiddleware({
-          target: "http://submission-service:3000",
-          changeOrigin: true,
-          pathRewrite: { "^/api/submissions": "" }
-        })
-      );*/
-
     await configService.checkSystem();
     return app;
 }

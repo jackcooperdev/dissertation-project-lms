@@ -11,13 +11,13 @@ export interface ServiceMap {
 
 export function loadServices(): ServiceMap {
   return {
-    auth: process.env.SVC_AUTH_URL || "http://localhost:3000",
-    course: process.env.SVC_COURSE_URL || "http://localhost:4000",
-    content: process.env.SVC_CONTENT_URL || "http://localhost:7001",
-    submission: process.env.SVC_SUBMISSION_URL || "http://localhost:6001",
-    assignment:process.env.SVC_ASSIGNMENT_URL || 'http://localhost:5001',
-    user:process.env.SVC_USER_URL || 'http://localhost:8000',
-    local:process.env.SVC_LOCAL_URL || 'http://localhost:9001',
-    notify:process.env.SVC_NOTIFY_URL || 'http://localhost:9002',
+    auth:  "http://auth:3000",
+    course:  "http://course:3000",
+    content: "http://content:3000",
+    submission:  "http://submission:3000",
+    assignment:'http://assignment:3000',
+    user:'http://user:3000',
+    local:'http://translate:3000',
+    notify: 'http://notify:3000',
   };
 }

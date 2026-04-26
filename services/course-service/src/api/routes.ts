@@ -18,6 +18,7 @@ export function courseRouter(course: CourseService) {
     r.get("/", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         const user = (req as any).user;
         console.log('actual pass')
+        let paths = JSON.parse(atob(<string>req.headers['x-system-paths']))
         if (req.query.course) {
             let courses = await course.getCourses('spec', req.headers['x-user-id'], req.query.course);
             let specCourse = courses.courses[0];
@@ -43,7 +44,7 @@ export function courseRouter(course: CourseService) {
                 let replicaInt = [];
                 for (let student of studentArray) {
                     // @ts-ignore
-                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${student?.student.toString()}`, user, {method: 'GET'})
+                    const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${student?.student.toString()}`, user, {method: 'GET'})
                     if (!r.ok) {
                         console.log(r)
                         return res.sendStatus(400);
@@ -53,7 +54,7 @@ export function courseRouter(course: CourseService) {
                 }
                 let instructorArray = courses.courses[0].instructors;
                 for (let instructor of instructorArray) {
-                    const r = await callUserService(process.env.SVC_USER_URL!, `get/${instructor.instructor?.toString()}`, user, {method: 'GET'})
+                    const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${instructor.instructor?.toString()}`, user, {method: 'GET'})
                     if (!r.ok) {
                         console.log(r)
                         return res.sendStatus(400);
@@ -95,7 +96,7 @@ export function courseRouter(course: CourseService) {
             let replicaStudents = []
             for (let student of studentArray) {
                 // @ts-ignore
-                const r = await callUserService(process.env.SVC_USER_URL!, `get/${student.student.toString()}`, user, {method: 'GET'})
+                const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${student.student.toString()}`, user, {method: 'GET'})
                 if (!r.ok) {
                     console.log(r)
                     return res.sendStatus(400);

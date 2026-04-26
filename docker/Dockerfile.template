@@ -7,15 +7,15 @@ WORKDIR /app/${SERVICE_PATH}
 # Enable corepack to use pnpm
 RUN corepack enable
 
-# Copy only the service package.json and lockfile to install deps first (leverages cache)
+# Copy package files first for layer caching
 COPY ${SERVICE_PATH}/package.json ./
 COPY ${SERVICE_PATH}/pnpm-lock.yaml* ./
 
 # Install dependencies
-RUN pnpm install --no-frozen-lockfile
+RUN pnpm install --no-lockfile
 
-# Copy the rest of the service
+# Copy source
 COPY ${SERVICE_PATH} ./
 
-# Default command (can be overridden in docker-compose)
-CMD ["pnpm", "start"]
+# Start with tsx (no compile step needed)
+CMD ["pnpm", "exec", "tsx", "src/api/server.ts"]

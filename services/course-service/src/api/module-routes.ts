@@ -20,15 +20,16 @@ export function moduleRouter(module: ModuleService, course:CourseService) {
     r.get('/:course', requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         let courseId = req.params.course;
         let specPage = req.query.specPage;
+        let paths = JSON.parse(atob(<string>req.headers['x-system-paths']))
         const user = (req as any).user;
         let courseData:{ courses: any[] } = await course.getCourses('spec',user.sub,courseId);
         console.log(courseData);
         console.log(user)
         let out = await module.getModules(courseId, specPage);
-        console.log(out);
+
         if (specPage) {
             // @ts-ignore
-            const r = await callContentService(process.env.SVC_CONTENT_URL!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
+            const r = await callContentService(paths.content!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
             if (!r.ok) {
                 console.log(r)
                 return res.sendStatus(400);
@@ -38,7 +39,7 @@ export function moduleRouter(module: ModuleService, course:CourseService) {
             out.found.files = data.files;
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
                 console.log('NOT ENGLISH')
-                const t = await callTranslateService(process.env.SVC_TRANSLATE_URL!, `/`, user, {method: 'POST',body:JSON.stringify({
+                const t = await callTranslateService(paths.local!, `/`, user, {method: 'POST',body:JSON.stringify({
                         //@ts-ignore
                         text:out.found.pageContent,
                         targetLang:req.headers['x-user-lang']

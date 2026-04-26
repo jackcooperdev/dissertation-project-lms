@@ -70,7 +70,7 @@ export function assignmentRouter(assignment: AssignmentService) {
 
     r.post('/auto-grade/:assignment', requireServiceRole('student'), async (req, res) => {
         const user = (req as any).user;
-        const r = await callSubmissionService(process.env.SVC_SUBMISSION_URL!, `self?assignmentId=${req.params.assignment}`, user, {method: 'GET'});
+        const r = await callSubmissionService(JSON.parse(atob(<string>req.headers['x-system-paths'])).submission!, `self?assignmentId=${req.params.assignment}`, user, {method: 'GET'});
         if (!r.ok) {
             console.log(r)
             return res.sendStatus(400);
@@ -99,7 +99,7 @@ export function assignmentRouter(assignment: AssignmentService) {
             if (role === 'student') {
                 for (let ind_assignment of allAssignments) {
                     try {
-                        const r = await callSubmissionService(process.env.SVC_SUBMISSION_URL!, `self?assignmentId=${ind_assignment._id}`, user, {method: 'GET'});
+                        const r = await callSubmissionService(JSON.parse(atob(<string>req.headers['x-system-paths'])).submission!, `self?assignmentId=${ind_assignment._id}`, user, {method: 'GET'});
                         if (!r.ok) {
                             console.log(r)
                             return res.sendStatus(400);
@@ -128,7 +128,7 @@ export function assignmentRouter(assignment: AssignmentService) {
 
             let assignmentInd = await assignment.getSingleAssignment(req.query.assignmentId.toString(), role);
             console.log('start courseinf')
-            let specCourseInfo = await callCourseService(process.env.SVC_COURSE_URL!,`?course=${assignmentInd.course}`,user, {method:'GET'});
+            let specCourseInfo = await callCourseService(JSON.parse(atob(<string>req.headers['x-system-paths'])).course!,`?course=${assignmentInd.course}`,user, {method:'GET'});
             if (!specCourseInfo.ok) {
                 return res.sendStatus(400);
             }
@@ -137,7 +137,7 @@ export function assignmentRouter(assignment: AssignmentService) {
             let original = assignmentInd?.description;
 
             if (req.headers['x-user-lang'] && req.headers['x-user-lang'] !== 'en') {
-                const t = await callTranslateService(process.env.SVC_TRANSLATE_URL!, `/`, user, {
+                const t = await callTranslateService(JSON.parse(atob(<string>req.headers['x-system-paths'])).local!, `/`, user, {
                     method: 'POST', body: JSON.stringify({
                         //@ts-ignore
                         text: original,
@@ -154,7 +154,7 @@ export function assignmentRouter(assignment: AssignmentService) {
             }
 
             if (assignmentInd.type === 'quiz' && role === 'student') {
-                const r = await callSubmissionService(process.env.SVC_SUBMISSION_URL!, `self?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'});
+                const r = await callSubmissionService(JSON.parse(atob(<string>req.headers['x-system-paths'])).submission!, `self?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'});
                 if (!r.ok) {
                     console.log(r)
                     return res.sendStatus(400);
@@ -190,7 +190,7 @@ export function assignmentRouter(assignment: AssignmentService) {
                 maxMarks = 0;
             }
 
-            const r = await callCourseService(process.env.SVC_COURSE_URL!, `?course=${course}`, user, {method: 'GET'});
+            const r = await callCourseService(JSON.parse(atob(<string>req.headers['x-system-paths'])).course!, `?course=${course}`, user, {method: 'GET'});
 
             if (!r.ok) {
                 return res.sendStatus(402);

@@ -15,7 +15,7 @@ interface DecodedToken {
 @Injectable({ providedIn: "root" })
 export class OAuthWrapperService {
   private loggedInSubject = new BehaviorSubject<boolean>(false);
-
+  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
   isLoggedIn$ = this.loggedInSubject.asObservable();
   constructor(private oauth: OAuthService,private http: HttpClient,private title:Title,private router:Router) {}
 
@@ -70,7 +70,7 @@ export class OAuthWrapperService {
   }) {
 
     return this.http.post(
-      "http://localhost:8080/api/auth/register",
+      `${this.BASE_URL}/api/auth/register`,
       data,
       {
         withCredentials: true
@@ -96,7 +96,7 @@ export class OAuthWrapperService {
 
   logout() {
     this.http.post(
-      "http://localhost:8080/api/auth/logout",
+      `${this.BASE_URL}/api/auth/logout`,
       {},
       { withCredentials: true }
     ).subscribe(() => {
@@ -107,7 +107,7 @@ export class OAuthWrapperService {
 
   updatePassword(payload:any) {
     this.http.put(
-      "http://localhost:8080/api/auth/account",
+      `${this.BASE_URL}/api/auth/account`,
       payload,
       { withCredentials: true }
     ).subscribe(() => {
@@ -118,7 +118,7 @@ export class OAuthWrapperService {
 
   resend_verify() {
     return this.http.get(
-      "http://localhost:8080/api/auth/resend",
+      `${this.BASE_URL}/api/auth/resend`,
       { withCredentials: true }
     );
   }
@@ -126,7 +126,7 @@ export class OAuthWrapperService {
 
   get_config() {
     return this.http.get<{name:string}>(
-      "http://localhost:8080/api/config",
+      `${this.BASE_URL}/api/config`,
       { withCredentials: true }
     );
   }

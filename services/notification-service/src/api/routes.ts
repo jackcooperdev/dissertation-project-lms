@@ -26,7 +26,7 @@ export function userRouter(user:NotificationService) {
         const user_obj = (req as any).user;
         if (type === 'submission') {
             // Populate Assignment Data
-            const asData = await callAssignmentService(process.env.SVC_ASSIGNMENT_URL!, `?assignmentId=${payload.sub.assignment}`, user_obj, {method: 'GET'});
+            const asData = await callAssignmentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).assignment!, `?assignmentId=${payload.sub.assignment}`, user_obj, {method: 'GET'});
             if (!asData.ok) {
                 return res.sendStatus(502);
             }
@@ -36,7 +36,7 @@ export function userRouter(user:NotificationService) {
 
             // find student data
             let studentData = null;
-            const self = await callUserService(process.env.SVC_USER_URL!, `self`, user_obj, {method: 'GET'});
+            const self = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `self`, user_obj, {method: 'GET'});
             if (!self.ok) {
                 return res.sendStatus(502);
             }
@@ -45,7 +45,7 @@ export function userRouter(user:NotificationService) {
             for (let ints of courseInfo.instructors) {
                 if (ints.notifications) {
                     let temp = ints.instructor;
-                    const userData = await callUserService(process.env.SVC_USER_URL!, `get/${temp}`, user_obj, {method: 'GET'});
+                    const userData = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${temp}`, user_obj, {method: 'GET'});
                     if (!userData.ok) {
                         return res.sendStatus(502);
                     }

@@ -14,15 +14,15 @@ export class ModuleService {
 
   private modules: any[] = [];
   private moduleListUpdated = new Subject<{ mods: any[],isInstructor:boolean, isOwner:boolean }>()
-
-  private api = 'http://localhost:8080/api/courses';
+  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
+  private api = `${this.BASE_URL}/api/courses`;
 
   constructor(private http: HttpClient) {
   }
 
 
   /*  getCourses() {
-      this.http.get<{courses:any}>("http://localhost:8080/api/course/assigned")
+      this.http.get<{courses:any}>("${this.BASE_URL}/api/course/assigned")
         .subscribe(courses => {
           this.courses = courses.courses;
           this.coursesUpdated.next({courses:[...this.courses]})
@@ -34,7 +34,7 @@ export class ModuleService {
     }*/
 
   getModule(course: string, moduleID: string) {
-    this.http.get<{ found: any,isOwner:boolean,isInstructor:boolean }>(`http://localhost:8080/api/courses/module/${course}?specPage=${moduleID}`)
+    this.http.get<{ found: any,isOwner:boolean,isInstructor:boolean }>(`${this.BASE_URL}/api/courses/module/${course}?specPage=${moduleID}`)
       .subscribe(moduleFound => {
         this.module = moduleFound.found;
         console.log(moduleFound);
@@ -43,7 +43,7 @@ export class ModuleService {
   }
 
   getModules(course: string) {
-    this.http.get<{ cats: any[],isInstructor:boolean, isOwner:boolean }>(`http://localhost:8080/api/courses/module/${course}`)
+    this.http.get<{ cats: any[],isInstructor:boolean, isOwner:boolean }>(`${this.BASE_URL}/api/courses/module/${course}`)
       .subscribe(moduleFound => {
         this.modules = [...moduleFound.cats];
         this.moduleListUpdated.next({mods: [...this.modules],isInstructor:moduleFound.isInstructor, isOwner:moduleFound.isOwner});

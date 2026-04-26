@@ -22,16 +22,17 @@ export interface CourseResponse {
 })
 
 export class CourseService {
+  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
   private courses: any[] = [];
   private coursesUpdated = new Subject<{ courses: any[] }>();
-  private api = 'http://localhost:8080/api/courses';
+  private api = `${this.BASE_URL}/api/courses`;
 
   constructor(private http: HttpClient, private router: Router, private storageService: StorageService) {
   }
 
 
   getCourses() {
-    this.http.get<{ courses: any, token:string }>("http://localhost:8080/api/courses/assigned")
+    this.http.get<{ courses: any, token:string }>(`${this.BASE_URL}/api/courses/assigned`)
       .subscribe(courses => {
         for (let course of courses.courses) {
           this.storageService.set(course.internalIdent, course._id);
@@ -57,12 +58,12 @@ export class CourseService {
     let data = {
       code: courseCode,
     }
-    return this.http.post<{ message: any }>(`http://localhost:8080/api/courses/join`, data);
+    return this.http.post<{ message: any }>(`${this.BASE_URL}/api/courses/join`, data);
   }
 
   getCourseData(courseId: string) {
     return this.http.get<any>(
-      `http://localhost:8080/api/courses?course=${courseId}`
+      `${this.BASE_URL}/api/courses?course=${courseId}`
     )
   }
 
@@ -72,7 +73,7 @@ export class CourseService {
       notifications: notifs
     }
     return this.http.put<any>(
-      `http://localhost:8080/api/courses/notifs`,payload
+      `${this.BASE_URL}/api/courses/notifs`,payload
     )
   }
 

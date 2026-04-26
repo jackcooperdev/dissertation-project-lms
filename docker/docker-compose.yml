@@ -135,8 +135,24 @@ services:
         SERVICE_PATH: gateway
     ports:
       - "8080:8080"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/system
+    command: ["npx", "tsx", "src/server.ts"]
     env_file:
       - ../.env
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      args:
+        BASE_URL: http://gateway:8080
+    ports:
+      - "4200:80"
+    depends_on:
+      - gateway
 
 volumes:
   mongo_data:

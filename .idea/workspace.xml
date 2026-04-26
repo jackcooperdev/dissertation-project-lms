@@ -4,14 +4,28 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":test_tube: Fix Tests">
+    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":test_tube: Add Tests">
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/Dockerfile.template" beforeDir="false" afterPath="$PROJECT_DIR$/docker/Dockerfile.template" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/docker-compose.dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker/docker-compose.dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/angular.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/auth.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/auth.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/course.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/course.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/module.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/module.service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/oauth.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/oauth.service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/work.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/work.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/admin-panel/admin-panel.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/admin-panel/admin-panel.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/content-service/tests/unit/require-gateway.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/content-service/tests/unit/require-gateway.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/user-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/user-service/src/api/routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/user-service/src/application/user-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/user-service/src/application/user-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/tests/example.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/tsconfig.app.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tsconfig.app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/src/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/app.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/src/config/services.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/config/services.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gateway/src/proxy.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/proxy.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/assignment-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/assignment-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/course-service/src/api/module-routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/src/api/module-routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/course-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/notification-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/notification-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/submission-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/submission-service/src/api/routes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,9 +49,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Dockerfile" />
         <option value="JavaScript File" />
         <option value="TypeScript File" />
+        <option value="Dockerfile" />
       </list>
     </option>
   </component>
@@ -52,6 +66,7 @@
   <component name="NamedScopeManager">
     <scope name="Frontend\" pattern="file[csc3002-lms]:frontend//*&amp;&amp;!file[csc3002-lms]:frontend/coverage//*&amp;&amp;!file[csc3002-lms]:frontend/playwright-report//*&amp;&amp;!file[csc3002-lms]:frontend/test-results//*" />
     <scope name="Auth Service" pattern="(!file[csc3002-lms]:services/auth-service/*&amp;&amp;!file[csc3002-lms]:*/||file[csc3002-lms]:services/auth-service//*)&amp;&amp;!file[csc3002-lms]:services/auth-service/coverage/*&amp;&amp;!file[csc3002-lms]:services/auth-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/auth-service/tests//*" />
+    <scope name="services" pattern="(file[csc3002-lms]:services/assignment-service//*||file[csc3002-lms]:services/auth-service//*||file[csc3002-lms]:services/content-service//*||file[csc3002-lms]:services/course-service//*||file[csc3002-lms]:services/localization-service//*||file[csc3002-lms]:services/notification-service//*||file[csc3002-lms]:services/submission-service//*||file[csc3002-lms]:services/user-service//*)&amp;&amp;!file[csc3002-lms]:services/user-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/notification-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/course-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/auth-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/assignment-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/content-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/localization-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/submission-service/coverage//*&amp;&amp;!file[csc3002-lms]:services/assignment-service/tests//*&amp;&amp;!file[csc3002-lms]:services/user-service/tests//*&amp;&amp;!file[csc3002-lms]:services/submission-service/tests//*&amp;&amp;!file[csc3002-lms]:services/notification-service/tests//*&amp;&amp;!file[csc3002-lms]:services/localization-service/tests//*&amp;&amp;!file[csc3002-lms]:services/course-service/tests//*&amp;&amp;!file[csc3002-lms]:services/content-service/tests//*&amp;&amp;!file[csc3002-lms]:services/auth-service/tests//*" />
   </component>
   <component name="PackageJsonUpdateNotifier">
     <dismissed value="$PROJECT_DIR$/package.json" />
@@ -108,7 +123,7 @@
     "Vitest.sanity test.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.github.patou.gitmoji.migration-offered": "true",
-    "git-widget-placeholder": "development",
+    "git-widget-placeholder": "master",
     "javascript.nodejs.core.library.configured.version": "25.9.0",
     "javascript.nodejs.core.library.typings.version": "25.6.0",
     "javascript.preferred.runtime.type.id": "node",
@@ -128,6 +143,7 @@
     "npm.frontend > start.executor": "Run",
     "npm.frontend > test.executor": "Run",
     "npm.gateway > dev.executor": "Run",
+    "npm.gateway > start.executor": "Run",
     "npm.localization-service > dev.executor": "Run",
     "npm.submission-service > dev.executor": "Run",
     "npm.user-service > dev.executor": "Run",
@@ -152,7 +168,7 @@
       <recent name="$PROJECT_DIR$/Dockerfile.template" />
     </key>
   </component>
-  <component name="RunManager" selected="Vitest.LocalizationService (unit)">
+  <component name="RunManager" selected="npm.gateway &gt; start">
     <configuration name="Course API" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <vitest-package value="$PROJECT_DIR$/services/course-service/node_modules/vitest" />
@@ -192,49 +208,46 @@
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="sanity test" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <vitest-package value="$PROJECT_DIR$/services/localization-service/node_modules/vitest" />
-      <working-dir value="$PROJECT_DIR$/services/localization-service" />
-      <vitest-options value="--run" />
-      <envs />
-      <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/services/localization-service/tests/sanity.test.ts" />
-      <test-names>
-        <test-name value="sanity test" />
-      </test-names>
-      <method v="2" />
-    </configuration>
     <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
       <deployment type="docker-compose.yml">
         <settings />
       </deployment>
       <method v="2" />
     </configuration>
-    <configuration name="coverage" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
-      <package-json value="$PROJECT_DIR$/package.json" />
+    <configuration name="gateway &gt; dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/gateway/package.json" />
       <command value="run" />
       <scripts>
-        <script value="coverage" />
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="gateway &gt; start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/gateway/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
       </scripts>
       <node-interpreter value="project" />
       <envs />
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="npm.coverage" />
+      <item itemvalue="npm.gateway &gt; dev" />
+      <item itemvalue="npm.gateway &gt; start" />
       <item itemvalue="Vitest.LocalizationService (unit)" />
       <item itemvalue="Vitest.localization app api" />
       <item itemvalue="Vitest.Course API" />
-      <item itemvalue="Vitest.sanity test" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="npm.gateway &gt; start" />
+        <item itemvalue="npm.gateway &gt; dev" />
         <item itemvalue="Vitest.LocalizationService (unit)" />
         <item itemvalue="Vitest.localization app api" />
         <item itemvalue="Vitest.Course API" />
-        <item itemvalue="Vitest.sanity test" />
-        <item itemvalue="npm.coverage" />
       </list>
     </recent_temporary>
   </component>
@@ -296,6 +309,7 @@
       <workItem from="1776797218791" duration="5120000" />
       <workItem from="1776964964634" duration="5032000" />
       <workItem from="1777045610265" duration="10505000" />
+      <workItem from="1777233714347" duration="5540000" />
     </task>
     <task id="LOCAL-00001" summary=":sparkles: notification service start and add run configs to idea">
       <option name="closed" value="true" />

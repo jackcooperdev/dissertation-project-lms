@@ -7,6 +7,7 @@ export function createServiceProxy(opts: {
   rewritePrefix: string;
   serviceName: string;
   serviceSecret: string;
+  services:Object;
 }) {
   return createProxyMiddleware({
     target: opts.target,
@@ -35,6 +36,11 @@ export function createServiceProxy(opts: {
         );
 
         proxyReq.setHeader("Authorization", `Bearer ${serviceToken}`);
+        const gatewayPaths = (req as any).gatewayPaths;
+        console.log(gatewayPaths);
+          const encoded = Buffer.from(JSON.stringify(opts.services), "utf8").toString("base64url");
+          proxyReq.setHeader("X-System-Paths", encoded);
+
         const systemConfig = (req as any).systemConfig;
         if (systemConfig) {
           // Single compact header for full object

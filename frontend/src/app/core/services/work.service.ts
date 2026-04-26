@@ -31,8 +31,8 @@ export interface AssignmentUpdateResponse {
 })
 
 export class WorkService {
-
-  private api = 'http://localhost:8080/api/assignment';
+  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
+  private api = `${this.BASE_URL}/api/assignment`;
   private assignments: any[] = [];
   private quizzes: any[] [];
   private assignUpdated = new Subject<{ assignments: any[], quizzes: any[] }>();
@@ -41,7 +41,7 @@ export class WorkService {
   }
 
   getAssignmentList(course: string) {
-    this.http.get<{ assignments: any, quizzes: any }>(`http://localhost:8080/api/assignment?courseId=${course}`)
+    this.http.get<{ assignments: any, quizzes: any }>(`${this.BASE_URL}/api/assignment?courseId=${course}`)
       .subscribe(test => {
         this.assignments = test.assignments;
         this.quizzes = test.quizzes
@@ -56,7 +56,7 @@ export class WorkService {
   updateConfig(type:string,data:object) {
     console.log('CALL')
     return this.http.put<{ ok: boolean }>(
-      `http://localhost:8080/api/config?type=${type}`,data
+      `${this.BASE_URL}/api/config?type=${type}`,data
     ).pipe(
       map((res: { ok: boolean; }) => res.ok)
     );
@@ -64,7 +64,7 @@ export class WorkService {
 
   getAssignment(courseId: string, assignmentId: string) {
     return this.http.get<{ assignment: any }>(
-      `http://localhost:8080/api/assignment?assignmentId=${assignmentId}`
+      `${this.BASE_URL}/api/assignment?assignmentId=${assignmentId}`
     ).pipe(
       map((res: { assignment: any; }) => res.assignment)
     );
@@ -72,7 +72,7 @@ export class WorkService {
 
   getFileURL(fileID: string) {
     return this.http.get<{ url: any }>(
-      `http://localhost:8080/api/content/${fileID}`
+      `${this.BASE_URL}/api/content/${fileID}`
     ).pipe(
       map((res: { url: any; }) => res.url)
     );
@@ -80,14 +80,14 @@ export class WorkService {
 
   getPrivConfig() {
     return this.http.get<{ data: any }>(
-      `http://localhost:8080/api/config/private`
+      `${this.BASE_URL}/api/config/private`
     ).pipe(
       map((res: { data: any; }) => res.data)
     );
   }
   getUserList() {
     return this.http.get<{ users: any }>(
-      `http://localhost:8080/api/user/getall`
+      `${this.BASE_URL}/api/user/getall`
     ).pipe(
       map((res: { users: any; }) => res.users)
     );
@@ -95,7 +95,7 @@ export class WorkService {
 
   promoteDemote(type:any,id:any) {
     return this.http.post<{ message: any }>(
-      `http://localhost:8080/api/user/${type}`,{user:id},
+      `${this.BASE_URL}/api/user/${type}`,{user:id},
     ).pipe(
       map((res: { message: any; }) => res.message)
     );
@@ -131,7 +131,7 @@ export class WorkService {
 
     return this.http.post<{
       message: any
-    }>(`http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`, data);
+    }>(`${this.BASE_URL}/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`, data);
   }
 
   sendQuiz(answers: any, assignmentId: string) {
@@ -153,7 +153,7 @@ export class WorkService {
     };
     return this.http.post<{
       message: any
-    }>(`http://localhost:8080/api/submission?&assignmentId=${assignmentId}`, data);
+    }>(`${this.BASE_URL}/api/submission?&assignmentId=${assignmentId}`, data);
 
   }
 
@@ -164,7 +164,7 @@ export class WorkService {
 
     return this.http.put<{
       message: any
-    }>(`http://localhost:8080/api/submission/${subId}/grade`, data);
+    }>(`${this.BASE_URL}/api/submission/${subId}/grade`, data);
   }
 
   gradeQuizQuestion(subId: string | undefined, question: string | undefined, grade: string | null) {
@@ -174,17 +174,17 @@ export class WorkService {
 
     return this.http.put<{
       message: any
-    }>(`http://localhost:8080/api/submission/changeQMark?id=${subId}&question=${question}`, data);
+    }>(`${this.BASE_URL}/api/submission/changeQMark?id=${subId}&question=${question}`, data);
   }
 
   getSubmission(courseId: string, assignmentId: string, userRole: string | null) {
     if (userRole === 'instructor') {
       return this.http.get<AssignmentSubmissionResponse>(
-        `http://localhost:8080/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`
+        `${this.BASE_URL}/api/submission?courseId=${courseId}&assignmentId=${assignmentId}`
       )
     } else {
       return this.http.get<AssignmentSubmissionResponse>(
-        `http://localhost:8080/api/submission/self?courseId=${courseId}&assignmentId=${assignmentId}`
+        `${this.BASE_URL}/api/submission/self?courseId=${courseId}&assignmentId=${assignmentId}`
       )
     }
 
