@@ -10,6 +10,28 @@ export function userRouter(user:UserService) {
         return res.status(200).json(userData);
     })
 
+    r.get("/getall",requireServiceRole('admin'),async (req: any, res: any) => {
+
+        let userData = await user.getAllUsers(req.headers['x-user-id']);
+        return res.status(200).json({users: userData});
+    })
+
+    r.post("/promote",requireServiceRole('admin'),async (req: any, res: any) => {
+        let userData = await user.promoteUser(req.body.user);
+        return res.status(200).json({message:'OK'});
+    })
+
+    r.post("/demote",requireServiceRole('admin'),async (req: any, res: any) => {
+        let userData = await user.demoteUser(req.body.user);
+        return res.status(200).json({message:'OK'});
+    })
+
+    r.get("/self",requireServiceRole('admin','instructor','student'),async (req: any, res: any) => {
+        let user2 = req.headers['x-user-id'];
+        let userData = await user.getUserData(user2);
+        return res.status(200).json(userData);
+    })
+
     r.get("/self",requireServiceRole('admin','instructor','student'),async (req: any, res: any) => {
         let user2 = req.headers['x-user-id'];
         let userData = await user.getUserData(user2);

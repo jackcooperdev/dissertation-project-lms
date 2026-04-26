@@ -36,13 +36,11 @@ export class AdminPanelComponent implements OnInit {
 
 
   instructors: AdminUser[] = [
-    {_id: '1', name: 'Jane Smith', email: 'jane@example.com'},
-    {_id: '2', name: 'John Doe', email: 'john@example.com'}
+
   ];
 
   students: AdminUser[] = [
-    {_id: '3', name: 'Alice Brown', email: 'alice@example.com'},
-    {_id: '4', name: 'Tom Wilson', email: 'tom@example.com'}
+
   ];
 
   ngOnInit() {
@@ -52,6 +50,22 @@ export class AdminPanelComponent implements OnInit {
         this.allowedDomains = data.allowed_domains;
         this.lmsName.setValue(data.name);
         this.forceEmailVerification.setValue(data.require_verification);
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
+
+    this.workService.getUserList().subscribe({
+      next: (data) => {
+        for (let idx of data) {
+          if (!idx.roles.includes('instructor')) {
+            this.students.push(idx)
+          } else {
+            this.instructors.push(idx)
+          }
+        }
+       console.log(data);
       },
       error: (err: Error) => {
         console.error(err);
@@ -126,10 +140,26 @@ export class AdminPanelComponent implements OnInit {
   demoteToStudent(user: AdminUser): void {
     this.instructors = this.instructors.filter(u => u._id !== user._id);
     this.students = [...this.students, user];
+    this.workService.promoteDemote('demote',user._id).subscribe({
+      next: () => {
+        console.log('saved')
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
   }
 
   promoteToInstructor(user: AdminUser): void {
     this.students = this.students.filter(u => u._id !== user._id);
     this.instructors = [...this.instructors, user];
+    this.workService.promoteDemote('promote',user._id).subscribe({
+      next: () => {
+        console.log('saved')
+      },
+      error: (err: Error) => {
+        console.error(err);
+      }
+    })
   }
 }

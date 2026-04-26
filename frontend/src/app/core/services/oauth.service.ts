@@ -33,13 +33,14 @@ export class OAuthWrapperService {
     });
 
     console.log(this.application_name)
-
     this.oauth.setStorage(localStorage);
     this.oauth.configure(authConfig);
 
     await this.oauth.loadDiscoveryDocument();
 
     await this.oauth.tryLogin();
+
+    console.log(this.oauth.getAccessToken())
 
     this.oauth.setupAutomaticSilentRefresh();
 

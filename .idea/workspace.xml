@@ -4,45 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":construction: admin panel continted">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/csc3002-lms.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/db-forest-config.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/assignment_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/auth_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/content_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/course_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/frontend___start.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/gateway___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/localization_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/submission_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations/user_service___dev.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/watcherTasks.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/angular.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package-lock.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-list/assignment-list.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-list/assignment-list.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/module-list/module-list.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/module-list/module-list.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/quiz-list/quiz-list.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/quiz-list/quiz-list.component.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/main.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/tests/api/gateway.app.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/tests/api/gateway.app.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/tests/api/gateway.auth.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/tests/api/gateway.auth.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/tests/unit/proxy.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/tests/unit/proxy.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pnpm-lock.yaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pnpm-workspace.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-workspace.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/auth-service/tests/api/auth.app.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/auth-service/tests/api/auth.app.test.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/services/course-service/tests/api/course.api.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/tests/api/course.api.test.ts" afterDir="false" />
+    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":test_tube: Fix Tests">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/oauth.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/oauth.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/work.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/work.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/admin-panel/admin-panel.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/admin-panel/admin-panel.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/content-service/tests/unit/require-gateway.test.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/content-service/tests/unit/require-gateway.test.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/user-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/user-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/user-service/src/application/user-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/user-service/src/application/user-service.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -131,9 +100,11 @@
     "Vitest.CourseService (unit).joinCourseByCode adds student to course.executor": "Run",
     "Vitest.Gateway Auth Boundary.executor": "Run",
     "Vitest.Gateway app API.executor": "Run",
+    "Vitest.LocalizationService (unit).executor": "Run",
     "Vitest.Submission API (internal service auth).instructor can grade submission.executor": "Run",
     "Vitest.auth app api.executor": "Run",
     "Vitest.createServiceProxy.executor": "Run",
+    "Vitest.localization app api.executor": "Run",
     "Vitest.sanity test.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.github.patou.gitmoji.migration-offered": "true",
@@ -181,7 +152,7 @@
       <recent name="$PROJECT_DIR$/Dockerfile.template" />
     </key>
   </component>
-  <component name="RunManager" selected="Vitest.Course API">
+  <component name="RunManager" selected="Vitest.LocalizationService (unit)">
     <configuration name="Course API" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <vitest-package value="$PROJECT_DIR$/services/course-service/node_modules/vitest" />
@@ -195,29 +166,29 @@
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="Gateway app API" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+    <configuration name="LocalizationService (unit)" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
-      <vitest-package value="$PROJECT_DIR$/gateway/node_modules/vitest" />
-      <working-dir value="$PROJECT_DIR$/gateway" />
+      <vitest-package value="$PROJECT_DIR$/services/localization-service/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/services/localization-service" />
       <vitest-options value="--run" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/gateway/tests/api/gateway.app.test.ts" />
+      <test-file value="$PROJECT_DIR$/services/localization-service/tests/unit/localization-service.test.ts" />
       <test-names>
-        <test-name value="Gateway app API" />
+        <test-name value="LocalizationService (unit)" />
       </test-names>
       <method v="2" />
     </configuration>
-    <configuration name="auth app api" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+    <configuration name="localization app api" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
-      <vitest-package value="$PROJECT_DIR$/services/auth-service/node_modules/vitest" />
-      <working-dir value="$PROJECT_DIR$/services/auth-service" />
+      <vitest-package value="$PROJECT_DIR$/services/localization-service/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$/services/localization-service" />
       <vitest-options value="--run" />
       <envs />
       <scope-kind value="SUITE" />
-      <test-file value="$PROJECT_DIR$/services/auth-service/tests/api/auth.app.test.ts" />
+      <test-file value="$PROJECT_DIR$/services/localization-service/tests/api/localization.app.test.ts" />
       <test-names>
-        <test-name value="auth app api" />
+        <test-name value="localization app api" />
       </test-names>
       <method v="2" />
     </configuration>
@@ -252,18 +223,18 @@
     </configuration>
     <list>
       <item itemvalue="npm.coverage" />
+      <item itemvalue="Vitest.LocalizationService (unit)" />
+      <item itemvalue="Vitest.localization app api" />
       <item itemvalue="Vitest.Course API" />
-      <item itemvalue="Vitest.Gateway app API" />
-      <item itemvalue="Vitest.auth app api" />
       <item itemvalue="Vitest.sanity test" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Vitest.LocalizationService (unit)" />
+        <item itemvalue="Vitest.localization app api" />
         <item itemvalue="Vitest.Course API" />
         <item itemvalue="Vitest.sanity test" />
         <item itemvalue="npm.coverage" />
-        <item itemvalue="Vitest.auth app api" />
-        <item itemvalue="Vitest.Gateway app API" />
       </list>
     </recent_temporary>
   </component>
@@ -323,7 +294,8 @@
       <workItem from="1776796565289" duration="461000" />
       <workItem from="1776797043067" duration="22000" />
       <workItem from="1776797218791" duration="5120000" />
-      <workItem from="1776964964634" duration="4961000" />
+      <workItem from="1776964964634" duration="5032000" />
+      <workItem from="1777045610265" duration="10505000" />
     </task>
     <task id="LOCAL-00001" summary=":sparkles: notification service start and add run configs to idea">
       <option name="closed" value="true" />
@@ -517,7 +489,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776369225081</updated>
     </task>
-    <option name="localTasksCounter" value="25" />
+    <task id="LOCAL-00025" summary=":test_tube: Fix Tests">
+      <option name="closed" value="true" />
+      <created>1776969985745</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1776969985745</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -550,7 +530,8 @@
     <MESSAGE value=":construction: flexible config" />
     <MESSAGE value=":construction: admin panel start + auth bug fixes" />
     <MESSAGE value=":construction: admin panel continted" />
-    <option name="LAST_COMMIT_MESSAGE" value=":construction: admin panel continted" />
+    <MESSAGE value=":test_tube: Fix Tests" />
+    <option name="LAST_COMMIT_MESSAGE" value=":test_tube: Fix Tests" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

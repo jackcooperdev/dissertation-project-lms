@@ -85,6 +85,21 @@ export class WorkService {
       map((res: { data: any; }) => res.data)
     );
   }
+  getUserList() {
+    return this.http.get<{ users: any }>(
+      `http://localhost:8080/api/user/getall`
+    ).pipe(
+      map((res: { users: any; }) => res.users)
+    );
+  }
+
+  promoteDemote(type:any,id:any) {
+    return this.http.post<{ message: any }>(
+      `http://localhost:8080/api/user/${type}`,{user:id},
+    ).pipe(
+      map((res: { message: any; }) => res.message)
+    );
+  }
 
   updateContent(body: any, id: any): Observable<any> {
     return this.http.put<any>(`${this.api}/${id}/content`, body).pipe(

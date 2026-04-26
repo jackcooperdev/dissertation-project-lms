@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from "vitest";
+  import { describe, it, expect, beforeEach, vi } from "vitest";
 import type { Request, Response, NextFunction } from "express";
 import * as jwt from "jsonwebtoken";
 import { requireInternalService } from "../../src/security/require-gateway.js";
