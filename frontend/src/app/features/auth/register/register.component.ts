@@ -1,0 +1,63 @@
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {FormControl, Validators} from '@angular/forms';
+import {OAuthWrapperService} from '../../../core/services/oauth.service';
+
+@Component({
+  selector: 'app-register',
+  templateUrl: './register.component.html',
+  styleUrl: './register.component.scss',
+  standalone: false
+})
+export class RegisterComponent {
+
+
+  constructor( private router: Router, private auth:OAuthWrapperService) {
+  }
+
+  name = new FormControl('', [Validators.required]);
+  email = new FormControl('', [Validators.required, Validators.email]);
+  password = new FormControl('', [Validators.required, Validators.minLength(8)]);
+  confirmPassword = new FormControl('', [Validators.required]);
+
+  error: string | null = null;
+
+  get passwordMismatch(): boolean {
+    return <boolean>(
+      this.password.value &&
+      this.confirmPassword.value &&
+      this.password.value !== this.confirmPassword.value
+    );
+  }
+
+
+
+
+  submit() {
+    this.error = null;
+
+    if (
+      this.email.invalid ||
+      this.name.invalid ||
+      this.password.invalid ||
+      this.confirmPassword.invalid ||
+      this.passwordMismatch
+    ) {
+      return;
+    }
+
+   this.auth.register({
+      email: this.email.value!,
+      name: this.name.value!,
+      password: this.password.value!,
+    }).subscribe({
+      next: () => {
+        this.auth.login();
+      },
+      error: (err: Error) => {
+        this.error = err.message;
+      }
+    });
+  }
+
+}

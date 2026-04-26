@@ -1,0 +1,58 @@
+<div class="auth-container">
+  <mat-card appearance="outlined" class="auth-card">
+    <h1 class="title">{{'AUTH.SIGN_IN' | translate}}</h1>
+
+    <form (ngSubmit)="submit()" autocomplete="off">
+      @if (error) {
+        <mat-error class="form-error">
+          {{ error }}
+        </mat-error>
+      }
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
+        <input
+          (blur)="updateErrorMessage()"
+          [formControl]="email"
+          matInput
+          required
+        />
+        @if (email.invalid && email.touched) {
+          <mat-error>{{ 'AUTH.EMAIL_REQ' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.PASSWORD' | translate }}</mat-label>
+        <input
+          (blur)="updatePassMessage()"
+          [formControl]="pass"
+          matInput
+          required
+          type="password"
+        />
+        @if (pass.invalid && pass.touched) {
+          <mat-error>{{ 'AUTH.PASS_REQ' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        class="full-width sign-in-btn"
+        color="primary"
+        mat-flat-button
+        type="submit"
+      >
+       {{ 'AUTH.SIGN_IN' | translate }}
+      </button>
+
+      <button
+        class="full-width sign-in-btn"
+        mat-stroked-button
+        routerLink="/register"
+        type="button"
+      >
+       {{ 'AUTH.NO_ACCOUNT' | translate }}
+      </button>
+    </form>
+
+  </mat-card>
+</div>

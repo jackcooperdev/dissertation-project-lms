@@ -1,0 +1,152 @@
+<div class="module-page">
+
+  @if (modInformation.title !== 'MAIN_PAGE') {
+    <h1 class="page-title">{{modInformation.title}}</h1>
+  }
+
+  <!-- EDITOR -->
+  @if (isInstructor) {
+    @if (userLang === 'en') {
+      <div class="section-card editor-card">
+        <div class="section-header"> {{ 'MODULE.EDITOR' | translate }}</div>
+
+        <div class="markdown-split">
+          <div class="preview">
+            <markdown [data]="markdownPreview"></markdown>
+          </div>
+
+          <ejs-richtexteditor
+            (input)="onEditorChange($event)"
+            [editorMode]="'Markdown'"
+            [toolbarSettings]="toolbarSettings"
+            [value]="markdownContent"
+            height="400px">
+          </ejs-richtexteditor>
+        </div>
+
+        <button mat-flat-button color="primary"
+                (click)="saveModule()"
+                [disabled]="!saveUnlocked">
+          {{ 'GENERIC.SAVE_CHANGE' | translate }}
+        </button>
+      </div>
+    }
+  }
+
+  <!-- FILE UPLOAD -->
+  @if (isInstructor) {
+    <div class="section-card">
+
+      <div class="section-header"> {{ 'MODULE.FILES' | translate }}</div>
+
+      <div
+        (dragleave)="onDragLeave($event)"
+        (dragover)="onDragOver($event)"
+        (drop)="onDrop($event)"
+        [class.dragging]="isDragging"
+        class="drop-zone"
+      >
+        <mat-icon>upload_file</mat-icon>
+
+        <p>
+          {{ 'FILE.DRAG_DROP' | translate }}
+          <br/>
+          {{ 'GENERIC.OR' | translate }}
+        </p>
+
+        <button
+          (click)="fileInput.click()"
+          color="primary"
+          mat-stroked-button
+        >
+          {{ 'FILE.BROWSE' | translate }}
+        </button>
+
+        <input
+          #fileInput
+          (change)="onFileSelected($event)"
+          accept="application/pdf"
+          hidden
+          multiple
+          type="file"
+        />
+      </div>
+
+      <!-- FILE LIST -->
+      @for (f of files; track f; let i = $index) {
+        <div class="file-row">
+          <mat-icon color="primary">description</mat-icon>
+          <div class="info">
+            <div class="name">{{ f.file.name }}</div>
+            <div class="size">
+              {{ f.file.size / 1024 / 1024 | number:'1.1-1' }} MB
+            </div>
+            @if (f.success) {
+              <div class="status success">
+                ✔ {{ 'FILE.UPLOADED' | translate }}
+              </div>
+            }
+            @if (f.error) {
+              <div class="status error">
+                ✖ {{ 'FILE.FAILED' | translate }}
+              </div>
+            }
+          </div>
+          @if (!f.uploading && !f.success) {
+            <button
+              (click)="removeFile(i)"
+              color="warn"
+              mat-icon-button
+            >
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+          @if (f.uploading) {
+            <mat-progress-bar
+              [value]="f.progress"
+              mode="determinate"
+            ></mat-progress-bar>
+          }
+        </div>
+      }
+
+      <button mat-raised-button color="primary" (click)="uploadAll()">
+        {{ 'FILE.UPLOAD' | translate }}
+      </button>
+
+    </div>
+  }
+
+  <!-- STUDENT VIEW -->
+  <div class="section-card">
+    @if (isInstructor) {
+      <div class="section-header">
+        {{ 'GENERIC.STUDENT' | translate }} {{ 'GENERIC.VIEW' | translate }}
+      </div>
+    }
+
+
+    <markdown [data]="markdownContent"></markdown>
+  </div>
+
+  <!-- MODULE FILES -->
+  <div class="section-card">
+    <div class="section-header">{{ 'FILE.IN_MOD' | translate }}</div>
+
+    <mat-nav-list>
+      @if (moduleFiles.length !== 0) {
+        @for (file of moduleFiles; track file) {
+          <mat-list-item (click)="openURL(file.key)">
+            <mat-icon matListItemIcon>file_present</mat-icon>
+            <div matListItemTitle>{{ file.friendlyName }}</div>
+            <div matListItemLine>{{ file.createdAt | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </mat-list-item>
+        }
+        <mat-divider></mat-divider>
+      }
+
+
+    </mat-nav-list>
+  </div>
+
+</div>

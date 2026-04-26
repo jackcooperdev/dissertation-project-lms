@@ -1,0 +1,63 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>add_circle</mat-icon>
+  {{ 'COURSE.CREATE' | translate }}
+</h2>
+
+<mat-dialog-content class="dialog-content">
+
+  <form [formGroup]="form" class="form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'COURSE.TITLE' | translate }}</mat-label>
+      <input matInput formControlName="title" />
+      @if (form.controls.title.hasError('required')) {
+        <mat-error>
+          {{ 'COURSE.TITLE_REQ' | translate }}
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'COURSE.DESC' | translate }}</mat-label>
+      <textarea matInput rows="4" formControlName="description"></textarea>
+      @if (form.controls.description.hasError('required')) {
+      <mat-error>
+        {{ 'COURSE.DESC_REQ' | translate }}
+      </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'COURSE.COURSE_CODE' | translate }}</mat-label>
+      <input matInput formControlName="courseCode" />
+      <mat-hint>{{ 'GENERIC.EXAMPLE' | translate }}: ABC1234</mat-hint>
+      @if (form.controls.courseCode.hasError('required')) {
+      <mat-error>
+        {{ 'COURSE.COURSE_CODE_REQ' | translate }}
+      </mat-error>
+      }
+      @if (form.controls.courseCode.hasError('pattern')) {
+      <mat-error>
+        {{ 'COURSE.COURSE_CODE_REQ_CASE' | translate }}
+      </mat-error>
+      }
+    </mat-form-field>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="cancel()">
+    {{ 'GENERIC.CANCEL' | translate }}
+  </button>
+
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="form.invalid"
+    (click)="submit()"
+  >
+    {{ 'COURSE.CREATE' | translate }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,289 @@
+<div class="assignment-layout">
+
+  <!-- LEFT: Main Content -->
+  <section class="main">
+
+    <!-- ASSIGNMENT CONTENT -->
+    @if (assignmentData) {
+      <div class="section-card">
+        <h1 class="title">{{ assignmentData.title }}</h1>
+
+        <div class="meta">
+          <span>
+            <strong>{{ 'GENERIC.DUE' | translate }}</strong>
+            {{ assignmentData.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}
+          </span>
+
+          <span>
+            <strong>{{ 'GENERIC.MARKS' | translate }}</strong>
+            {{ assignmentData.maxMarks || 100 }}
+          </span>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="instructions">
+          <markdown [data]="markdownContent"></markdown>
+        </div>
+      </div>
+    }
+
+    <!-- INSTRUCTOR EDITOR -->
+    @if (isInstructor && userLang === 'en') {
+      <div class="section-card">
+        <div class="section-header">{{ 'ASSIGNMENT.EDIT' | translate }}</div>
+
+        <div class="markdown-split">
+          <div class="preview">
+            <markdown [data]="markdownPreview"></markdown>
+          </div>
+
+          <ejs-richtexteditor
+            (input)="onEditorChange($event)"
+            [editorMode]="'Markdown'"
+            [toolbarSettings]="toolbarSettings"
+            [value]="markdownContent"
+            height="400px">
+          </ejs-richtexteditor>
+        </div>
+
+        <button
+          mat-flat-button
+          color="primary"
+          (click)="saveModule()"
+          [disabled]="!saveUnlocked">
+          {{ 'GENERIC.SAVE_CHANGE' | translate }}
+        </button>
+      </div>
+    }
+
+    <!-- STUDENT SUBMISSIONS -->
+    @if (isInstructor) {
+      <div class="section-card">
+        <div class="section-header">
+          {{ 'SUBMISSIONS.STUDENT' | translate }}
+        </div>
+
+        <div class="table-wrapper">
+          <table mat-table [dataSource]="dataSource" class="submissions-table">
+
+            @for (column of columns; track column.key) {
+              <ng-container [matColumnDef]="column.key">
+
+                <th mat-header-cell *matHeaderCellDef>
+                  {{ column.header }}
+                </th>
+
+                <td mat-cell *matCellDef="let row">
+
+                  @switch (column.type) {
+
+                    @case ('status') {
+                      <span
+                        class="status"
+                        [class.submitted]="row.submitted"
+                        [class.not-submitted]="!row.submitted">
+                 {{ (row.submitted ? 'GENERIC.YES' : 'GENERIC.NO') | translate }}
+                      </span>
+                    }
+
+                    @case ('grade') {
+                      @if (!row.submitted) {
+                        <span class="muted">—</span>
+                      } @else if (row._editingGrade) {
+                        <input
+                          type="number"
+                          class="grade-input"
+                          min="0"
+                          max="100"
+                          [(ngModel)]="row._draftGrade"
+                          (keydown.enter)="saveGradeEdit(row)"
+                          (keydown.escape)="cancelGradeEdit(row)"
+                          (blur)="saveGradeEdit(row)"
+                        />
+                      } @else {
+                        <span
+                          class="grade editable"
+                          (click)="startGradeEdit(row, $event)">
+                          {{ row.grade !== null ? row.grade + '%' : 'ASSIGNMENT.CLICK_GRADE' | translate }}
+                        </span>
+                      }
+                    }
+
+                    @case ('files') {
+                      @if (!row.submitted || row.files.length === 0) {
+                        <span class="muted">No files</span>
+                      } @else {
+                        <!--suppress AngularForBlockNonIterableVar -->
+                        <div class="file-list">
+                          @for (file of row.files; track file._id) {
+                            <a mat-button [href]="file.key" target="_blank">
+                              {{ file.friendlyName }}
+                            </a>
+                          }
+                        </div>
+                      }
+                    }
+
+                    @default {
+                      {{ row[column.key] ?? '—' }}
+                    }
+
+                  }
+
+                </td>
+              </ng-container>
+            }
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <!--suppress JSUnusedLocalSymbols -->
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- DROP ZONE -->
+    @if (submissionData === null) {
+      <div class="section-card">
+
+        <div class="drop-zone"
+             (dragover)="onDragOver($event)"
+             (dragleave)="onDragLeave($event)"
+             (drop)="onDrop($event)"
+             [class.dragging]="isDragging">
+
+          <mat-icon>upload_file</mat-icon>
+
+          <p>
+            {{ 'FILE.DRAG_DROP' | translate }}<br />
+            {{ 'GENERIC.OR' | translate }}
+          </p>
+
+          <button mat-stroked-button color="primary"
+                  (click)="fileInput.click()">
+            {{ 'FILE.BROWSE' | translate }}
+          </button>
+
+          <input #fileInput type="file" hidden multiple
+                 (change)="onFileSelected($event)" />
+        </div>
+      </div>
+
+      <!-- FILE UPLOAD QUEUE -->
+      @for (f of files; track f; let i = $index) {
+        <div class="file-row">
+
+          <mat-icon class="file-icon" color="primary">description</mat-icon>
+
+          <div class="file-info">
+            <div class="file-name">{{ f.file.name }}</div>
+            <div class="file-size">
+              {{ f.file.size / 1024 / 1024 | number:'1.1-1' }} MB
+            </div>
+
+            @if (f.success) {
+              <div class="status success">
+                ✔ {{ 'FILE.UPLOADED' | translate }}
+              </div>
+            }
+
+            @if (f.error) {
+              <div class="status error">
+                ✖ {{ 'FILE.FAILED' | translate }}
+              </div>
+            }
+          </div>
+
+          <div class="file-actions">
+
+            @if (f.uploading) {
+              <mat-progress-bar
+                class="progress"
+                mode="determinate"
+                [value]="f.progress">
+              </mat-progress-bar>
+            }
+
+            @if (!f.uploading && !f.success) {
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="removeFile(i)">
+                <mat-icon>close</mat-icon>
+              </button>
+            }
+
+          </div>
+        </div>
+      }
+
+      <!-- ACTION BUTTONS -->
+      @if (files.length > 0) {
+        <div class="upload-actions">
+
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="uploadAll()"
+            [disabled]="uploading">
+            {{ 'FILE.UPLOAD' | translate }}
+          </button>
+
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="sendSubmission()">
+            {{ 'ASSIGNMENT.SUBMIT' | translate }}
+          </button>
+
+        </div>
+      }
+
+    }
+
+  </section>
+
+  <!-- RIGHT SIDEBAR -->
+  @if (submissionData) {
+    <aside class="sidebar">
+
+      <div class="section-card submissions-card">
+
+        <div class="section-header">
+          {{ 'SUBMISSIONS.SUBMISSION' | translate }}
+        </div>
+
+        <p class="submitted-at">
+          {{ submissionData.createdAt | date:'dd MMM yyyy \'at\' HH:mm' }}
+        </p>
+
+        <p class="grade">
+          <strong>{{ 'GENERIC.GRADE' | translate }}:</strong>
+
+          @if (submissionData.graded) {
+            {{ submissionData.grade }} / {{ assignmentData.maxMarks || 100 }}
+          } @else {
+            {{ 'SUBMISSIONS.NO_GRADE' | translate }}
+          }
+        </p>
+
+        @if (fileList.length) {
+          <div class="file-list">
+            @for (file of fileList; track file._id) {
+              <a mat-button [href]="file.key" target="_blank">
+                {{ file.friendlyName }}
+              </a>
+            }
+          </div>
+        } @else {
+          <div class="muted">No files</div>
+        }
+
+      </div>
+
+    </aside>
+  }
+
+</div>

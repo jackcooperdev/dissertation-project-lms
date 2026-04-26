@@ -1,0 +1,107 @@
+<div class="manage-container">
+
+  <h1 class="title">{{ 'MANAGE.COURSE' | translate }}</h1>
+
+  <!-- STUDENTS -->
+  @if (isInstructor) {
+    <mat-card appearance="outlined" class="section-card">
+      <h2 class="section-title">{{ 'GENERIC.STUDENTS' | translate }}</h2>
+
+      <mat-list class="entity-list">
+        @for (student of students; track student;) {
+          <mat-list-item>
+            <div class="list-row">
+              <span class="list-main">{{ student.name }}</span>
+              <span class="list-sub">{{ student.email }}</span>
+            </div>
+          </mat-list-item>
+        }
+
+      </mat-list>
+    </mat-card>
+
+
+    <!-- INSTRUCTORS -->
+    <mat-card appearance="outlined" class="section-card">
+      <h2 class="section-title">{{ 'GENERIC.INSTRUCTORS' | translate }}</h2>
+
+      <mat-list class="entity-list">
+        @for (instructor of instructors; track instructor;) {
+          <mat-list-item>
+            <div class="list-row">
+              <span class="list-main">{{ instructor.name }}</span>
+              <span class="list-sub">{{ instructor.email }}</span>
+            </div>
+          </mat-list-item>
+        }
+
+      </mat-list>
+    </mat-card>
+  }
+
+
+
+  <!-- NOTIFICATIONS -->
+  <mat-card appearance="outlined" class="section-card">
+    <h2 class="section-title">{{ 'MANAGE.NOTIF_PREF' | translate }}</h2>
+
+    <div class="notification-grid">
+
+      @if (isInstructor) {
+        <mat-slide-toggle
+          [(ngModel)]="notifications.submissions"
+          (change)="updateNotifications()">
+          <span class="toggle-label">
+            {{ 'MANAGE.STUDENT_SUBS' | translate }}
+          </span>
+        </mat-slide-toggle>
+      }
+
+      <mat-slide-toggle
+        [(ngModel)]="notifications.assignments"
+        (change)="updateNotifications()">
+        <span class="toggle-label">
+          {{ 'MANAGE.ASSIGNMENT_SUB' | translate }}
+        </span>
+      </mat-slide-toggle>
+
+      <mat-slide-toggle
+        [(ngModel)]="notifications.submissions_marked"
+        (change)="updateNotifications()">
+        <span class="toggle-label">
+          {{ 'MANAGE.SUBMISSION_MARKED' | translate }}
+        </span>
+      </mat-slide-toggle>
+
+      <mat-slide-toggle
+        [(ngModel)]="notifications.modules"
+        (change)="updateNotifications()">
+        <span class="toggle-label">
+          {{ 'MANAGE.MODULE_CREATED' | translate }}
+        </span>
+      </mat-slide-toggle>
+
+    </div>
+  </mat-card>
+
+
+  <!-- DANGER ZONE -->
+  @if (isAdmin) {
+    <mat-card appearance="outlined" class="danger-card">
+      <h2 class="danger-title">{{ 'MANAGE.DANGER_ZONE' | translate }}</h2>
+
+      <p class="danger-text">
+        {{ 'MANAGE.DELETE_WARNING' | translate }}
+      </p>
+
+      <button
+        mat-flat-button
+        color="warn"
+        (click)="deleteCourse()">
+        {{ 'MANAGE.DELETE_COURSE' | translate }}
+      </button>
+    </mat-card>
+
+
+  }
+</div>

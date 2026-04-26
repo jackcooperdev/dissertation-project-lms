@@ -1,0 +1,151 @@
+<div class="settings-container">
+
+  <h1 class="title">{{ 'ADMIN.TITLE' | translate }}</h1>
+
+  <!-- SYSTEM SETTINGS -->
+  <mat-card appearance="outlined" class="section-card">
+    <h2 class="section-title">
+      <mat-icon>settings</mat-icon>
+      {{ 'ADMIN.SYSTEM_SETTINGS' | translate }}
+    </h2>
+
+    <mat-divider></mat-divider>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'ADMIN.LMS_NAME' | translate }}</mat-label>
+      <input matInput [formControl]="lmsName">
+    </mat-form-field>
+
+    <mat-slide-toggle [formControl]="forceEmailVerification">
+      {{ 'ADMIN.FORCE_EMAIL_VERIFICATION' | translate }}
+    </mat-slide-toggle>
+
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="saveSystemSettings()"
+      [disabled]="lmsName.invalid">
+      {{ 'GENERIC.SAVE' | translate }}
+    </button>
+  </mat-card>
+
+  <!-- ALLOWED DOMAINS -->
+  <mat-card appearance="outlined" class="section-card">
+    <h2 class="section-title">
+      <mat-icon>domain</mat-icon>
+      {{ 'ADMIN.ALLOWED_EMAIL_DOMAINS' | translate }}
+    </h2>
+
+    <mat-divider></mat-divider>
+
+    <div class="domain-add-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'ADMIN.NEW_DOMAIN' | translate }}</mat-label>
+        <input matInput [formControl]="newDomain" placeholder="@example.com">
+        @if (newDomain.hasError('pattern')) {
+          <mat-error>{{ 'ADMIN.INVALID_DOMAIN' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="addDomain()"
+        [disabled]="newDomain.invalid || !newDomain.value">
+        {{ 'GENERIC.ADD' | translate }}
+      </button>
+    </div>
+
+    <div class="list-block">
+      @if (allowedDomains.length) {
+        <div class="user-list">
+          @for (domain of allowedDomains; track domain) {
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-name">{{ domain }}</div>
+              </div>
+
+              <button
+                mat-stroked-button
+                color="warn"
+                (click)="confirmRemoveDomain(domain)">
+                {{ 'GENERIC.REMOVE' | translate }}
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="empty-state">{{ 'ADMIN.NO_DOMAINS' | translate }}</p>
+      }
+    </div>
+  </mat-card>
+
+  <!-- INSTRUCTORS -->
+  <mat-card appearance="outlined" class="section-card">
+    <h2 class="section-title">
+      <mat-icon>school</mat-icon>
+      {{ 'ADMIN.INSTRUCTORS' | translate }}
+    </h2>
+
+    <mat-divider></mat-divider>
+
+    <div class="list-block">
+      @if (instructors.length) {
+        <div class="user-list">
+          @for (instructor of instructors; track instructor._id) {
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-name">{{ instructor.name }}</div>
+                <div class="user-subtitle">{{ instructor.email }}</div>
+              </div>
+
+              <button
+                mat-stroked-button
+                color="warn"
+                (click)="demoteToStudent(instructor)">
+                {{ 'ADMIN.DEMOTE_TO_STUDENT' | translate }}
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="empty-state">{{ 'ADMIN.NO_INSTRUCTORS' | translate }}</p>
+      }
+    </div>
+  </mat-card>
+
+  <!-- STUDENTS -->
+  <mat-card appearance="outlined" class="section-card">
+    <h2 class="section-title">
+      <mat-icon>groups</mat-icon>
+      {{ 'ADMIN.STUDENTS' | translate }}
+    </h2>
+
+    <mat-divider></mat-divider>
+
+    <div class="list-block">
+      @if (students.length) {
+        <div class="user-list">
+          @for (student of students; track student._id) {
+            <div class="user-row">
+              <div class="user-info">
+                <div class="user-name">{{ student.name }}</div>
+                <div class="user-subtitle">{{ student.email }}</div>
+              </div>
+
+              <button
+                mat-flat-button
+                color="primary"
+                (click)="promoteToInstructor(student)">
+                {{ 'ADMIN.PROMOTE_TO_INSTRUCTOR' | translate }}
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="empty-state">{{ 'ADMIN.NO_STUDENTS' | translate }}</p>
+      }
+    </div>
+  </mat-card>
+
+</div>

@@ -1,0 +1,199 @@
+.cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 48px 24px;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+
+  text-align: center;
+  color: #94a3b8;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.empty-state h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #e2e8f0;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.course-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(6px);
+
+  transition: all 0.2s ease;
+
+  animation: fadeInUp 0.25s ease both;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.course-accent {
+  height: 6px;
+  width: 100%;
+
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+
+  border-radius: 6px 6px 0 0;
+  margin: -16px -16px 12px -16px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card mat-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.course-card mat-card-subtitle {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.course-card mat-card-subtitle:last-of-type {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.course-icon {
+  font-size: 18px;
+  margin-right: 6px;
+  opacity: 0.8;
+}
+
+.role-badge {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+
+  border-radius: 8px;
+
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+
+  font-weight: 500;
+}
+
+.course-card mat-divider {
+  margin: 12px 0;
+  opacity: 0.3;
+}
+
+.course-card mat-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  margin-top: auto;
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.course-card mat-card-actions button {
+  font-size: 0.8rem;
+}
+
+.course-card mat-card-actions mat-icon {
+  font-size: 16px;
+  margin-right: 4px;
+}
+
+.course-card.join-card {
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.02);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  transition: all 0.2s ease;
+}
+
+.course-card.join-card:hover {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: #3b82f6;
+  color: #e0f2fe;
+}
+
+.join-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.join-icon {
+  color: #3b82f6;
+  font-size: 28px;
+}
+
+.join-text {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

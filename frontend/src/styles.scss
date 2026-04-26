@@ -1,0 +1,28 @@
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f4f2f7;
+}
+:root {
+  --app-background: var(--md-sys-color-surface-container-low, #f3f1f4);
+}
+
+.app-background {
+  background-color: var(--app-background);
+  flex: 1;
+  overflow: auto;
+}
+
+//noinspection CssUnusedSymbol
+.mat-mdc-dialog-container {
+  --mdc-dialog-container-color: #f1f5f9;
+  border-radius: 12px;
+}
+

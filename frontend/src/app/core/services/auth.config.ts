@@ -1,0 +1,15 @@
+import {AuthConfig} from 'angular-oauth2-oidc';
+
+export const authConfig: AuthConfig = {
+  issuer: "http://localhost:8080",
+  redirectUri: window.location.origin + "/auth/callback",
+  clientId: "angular-spa",
+  responseType: "code",
+  scope: "openid profile",
+  requireHttps: false,
+  disablePKCE: false,
+  showDebugInformation: true, // helps trace issues
+  strictDiscoveryDocumentValidation: false,
+  timeoutFactor:0.75,
+  sessionChecksEnabled:false,
+};

@@ -1,0 +1,75 @@
+.toolbar {
+    background: #111827;
+    color: #f9fafb;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Left section */
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* Right section */
+.toolbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  color: #f9fafb;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.2px;
+}
+.role-pill {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #e5e7eb;
+  font-weight: 500;
+}
+.avatar-button {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.avatar-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  object-fit: cover;
+}
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu-section {
+  display: flex;
+  flex-direction: column;
+}
+.toolbar {
+  background: #111827;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}

@@ -1,0 +1,65 @@
+<div class="settings-container">
+
+  <h1 class="title">{{ 'AUTH.USER_SETTINGS' | translate }}</h1>
+
+
+  <!-- PASSWORD -->
+  <mat-card appearance="outlined" class="section-card">
+
+    <h2 class="section-title"> <mat-icon>lock</mat-icon>{{ 'AUTH.CHANGE_PASSWORD' | translate }}</h2>
+    <mat-divider></mat-divider>
+    <div class="form-group">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'AUTH.CURR_PASS' | translate }}</mat-label>
+      <input matInput type="password" [formControl]="currentPassword">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'AUTH.NEW_PASS' | translate }}</mat-label>
+      <input matInput type="password" [formControl]="newPassword">
+        @if (newPassword.hasError('minlength')) {
+          <mat-error>
+            {{ 'AUTH.MIN_8' | translate }}
+          </mat-error>
+        }
+
+    </mat-form-field>
+    </div>
+
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="updatePassword()"
+      [disabled]="currentPassword.invalid || newPassword.invalid">
+      {{ 'AUTH.UPDATE_PASS' | translate }}
+    </button>
+
+  </mat-card>
+
+
+  <!-- LANGUAGE -->
+  <mat-card appearance="outlined" class="section-card">
+
+    <h2 class="section-title">{{ 'GENERIC.LANG' | translate }}</h2>
+    <mat-divider></mat-divider>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'GENERIC.WEB_LANG' | translate }}</mat-label>
+
+      <mat-select
+        [formControl]="language"
+        (selectionChange)="updateLanguage()">
+        @for (lang of languages; track lang;) {
+          <mat-option
+            [value]="lang.code">
+            {{ lang.name }}
+          </mat-option>
+        }
+
+
+      </mat-select>
+
+    </mat-form-field>
+
+  </mat-card>
+
+</div>

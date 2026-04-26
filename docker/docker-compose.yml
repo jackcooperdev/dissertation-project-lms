@@ -1,0 +1,142 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    command: ["mongod", "--quiet"]
+
+  auth:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/auth-service
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+
+  assignment:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/assignment-service
+    ports:
+      - "3001:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/assignment
+    env_file:
+      - ../.env
+
+  content:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/content-service
+    ports:
+      - "3002:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/content
+    env_file:
+      - ../.env
+
+  course:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/course-service
+    ports:
+      - "3003:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/course
+    env_file:
+      - ../.env
+
+  translate:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/localization-service
+    ports:
+      - "3004:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/translate
+    env_file:
+      - ../.env
+
+  submission:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/submission-service
+    ports:
+      - "3005:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/submission
+    env_file:
+      - ../.env
+
+  user:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/user-service
+    ports:
+      - "3006:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+
+  notify:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: services/notification-service
+    ports:
+      - "3007:3000"
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/auth
+    env_file:
+      - ../.env
+
+  gateway:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.template
+      args:
+        SERVICE_PATH: gateway
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
+
+volumes:
+  mongo_data:

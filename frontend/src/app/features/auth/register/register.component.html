@@ -1,0 +1,102 @@
+<div class="auth-container">
+  <mat-card appearance="outlined" class="auth-card">
+    <h1 class="title">{{ 'AUTH.CREATE' | translate }}</h1>
+
+    <form (ngSubmit)="submit()" autocomplete="off">
+
+      @if (error) {
+        <mat-error class="form-error">
+          {{ error }}
+        </mat-error>
+      }
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.NAME' | translate }}</mat-label>
+        <input
+          [formControl]="name"
+          matInput
+          required
+        />
+
+        @if (name.hasError('required') && name.touched) {
+          <mat-error>{{ 'AUTH.NAME_REQ' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
+        <input
+          [formControl]="email"
+          matInput
+          required
+          type="email"
+        />
+
+        @if (email.hasError('required') && email.touched) {
+          <mat-error>{{ 'AUTH.EMAIL_REQ' | translate }}</mat-error>
+        }
+
+        @if (email.hasError('email') && email.touched) {
+          <mat-error>{{ 'AUTH.VALID_EMAIL' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.PASSWORD' | translate }}</mat-label>
+        <input
+          [formControl]="password"
+          matInput
+          required
+          type="password"
+        />
+
+        @if (password.hasError('required') && password.touched) {
+          <mat-error>{{ 'AUTH.PASS_REQ' | translate }}</mat-error>
+        }
+
+        @if (password.hasError('minlength') && password.touched) {
+          <mat-error>{{ 'AUTH.PASS_CHAR' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.CONF_PASS' | translate }}</mat-label>
+        <input
+          [formControl]="confirmPassword"
+          matInput
+          required
+          type="password"
+        />
+        @if (confirmPassword.invalid && confirmPassword.touched) {
+          <mat-error>{{ 'AUTH.PASS_REQ' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      @if (passwordMismatch) {
+        <mat-error class="form-error">
+          {{ 'AUTH.PASS_NO_MATCH' | translate }}
+        </mat-error>
+      }
+      <br>
+      <button
+        class="full-width sign-in-btn"
+        color="primary"
+        mat-flat-button
+        type="submit"
+      >
+        {{ 'AUTH.REGISTER' | translate }}
+      </button>
+
+      <button
+        class="full-width sign-in-btn"
+        mat-stroked-button
+        routerLink="/login"
+        type="button"
+      >
+        {{ 'AUTH.HAVE_ACCOUNT' | translate }}
+      </button>
+
+    </form>
+  </mat-card>
+</div>

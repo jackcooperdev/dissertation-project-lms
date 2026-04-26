@@ -1,0 +1,140 @@
+.course-container {
+  display: flex;
+  height: calc(100vh - 64px);
+  width: 100%;
+  background: #1e1e2f;
+}
+
+.course-sidenav {
+  width: 280px;
+  min-width: 280px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0f172a, #111827 70%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 0;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.25);
+
+  //noinspection CssUnusedSymbol
+  .mat-mdc-list-item,
+  .mdc-list-item__primary-text,
+  .mdc-list-item__content {
+    color: #cbd5f5 !important;
+  }
+
+  mat-icon {
+    color: #cbd5f5;
+    font-size: 20px;
+  }
+}
+
+.sidenav-header {
+  padding: 0 20px 20px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.course-name {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #e2e8f0;
+  margin-bottom: 4px;
+}
+
+.course-code {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+mat-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+mat-nav-list a {
+  margin: 0 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  height: 40px;
+  padding: 0 16px;
+}
+
+//noinspection CssUnusedSymbol
+.course-sidenav .mat-mdc-list-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px;
+}
+
+//noinspection CssUnusedSymbol
+.course-sidenav .mat-mdc-list-item .mdc-list-item__graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+//noinspection CssUnusedSymbol
+.course-sidenav .mat-mdc-list-item .mdc-list-item__primary-text {
+  line-height: 1;
+  font-size: 0.95rem;
+}
+
+mat-nav-list a:hover {
+  background: rgba(255, 255, 255, 0.08);
+
+  //noinspection CssUnusedSymbol
+  .mdc-list-item__primary-text {
+    color: #f1f5f9 !important;
+  }
+}
+
+mat-nav-list a.active {
+  background: linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.3),
+      rgba(59, 130, 246, 0.15)
+  );
+  box-shadow: inset 4px 0 0 #3b82f6;
+
+  //noinspection CssUnusedSymbol
+  .mdc-list-item__primary-text {
+    color: #93c5fd !important;
+    font-weight: 600;
+  }
+}
+
+mat-sidenav-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: #1e1e2f;
+}
+
+.tab-content {
+  padding: 32px;
+  flex: 1;
+  overflow: auto;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+//noinspection CssUnusedSymbol
+:host ::ng-deep .course-sidenav .mdc-list-item__primary-text {
+  color: #cbd5f5 !important;
+}
+

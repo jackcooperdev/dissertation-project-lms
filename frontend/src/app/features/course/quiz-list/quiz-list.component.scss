@@ -1,0 +1,131 @@
+:host {
+  display: block;
+}
+
+mat-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+//noinspection CssUnusedSymbol
+.mat-expansion-panel {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+
+  border-radius: 16px !important;
+  overflow: hidden;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transition: all 0.2s ease;
+}
+
+//noinspection CssUnusedSymbol
+.mat-expansion-panel:hover {
+  transform: translateY(-2px);
+}
+
+
+//noinspection CssUnusedSymbol
+::ng-deep .mat-expansion-panel-header {
+  padding: 18px 20px !important;
+}
+
+//noinspection CssUnusedSymbol
+::ng-deep .mat-expansion-panel-header-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e2e8f0 !important;
+}
+
+
+mat-nav-list {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+
+a.mat-list-item {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+  padding: 14px 20px;
+
+  border-top: 1px solid rgba(255,255,255,0.05);
+
+  background: transparent !important;
+  color: #e2e8f0 !important;
+
+  transition: all 0.2s ease;
+}
+
+a.mat-list-item:hover {
+  background: rgba(59,130,246,0.08) !important;
+}
+
+
+//noinspection CssUnusedSymbol
+.mat-mdc-list-item-icon,
+a.mat-list-item mat-icon {
+  color: #60a5fa !important;
+}
+
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #f1f5f9;
+}
+
+.description {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+
+mat-divider {
+  border-color: rgba(255,255,255,0.06) !important;
+}
+
+
+.no-quizzes-card {
+  text-align: center;
+
+  padding: 60px 20px;
+
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.1);
+
+  color: #94a3b8;
+}
+
+
+.sign-in-btn {
+  border-radius: 10px;
+  padding: 10px 18px;
+
+  font-weight: 500;
+  text-transform: none;
+
+  background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+  color: white !important;
+
+  box-shadow: 0 6px 18px rgba(59,130,246,0.25);
+  transition: all 0.2s ease;
+}
+
+.sign-in-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(59,130,246,0.35);
+}
+
+
+//noinspection CssUnusedSymbol
+::ng-deep .mat-mdc-list-item .mdc-list-item__primary-text,
+::ng-deep .mat-mdc-list-item .mdc-list-item__secondary-text {
+  color: #e2e8f0 !important;
+}

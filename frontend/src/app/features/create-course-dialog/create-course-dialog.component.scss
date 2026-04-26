@@ -1,0 +1,48 @@
+
+:host {
+  display: block;
+}
+
+
+
+.dialog-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+
+.dialog-content {
+  padding-top: 4px;
+}
+
+
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+
+
+.dialog-actions {
+  margin-top: 8px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+
+
+.dialog-actions button + button {
+  margin-left: 8px;
+}

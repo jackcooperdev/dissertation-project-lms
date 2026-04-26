@@ -1,0 +1,81 @@
+<mat-accordion multi>
+  @if (overdue.length !== 0) {
+
+
+    <mat-expansion-panel hideToggle [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title> {{ 'QUIZ.OVERDUE' | translate }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        @for (assignments of overdue; track assignments.title) {
+          <a mat-list-item routerLink="../quiz/{{assignments._id}}">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div class="title">{{ assignments.title }}</div>
+            <div class="description">{{ 'GENERIC.DUE' | translate }} {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </a>
+          <mat-divider></mat-divider>
+        }
+      </mat-nav-list>
+    </mat-expansion-panel>
+  }
+
+  @if (activeAssignments.length !== 0) {
+    <mat-expansion-panel hideToggle [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title> {{ 'QUIZ.ACTIVE' | translate }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        @for (assignments of activeAssignments; track assignments.title) {
+          <a mat-list-item routerLink="../quiz/{{assignments._id}}">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div class="title">{{ assignments.title }}</div>
+            <div class="description">{{ 'GENERIC.DUE' | translate }} {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </a>
+          <mat-divider></mat-divider>
+        }
+
+      </mat-nav-list>
+
+    </mat-expansion-panel>
+  }
+
+  @if (pastAssignments.length !== 0) {
+    <mat-expansion-panel hideToggle [expanded]="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title> {{ 'QUIZ.PAST' | translate }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        @for (assignments of pastAssignments; track assignments.title) {
+          <a mat-list-item routerLink="../quiz/{{assignments._id}}">
+            <mat-icon matListItemIcon>menu_book</mat-icon>
+            <div class="title">{{ assignments.title }}</div>
+            <div class="description">{{ 'GENERIC.DUE' | translate }} {{ assignments.dueDate | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+          </a>
+          <mat-divider></mat-divider>
+        }
+
+      </mat-nav-list>
+
+    </mat-expansion-panel>
+  }
+
+  @if (overdue.length === 0 && activeAssignments.length === 0 && pastAssignments.length === 0) {
+    <div class="section-card no-quizzes-card">
+      <p>{{ 'QUIZ.NONE_YET' | translate }}</p>
+    </div>
+  }
+
+
+</mat-accordion>
+<br>
+@if (isInstructor) {
+
+  <button
+        class="full-width sign-in-btn"
+        mat-stroked-button
+        (click)="openCreateDialog()"
+        type="button"
+      >
+        {{ 'QUIZ.CREATE' | translate }}
+      </button>
+}

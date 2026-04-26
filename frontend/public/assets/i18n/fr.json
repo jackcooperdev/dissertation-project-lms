@@ -1,0 +1,75 @@
+{
+  "AUTH": {
+    "SIGN_IN": "Se connecter",
+    "LOGIN": "Connexion",
+    "LOGOUT": "Déconnexion",
+    "REGISTER": "S’inscrire",
+    "EMAIL": "E-mail",
+    "PASSWORD": "Mot de passe",
+    "NO_ACCOUNT": "Vous n’avez pas de compte ?",
+    "CREATE": "Créer un compte",
+    "NAME": "Nom",
+    "CONF_PASS": "Confirmer le mot de passe",
+    "NAME_REQ": "Le nom est requis",
+    "EMAIL_REQ": "L’e-mail est requis",
+    "HAVE_ACCOUNT": "Vous avez déjà un compte ?",
+    "PASS_CHAR": "Le mot de passe doit contenir au moins 8 caractères",
+    "PASS_NO_MATCH": "Les mots de passe ne correspondent pas"
+  },
+  "GENERIC": {
+    "DASHBOARD": "Tableau de bord",
+    "MODULES": "Modules",
+    "ASSIGNMENTS": "Devoirs",
+    "CANCEL": "Annuler",
+    "JOIN": "Rejoindre",
+    "EXAMPLE": "Exemple",
+    "MAIN_PAGE": "Page principale",
+    "SAVE_CHANGE": "Enregistrer les modifications",
+    "TYPE": "Type",
+    "OR": "Ou",
+    "STUDENT": "Étudiant",
+    "OK": "Ok",
+    "GRADE": "Note",
+    "DUE": "À rendre",
+    "MARKS": "Points"
+  },
+  "FILE": {
+    "DRAG_DROP": "Glissez-déposez des fichiers PDF ici",
+    "BROWSE": "Parcourir les fichiers",
+    "UPLOAD": "Téléverser",
+    "FAILED": "Échec",
+    "UPLOADED": "Téléversé",
+    "FILE": "Fichier",
+    "FILE_MULTIPLE": "s",
+    "IN_MOD": "Fichiers dans le module",
+    "DOWNLOAD": "Télécharger"
+  },
+  "MODULE": {
+    "CREATE_CAT": "Créer une catégorie",
+    "CREATE_MODULE": "Créer un module"
+  },
+  "SUBMISSIONS": {
+    "STUDENT": "Soumissions des étudiants",
+    "SUBMISSION": "Soumission",
+    "NO_GRADE": "Pas encore noté"
+  },
+  "ASSIGNMENT": {
+    "ACTIVE": "Devoirs actifs",
+    "OVERDUE": "Devoirs en retard",
+    "PAST": "Devoirs passés",
+    "CREATE": "Créer un devoir",
+    "SUBMIT": "Soumettre le devoir"
+  },
+  "COURSE": {
+    "CREATE": "Créer un cours",
+    "JOIN": "Rejoindre un cours",
+    "JOIN_CODE": "Code d’inscription",
+    "COURSE_CODE_REQ_CASE": "Utilisez des lettres majuscules, des chiffres ou des tirets",
+    "TITLE": "Titre du cours",
+    "TITLE_REQ": "Le titre est requis",
+    "DESC": "Description",
+    "DESC_REQ": "La description est requise",
+    "COURSE_CODE": "Code du cours",
+    "COURSE_CODE_REQ": "Le code du cours est requis"
+  }
+}

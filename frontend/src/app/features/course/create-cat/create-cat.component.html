@@ -1,0 +1,38 @@
+@if (!data.isMod) {
+  <h2 mat-dialog-title>{{ 'MODULE.CREATE_CAT' | translate }}</h2>
+} @else {
+  <h2 mat-dialog-title>{{ 'MODULE.CREATE_MODULE' | translate }}</h2>
+}
+
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>{{ 'AUTH.NAME' | translate }}</mat-label>
+    <input matInput [formControl]="name" />
+    @if (name.invalid) {
+      <mat-error>{{ 'AUTH.NAME_REQ' | translate }}</mat-error>
+    }
+
+  </mat-form-field>
+  @if (data.isMod) {
+     <mat-form-field appearance="outline"  style="width: 100%">
+    <mat-label>{{ 'GENERIC.TYPE' | translate }}</mat-label>
+    <mat-select [formControl]="select">
+      @for (opt of data.cats; track opt) {
+        <mat-option [value]="opt._id">
+          {{ opt.title }}
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  }
+
+</mat-dialog-content>
+
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">{{ 'GENERIC.CANCEL' | translate }}</button>
+  <button mat-flat-button color="primary" (click)="submit()" [disabled]="name.invalid">
+    {{ 'GENERIC.OK' | translate }}
+  </button>
+</mat-dialog-actions>
