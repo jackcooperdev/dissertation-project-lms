@@ -31,7 +31,7 @@ export interface AssignmentUpdateResponse {
 })
 
 export class WorkService {
-  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
+  private BASE_URL:any ='http://localhost:8080';
   private api = `${this.BASE_URL}/api/assignment`;
   private assignments: any[] = [];
   private quizzes: any[] [];

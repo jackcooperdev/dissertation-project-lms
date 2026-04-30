@@ -5,113 +5,511 @@
       <ServerVersion>7.0.31</ServerVersion>
     </root>
     <schema id="2" parent="1" name="admin"/>
-    <schema id="3" parent="1" name="assignment"/>
+    <schema id="3" parent="1" name="assignment">
+      <LastIntrospectionLocalTimestamp>2026-04-30.01:16:22</LastIntrospectionLocalTimestamp>
+    </schema>
     <schema id="4" parent="1" name="auth">
       <LastIntrospectionLocalTimestamp>2026-04-25.04:09:07</LastIntrospectionLocalTimestamp>
     </schema>
     <schema id="5" parent="1" name="config"/>
     <schema id="6" parent="1" name="content"/>
-    <schema id="7" parent="1" name="course"/>
+    <schema id="7" parent="1" name="course">
+      <LastIntrospectionLocalTimestamp>2026-04-29.18:40:33</LastIntrospectionLocalTimestamp>
+    </schema>
     <schema id="8" parent="1" name="local"/>
     <schema id="9" parent="1" name="submission"/>
     <schema id="10" parent="1" name="system">
       <LastIntrospectionLocalTimestamp>2026-04-25.04:23:37</LastIntrospectionLocalTimestamp>
     </schema>
-    <table id="11" parent="4" name="users"/>
-    <table id="12" parent="10" name="infos"/>
-    <column id="13" parent="11" name="_id">
+    <table id="11" parent="3" name="assignments"/>
+    <table id="12" parent="3" name="questions"/>
+    <table id="13" parent="3" name="quizzes"/>
+    <table id="14" parent="4" name="users"/>
+    <table id="15" parent="7" name="categories"/>
+    <table id="16" parent="7" name="courses"/>
+    <table id="17" parent="7" name="modules"/>
+    <table id="18" parent="10" name="infos"/>
+    <column id="19" parent="11" name="_id">
       <Position>1</Position>
       <StoredType>ObjectId|12s</StoredType>
     </column>
-    <column id="14" parent="11" name="__v">
+    <column id="20" parent="11" name="anonymous">
+      <Position>1</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="21" parent="11" name="course">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="22" parent="11" name="createdBy">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="23" parent="11" name="maxMarks">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="24" parent="11" name="submissionMetaData">
+      <Position>1</Position>
+      <StoredType>Object|4999544s</StoredType>
+    </column>
+    <column id="25" parent="11" name="updatedAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="26" parent="11" name="__v">
       <Position>2</Position>
       <StoredType>Int32|4s</StoredType>
     </column>
-    <column id="15" parent="11" name="createdAt">
+    <column id="27" parent="11" name="createdAt">
+      <Position>2</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="28" parent="11" name="description">
+      <Position>2</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="29" parent="11" name="submissionMetaData.mimeTypesAllowed">
+      <Position>2</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="30" parent="11" name="dueDate">
       <Position>3</Position>
       <StoredType>ISODate|91s</StoredType>
     </column>
-    <column id="16" parent="11" name="email">
+    <column id="31" parent="11" name="submissionMetaData.retainVersions">
+      <Position>3</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="32" parent="11" name="locked">
+      <Position>4</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="33" parent="11" name="timeLimit">
       <Position>4</Position>
       <StoredType>String|12s</StoredType>
     </column>
-    <column id="17" parent="11" name="name">
+    <column id="34" parent="11" name="title">
       <Position>5</Position>
       <StoredType>String|12s</StoredType>
     </column>
-    <column id="18" parent="11" name="passwordHash">
+    <column id="35" parent="11" name="type">
       <Position>6</Position>
       <StoredType>String|12s</StoredType>
     </column>
-    <column id="19" parent="11" name="refreshTokenHash">
-      <Position>7</Position>
-      <StoredType>String|12s</StoredType>
-    </column>
-    <column id="20" parent="11" name="roles">
-      <Position>8</Position>
-      <StoredType>Array|2003s</StoredType>
-    </column>
-    <column id="21" parent="11" name="tokenVersion">
-      <Position>9</Position>
-      <StoredType>Int32|4s</StoredType>
-    </column>
-    <column id="22" parent="11" name="updatedAt">
-      <Position>10</Position>
-      <StoredType>ISODate|91s</StoredType>
-    </column>
-    <column id="23" parent="11" name="verified">
-      <Position>11</Position>
-      <StoredType>Boolean|12s</StoredType>
-    </column>
-    <column id="24" parent="11" name="verifyTokenExpiresAt">
-      <Position>12</Position>
-      <StoredType>ISODate|91s</StoredType>
-    </column>
-    <column id="25" parent="11" name="verifyTokenHash">
-      <Position>13</Position>
-      <StoredType>String|12s</StoredType>
-    </column>
-    <index id="26" parent="11" name="_id_">
+    <index id="36" parent="11" name="_id_">
       <ColNames>_id</ColNames>
       <Unique>1</Unique>
     </index>
-    <index id="27" parent="11" name="email_1">
-      <ColNames>email</ColNames>
-      <Unique>1</Unique>
-    </index>
-    <column id="28" parent="12" name="_id">
+    <column id="37" parent="12" name="_id">
       <Position>1</Position>
       <StoredType>ObjectId|12s</StoredType>
     </column>
-    <column id="29" parent="12" name="__v">
+    <column id="38" parent="12" name="__v">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="39" parent="12" name="autoMark">
+      <Position>1</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="40" parent="12" name="createdAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="41" parent="12" name="marks">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="42" parent="12" name="mcq_answer">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="43" parent="12" name="quizId">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="44" parent="12" name="short_answers">
+      <Position>1</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="45" parent="12" name="type">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="46" parent="12" name="updatedAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="47" parent="12" name="mcq_answers">
+      <Position>3</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="48" parent="12" name="question">
+      <Position>4</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <index id="49" parent="12" name="_id_">
+      <ColNames>_id</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <column id="50" parent="13" name="_id">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="51" parent="13" name="__v">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="52" parent="13" name="assignmentId">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="53" parent="13" name="createdAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="54" parent="13" name="questions">
+      <Position>1</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="55" parent="13" name="randomOrder">
+      <Position>1</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="56" parent="13" name="updatedAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="57" parent="13" name="questions._id">
+      <Position>2</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="58" parent="13" name="questions.autoMark">
+      <Position>3</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="59" parent="13" name="questions.marks">
+      <Position>4</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="60" parent="13" name="questions.mcq_answer">
+      <Position>5</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="61" parent="13" name="questions.mcq_answers">
+      <Position>7</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="62" parent="13" name="questions.question">
+      <Position>8</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="63" parent="13" name="questions.type">
+      <Position>9</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <index id="64" parent="13" name="_id_">
+      <ColNames>_id</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <column id="65" parent="14" name="_id">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="66" parent="14" name="__v">
       <Position>2</Position>
       <StoredType>Int32|4s</StoredType>
     </column>
-    <column id="30" parent="12" name="admin_accounts">
+    <column id="67" parent="14" name="createdAt">
       <Position>3</Position>
-      <StoredType>Array|2003s</StoredType>
-    </column>
-    <column id="31" parent="12" name="allowed_domains">
-      <Position>4</Position>
-      <StoredType>Array|2003s</StoredType>
-    </column>
-    <column id="32" parent="12" name="createdAt">
-      <Position>5</Position>
       <StoredType>ISODate|91s</StoredType>
     </column>
-    <column id="33" parent="12" name="name">
+    <column id="68" parent="14" name="email">
+      <Position>4</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="69" parent="14" name="name">
+      <Position>5</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="70" parent="14" name="passwordHash">
       <Position>6</Position>
       <StoredType>String|12s</StoredType>
     </column>
-    <column id="34" parent="12" name="require_verification">
+    <column id="71" parent="14" name="refreshTokenHash">
+      <Position>7</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="72" parent="14" name="roles">
+      <Position>8</Position>
+      <StoredType>Array|2003s</StoredType>
+    </column>
+    <column id="73" parent="14" name="tokenVersion">
+      <Position>9</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="74" parent="14" name="updatedAt">
+      <Position>10</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="75" parent="14" name="verified">
+      <Position>11</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="76" parent="14" name="verifyTokenExpiresAt">
+      <Position>12</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="77" parent="14" name="verifyTokenHash">
+      <Position>13</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <index id="78" parent="14" name="_id_">
+      <ColNames>_id</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <index id="79" parent="14" name="email_1">
+      <ColNames>email</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <column id="80" parent="15" name="_id">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="81" parent="15" name="course">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="82" parent="15" name="createdAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="83" parent="15" name="title">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="84" parent="15" name="updatedAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="85" parent="15" name="__v">
+      <Position>2</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <index id="86" parent="15" name="_id_">
+      <ColNames>_id</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <column id="87" parent="16" name="_id">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="88" parent="16" name="__v">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="89" parent="16" name="courseCode">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="90" parent="16" name="createdAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="91" parent="16" name="description">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="92" parent="16" name="owner">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="93" parent="16" name="pending_instructors">
+      <Position>1</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="94" parent="16" name="title">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="95" parent="16" name="updatedAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="96" parent="16" name="hideFromGlobal">
+      <Position>2</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="97" parent="16" name="pending_students">
+      <Position>2</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="98" parent="16" name="instructors">
+      <Position>3</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="99" parent="16" name="students">
+      <Position>3</Position>
+      <StoredType>list|4999545s</StoredType>
+    </column>
+    <column id="100" parent="16" name="instructors._id">
+      <Position>4</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="101" parent="16" name="students._id">
+      <Position>4</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="102" parent="16" name="instructors.instructor">
+      <Position>5</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="103" parent="16" name="students.notifications">
+      <Position>5</Position>
+      <StoredType>Object|4999544s</StoredType>
+    </column>
+    <column id="104" parent="16" name="instructors.notifications">
+      <Position>6</Position>
+      <StoredType>Object|4999544s</StoredType>
+    </column>
+    <column id="105" parent="16" name="students.notifications.assignments">
+      <Position>6</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="106" parent="16" name="instructors.notifications.assignments">
       <Position>7</Position>
       <StoredType>Boolean|12s</StoredType>
     </column>
-    <column id="35" parent="12" name="updatedAt">
+    <column id="107" parent="16" name="students.notifications.modules">
+      <Position>7</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="108" parent="16" name="instructors.notifications.modules">
+      <Position>8</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="109" parent="16" name="students.notifications.submissions">
+      <Position>8</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="110" parent="16" name="instructors.notifications.submissions">
+      <Position>9</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="111" parent="16" name="students.notifications.submissions_marked">
+      <Position>9</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="112" parent="16" name="instructors.notifications.submissions_marked">
+      <Position>10</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="113" parent="16" name="students.student">
+      <Position>10</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="114" parent="16" name="internalIdent">
+      <Position>11</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="115" parent="16" name="joinCode">
+      <Position>12</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="116" parent="16" name="joinFromCode">
+      <Position>13</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <index id="117" parent="16" name="_id_">
+      <ColNames>_id</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <index id="118" parent="16" name="courseCode_1">
+      <ColNames>courseCode</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <index id="119" parent="16" name="internalIdent_1">
+      <ColNames>internalIdent</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <column id="120" parent="17" name="_id">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="121" parent="17" name="__v">
+      <Position>1</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="122" parent="17" name="course">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="123" parent="17" name="createdAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="124" parent="17" name="locked">
+      <Position>1</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="125" parent="17" name="pageContent">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="126" parent="17" name="title">
+      <Position>1</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="127" parent="17" name="updatedAt">
+      <Position>1</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="128" parent="17" name="category">
+      <Position>2</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="129" parent="17" name="orderKey">
+      <Position>2</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <index id="130" parent="17" name="_id_">
+      <ColNames>_id</ColNames>
+      <Unique>1</Unique>
+    </index>
+    <column id="131" parent="18" name="_id">
+      <Position>1</Position>
+      <StoredType>ObjectId|12s</StoredType>
+    </column>
+    <column id="132" parent="18" name="__v">
+      <Position>2</Position>
+      <StoredType>Int32|4s</StoredType>
+    </column>
+    <column id="133" parent="18" name="admin_accounts">
+      <Position>3</Position>
+      <StoredType>Array|2003s</StoredType>
+    </column>
+    <column id="134" parent="18" name="allowed_domains">
+      <Position>4</Position>
+      <StoredType>Array|2003s</StoredType>
+    </column>
+    <column id="135" parent="18" name="createdAt">
+      <Position>5</Position>
+      <StoredType>ISODate|91s</StoredType>
+    </column>
+    <column id="136" parent="18" name="name">
+      <Position>6</Position>
+      <StoredType>String|12s</StoredType>
+    </column>
+    <column id="137" parent="18" name="require_verification">
+      <Position>7</Position>
+      <StoredType>Boolean|12s</StoredType>
+    </column>
+    <column id="138" parent="18" name="updatedAt">
       <Position>8</Position>
       <StoredType>ISODate|91s</StoredType>
     </column>
-    <index id="36" parent="12" name="_id_">
+    <index id="139" parent="18" name="_id_">
       <ColNames>_id</ColNames>
       <Unique>1</Unique>
     </index>

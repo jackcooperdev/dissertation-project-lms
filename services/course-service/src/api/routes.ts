@@ -18,6 +18,7 @@ export function courseRouter(course: CourseService) {
     r.get("/", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         const user = (req as any).user;
         console.log('actual pass')
+        console.log(req.headers)
         let paths = JSON.parse(atob(<string>req.headers['x-system-paths']))
         if (req.query.course) {
             let courses = await course.getCourses('spec', req.headers['x-user-id'], req.query.course);
@@ -44,7 +45,7 @@ export function courseRouter(course: CourseService) {
                 let replicaInt = [];
                 for (let student of studentArray) {
                     // @ts-ignore
-                    const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${student?.student.toString()}`, user, {method: 'GET'})
+                    const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${student?.student.toString()}`, user, {method: 'GET'},req.headers)
                     if (!r.ok) {
                         console.log(r)
                         return res.sendStatus(400);
@@ -54,7 +55,7 @@ export function courseRouter(course: CourseService) {
                 }
                 let instructorArray = courses.courses[0].instructors;
                 for (let instructor of instructorArray) {
-                    const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${instructor.instructor?.toString()}`, user, {method: 'GET'})
+                    const r = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${instructor.instructor?.toString()}`, user, {method: 'GET'},req.headers)
                     if (!r.ok) {
                         console.log(r)
                         return res.sendStatus(400);
@@ -85,6 +86,7 @@ export function courseRouter(course: CourseService) {
 
     r.get("/assigned", requireServiceRole('admin', 'student', 'instructor'), async (req, res) => {
         const user = (req as any).user;
+        console.log(req.headers);
         let courses = await course.getCourses('assigned', req.headers['x-user-id'], null);
         let permMap:any = {};
         for (let course of courses.courses) {
@@ -134,6 +136,22 @@ export function courseRouter(course: CourseService) {
         console.log(updateNotifs);
         return res.status(200).json({message: updateNotifs});
     })
+
+    r.put("/promote", requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const user = (req as any).user;
+        let updateNotifs = await course.promoteUser(req.body.courseId, req.body.userId);
+        console.log(updateNotifs);
+        return res.status(200).json({message: updateNotifs});
+    })
+
+    r.put("/demote", requireServiceRole('admin', 'instructor'), async (req, res) => {
+        const user = (req as any).user;
+        let updateNotifs = await course.demoteUser(req.body.courseId, req.body.userId);
+        console.log(updateNotifs);
+        return res.status(200).json({message: updateNotifs});
+    })
+
+
 
 
 

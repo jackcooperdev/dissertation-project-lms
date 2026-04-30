@@ -23,6 +23,11 @@
         <mat-divider></mat-divider>
 
         <div class="instructions">
+          @if (userLang !== 'en') {
+            <div class="translation-warning" role="alert">
+              {{ 'MODULE.TRANSLATION_WARNING' | translate }}
+            </div>
+          }
           <markdown [data]="markdownContent"></markdown>
         </div>
       </div>

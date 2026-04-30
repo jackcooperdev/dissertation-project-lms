@@ -39,7 +39,7 @@ export function submissionRouter(sub: SubmissionService) {
             let newFiles = []
 
             for (let idx of sIdx.files) {
-                const r = await callContentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).content!, `locate-file/${idx}`, user, {method: 'GET'})
+                const r = await callContentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).content!, `locate-file/${idx}`, user, {method: 'GET'},req.headers)
                 if (!r.ok) {
                     return res.sendStatus(502);
                 }
@@ -48,14 +48,14 @@ export function submissionRouter(sub: SubmissionService) {
             }
             sIdx.files = newFiles;
         }
-        const assignmentData = await callAssignmentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).assignment!, `?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'})
+        const assignmentData = await callAssignmentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).assignment!, `?assignmentId=${req.query.assignmentId}`, user, {method: 'GET'},req.headers)
         if (!assignmentData.ok) {
             return res.sendStatus(503);
         }
 
         let assignmentDataParsed = await assignmentData.json();
         console.log(assignmentDataParsed);
-        const r = await callCourseService(JSON.parse(atob(<string>req.headers['x-system-paths'])).course!, `?course=${assignmentDataParsed.assignment.course._id}`, user, {method: 'GET'})
+        const r = await callCourseService(JSON.parse(atob(<string>req.headers['x-system-paths'])).course!, `?course=${assignmentDataParsed.assignment.course._id}`, user, {method: 'GET'},req.headers)
 
 
         if (!r.ok) {
@@ -68,7 +68,7 @@ export function submissionRouter(sub: SubmissionService) {
         for (let idx of data.students) {
             console.log('STUDENTS')
             console.log(idx)
-            const studentData = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${idx._id}`, user, {method: 'GET'})
+            const studentData = await callUserService(JSON.parse(atob(<string>req.headers['x-system-paths'])).user!, `get/${idx._id}`, user, {method: 'GET'},req.headers)
             if (!studentData.ok) {
                 return res.sendStatus(502);
             }
@@ -90,7 +90,7 @@ export function submissionRouter(sub: SubmissionService) {
         let newFiles = []
         if (subs.files) {
             for (let idx of subs.files) {
-                const r = await callContentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).content!, `locate-file/${idx}`, user, {method: 'GET'})
+                const r = await callContentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).content!, `locate-file/${idx}`, user, {method: 'GET'},req.headers)
                 if (!r.ok) {
                     res.sendStatus(500);
                 }
@@ -119,7 +119,7 @@ export function submissionRouter(sub: SubmissionService) {
 
         if (answers) {
             // Handle AutoMark
-            const assignmentData = await callAssignmentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).assignment!, `auto-grade/${req.query.assignmentId}`, user_obj, {method: 'POST'})
+            const assignmentData = await callAssignmentService(JSON.parse(atob(<string>req.headers['x-system-paths'])).assignment!, `auto-grade/${req.query.assignmentId}`, user_obj, {method: 'POST'},req.headers)
 
             if (!assignmentData.ok) {
                 return res.sendStatus(500);
@@ -156,7 +156,7 @@ export function submissionRouter(sub: SubmissionService) {
                 method: 'POST',
                 body: JSON.stringify(notification_data),
                 headers: {"Content-Type": "application/json"}
-            });
+            },req.headers);
 
             if (!sendNotifs.ok) {
                 console.log('fail')

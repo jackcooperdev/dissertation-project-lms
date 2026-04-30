@@ -173,6 +173,8 @@ services:
 
   frontend:
     image: node:20
+    profiles:
+      - donotstart
     working_dir: /app
     ports:
       - "4200:4200"
