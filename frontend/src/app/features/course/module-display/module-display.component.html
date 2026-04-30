@@ -125,28 +125,35 @@
       </div>
     }
 
-
+    @if (userLang !== 'en') {
+      <div class="translation-warning" role="alert">
+        {{ 'MODULE.TRANSLATION_WARNING' | translate }}
+      </div>
+    }
     <markdown [data]="markdownContent"></markdown>
   </div>
 
   <!-- MODULE FILES -->
-  <div class="section-card">
-    <div class="section-header">{{ 'FILE.IN_MOD' | translate }}</div>
+  @if (moduleFiles.length !== 0) {
+    <div class="section-card">
+      <div class="section-header">{{ 'FILE.IN_MOD' | translate }}</div>
 
-    <mat-nav-list>
-      @if (moduleFiles.length !== 0) {
-        @for (file of moduleFiles; track file) {
-          <mat-list-item (click)="openURL(file.key)">
-            <mat-icon matListItemIcon>file_present</mat-icon>
-            <div matListItemTitle>{{ file.friendlyName }}</div>
-            <div matListItemLine>{{ file.createdAt | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
-          </mat-list-item>
+      <mat-nav-list>
+        @if (moduleFiles.length !== 0) {
+          @for (file of moduleFiles; track file) {
+            <mat-list-item (click)="openURL(file.key)">
+              <mat-icon matListItemIcon>file_present</mat-icon>
+              <div matListItemTitle>{{ file.friendlyName }}</div>
+              <div matListItemLine>{{ file.createdAt | date:'dd MMM yyyy \'at\' HH:mm' }}</div>
+            </mat-list-item>
+          }
+          <mat-divider></mat-divider>
         }
-        <mat-divider></mat-divider>
-      }
 
 
-    </mat-nav-list>
-  </div>
+      </mat-nav-list>
+    </div>
+  }
+
 
 </div>

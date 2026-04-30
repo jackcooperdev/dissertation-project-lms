@@ -3,6 +3,7 @@ import {Router} from '@angular/router';
 import {Subject, takeUntil} from 'rxjs';
 import {TranslateService} from '@ngx-translate/core';
 import {OAuthWrapperService} from '../../core/services/oauth.service';
+import {CourseService} from '../../core/services/course.service';
 
 @Component({
   selector: 'app-header',
@@ -19,17 +20,20 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   token: string | null = '';
   avatarUrl:any = '';
-
-  constructor( public router: Router, private translate: TranslateService,private oauth:OAuthWrapperService) {
+  finalAdmin:any;
+  constructor( private course:CourseService,public router: Router, private translate: TranslateService,private oauth:OAuthWrapperService) {
   }
 
   ngOnInit() {
+
     this.oauth.isLoggedIn$
       .pipe(takeUntil(this.destroy$))
       .subscribe(isLoggedIn => {
         this.app_name = this.oauth.app_name;
         this.isLoggedIn = isLoggedIn;
         if (this.oauth.userRole) {
+          console.log(this.oauth.decoded)
+          this.finalAdmin = this.oauth.decoded?.role
           const roleKey = this.oauth.userRole
             ? 'ROLES.' + this.oauth.userRole.toUpperCase()
             : 'ROLES.UNKNOWN';
@@ -38,6 +42,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           });
         }
         this.avatarUrl = this.oauth.userGrav;
+
       });
   }
 

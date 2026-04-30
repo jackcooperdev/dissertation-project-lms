@@ -29,7 +29,7 @@ export function moduleRouter(module: ModuleService, course:CourseService) {
 
         if (specPage) {
             // @ts-ignore
-            const r = await callContentService(paths.content!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'})
+            const r = await callContentService(paths.content!, `locate-files/${courseId}/${out.found._id}`, user, {method: 'GET'},req.headers)
             if (!r.ok) {
                 console.log(r)
                 return res.sendStatus(400);
@@ -43,7 +43,7 @@ export function moduleRouter(module: ModuleService, course:CourseService) {
                         //@ts-ignore
                         text:out.found.pageContent,
                         targetLang:req.headers['x-user-lang']
-                    }),headers: { "Content-Type": "application/json" }})
+                    }),headers: { "Content-Type": "application/json" }},req.headers)
 
                 if (!t.ok) {
                     return res.sendStatus(400);

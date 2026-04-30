@@ -20,13 +20,13 @@
     </button>
 
     <mat-menu #userMenu="matMenu">
+      @if (finalAdmin === 'admin') {
+        <button mat-menu-item routerLink="/admin">
+          {{ 'AUTH.ADMIN' | translate }}
+        </button>
+      }
 
-      <div class="menu-section">
-        <button mat-menu-item (click)="setLang('en')">EN</button>
-        <button mat-menu-item (click)="setLang('fr')">FR</button>
-      </div>
 
-      <mat-divider></mat-divider>
 
       <button mat-menu-item routerLink="/settings">
         {{ 'AUTH.SETTINGS' | translate }}

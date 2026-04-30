@@ -8,6 +8,9 @@
     "PASSWORD": "Password",
     "NO_ACCOUNT": "Don't have an account?",
     "CREATE": "Create Account",
+    "SETTINGS": "Account Settings",
+    "USER_SETTINGS": "User Settings",
+    "ADMIN": "Admin Panel",
     "NAME": "Name",
     "CONF_PASS": "Confirm Password",
     "NAME_REQ": "Name is required",
@@ -25,16 +28,23 @@
   },
   "ROLES": {
     "INSTRUCTOR": "Instructor",
-    "STUDENT" :"Student"
+    "STUDENT" :"Student",
+    "OWNER": "Owner"
   },
   "GENERIC": {
     "DASHBOARD": "Dashboard",
     "MODULES": "Modules",
     "ASSIGNMENTS": "Assignments",
     "QUIZ": "Quizzes",
+    "DELETE": "Delete",
+    "WEB_LANG": "Language",
+    "SCORE": "Score",
     "CANCEL": "Cancel",
     "JOIN": "Join",
     "VIEW": "View",
+    "ADD": "Add",
+    "SAVE": "Save",
+    "REMOVE": "Remove",
     "YES": "Yes",
     "MAIN_PAGE": "Main Page",
     "SAVE_CHANGE": "Save Changes",
@@ -63,7 +73,11 @@
   },
   "MODULE": {
     "CREATE_CAT": "Create Category",
-    "CREATE_MODULE": "Create Module"
+    "CREATE_MODULE": "Create Module",
+    "EDITOR": "Module Editor",
+    "NONE_YET": "No Modules Yet",
+    "FILES": "Module Files",
+    "TRANSLATION_WARNING": "This Content was translated using AI. It may contain errors or inaccuracies. Please refer to the original content for the most accurate information."
   },
   "SUBMISSIONS": {
     "STUDENT": "Student Submissions",
@@ -91,6 +105,7 @@
     "TITLE_REQ": "Title required",
     "DESC": "Description",
     "DESC_REQ": "Description is required",
+    "SCREEN": "Course Contents",
     "COURSE_CODE": "Course Code",
     "NO_COURSES": "No Courses",
     "NO_COURSES_HINT": "Please join a course for them to appear here",
@@ -147,5 +162,20 @@
     "DANGER_ZONE": "Danger Zone",
     "DELETE_WARNING": "WARNING: This will delete the entire course! This cannot be undone",
     "DELETE_COURSE": "Delete Course"
+  },
+  "ADMIN": {
+    "INSTRUCTORS": "Instructors",
+    "STUDENTS": "Students",
+    "DEMOTE_TO_STUDENT": "Demote to Student",
+    "PROMOTE_TO_INSTRUCTOR": "Promote to Instructor",
+    "SYSTEM_SETTINGS": "System Settings",
+    "NO_INSTRUCTORS": "No Instructors",
+    "NO_STUDENTS": "No Students",
+    "ALLOWED_EMAIL_DOMAINS": "Allowed Email Domains",
+    "NEW_DOMAIN": "New Domain",
+    "TITLE": "Admin Panel",
+    "LMS_NAME": "LMS Name",
+    "FORCE_EMAIL_VERIFICATION": "Force Email Verification"
+
   }
 }

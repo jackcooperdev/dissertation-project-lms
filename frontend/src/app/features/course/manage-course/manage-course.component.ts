@@ -58,6 +58,11 @@ export class ManageCourseComponent implements OnInit {
     this.courseId = this.courseService.exchangeIdent(this.courseIdent);
     this.isInstructor = this.courseService.grabCoursePerms()[this.courseId].isInstructor;
     this.isAdmin = this.courseService.grabCoursePerms()[this.courseId].isAdmin;
+    this.updateCourse();
+
+  }
+
+  updateCourse() {
     this.courseService.getCourseData(this.courseId).subscribe(data => {
       this.students = data.students;
       this.instructors = data.instructors;
@@ -65,6 +70,19 @@ export class ManageCourseComponent implements OnInit {
       console.log(data.notifs)
       this.notifications = data.notifs;
       console.log(this.notifications);
+    })
+  }
+
+  promoteStudent(id:any) {
+    this.courseService.promoteStudent(this.courseId, id).subscribe(data => {
+      this.updateCourse()
+    })
+
+  }
+
+  demoteStudent(id:any) {
+    this.courseService.demoteStudent(this.courseId, id).subscribe(data => {
+      this.updateCourse()
     })
 
   }

@@ -1,5 +1,5 @@
 import {AuthConfig} from 'angular-oauth2-oidc';
-const BASE_URL = process.env?.['BASE_URL'] || 'http://localhost:8080';
+const BASE_URL = 'http://localhost:8080';
 export const authConfig: AuthConfig = {
   issuer: BASE_URL,
   redirectUri: window.location.origin + "/auth/callback",

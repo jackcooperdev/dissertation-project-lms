@@ -22,7 +22,7 @@ export interface CourseResponse {
 })
 
 export class CourseService {
-  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
+  private BASE_URL:any ='http://localhost:8080';
   private courses: any[] = [];
   private coursesUpdated = new Subject<{ courses: any[] }>();
   private api = `${this.BASE_URL}/api/courses`;
@@ -74,6 +74,26 @@ export class CourseService {
     }
     return this.http.put<any>(
       `${this.BASE_URL}/api/courses/notifs`,payload
+    )
+  }
+
+  promoteStudent(courseId: string,id:any) {
+    let payload = {
+      courseId: courseId,
+      userId: id
+    }
+    return this.http.put<any>(
+      `${this.BASE_URL}/api/courses/promote`,payload
+    )
+  }
+
+  demoteStudent(courseId: string,id:any) {
+    let payload = {
+      courseId: courseId,
+      userId: id
+    }
+    return this.http.put<any>(
+      `${this.BASE_URL}/api/courses/demote`,payload
     )
   }
 

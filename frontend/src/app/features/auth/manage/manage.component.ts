@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, Validators} from '@angular/forms';
 import {OAuthWrapperService} from '../../../core/services/oauth.service';
 import {TranslateService} from '@ngx-translate/core';
@@ -15,7 +15,7 @@ interface LanguageOption {
   styleUrls: ['./manage.component.scss'],
   standalone: false
 })
-export class ManageComponent  {
+export class ManageComponent implements OnInit {
 
   email = new FormControl<string | null>(null, [
     Validators.required,
@@ -38,18 +38,19 @@ export class ManageComponent  {
   languages: LanguageOption[] = [
     {code: 'en', name: 'English'},
     {code: 'fr', name: 'French'},
-    {code: 'de', name: 'German'},
-    {code: 'es', name: 'Spanish'}
   ]
 
   userRole:any;
   courseId:any;
+  isAdmin:any;
 
 
   constructor(private auth: OAuthWrapperService,private courseService:CourseService, private translate: TranslateService) {
     this.loadUserSettings()
   }
-
+ngOnInit() {
+  this.isAdmin = this.courseService.grabCoursePerms()[this.courseId].isAdmin;
+}
 
 
   loadUserSettings() {

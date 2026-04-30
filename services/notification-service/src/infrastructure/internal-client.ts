@@ -13,7 +13,8 @@ export function createInternalClient(cfg: {
         targetUrl:string,
         path:string,
         user:UserContent,
-        opts?:RequestInit
+        opts?:RequestInit,
+        headers?:any
     ) {
         const serviceToken = jwt.sign({
                 iss : 'lms-gateway',
@@ -21,13 +22,26 @@ export function createInternalClient(cfg: {
                 svc: 'notification-service'
             },
             cfg.serviceSecret,{expiresIn: '60s'});
-        return fetch(`${targetUrl}/${path}`, {
+
+        const base = targetUrl.replace(/\/+$/, '');
+        const tail = path.replace(/^\/+/, '');
+        const paths = headers['x-system-paths'];
+        const config = headers['x-system-config']
+        const name = headers['x-service-name']
+        const verification = headers['x-system-require-verification']
+        console.log(headers)
+        return fetch(`${base}/${tail}`, {
             ...opts,
             headers: {
                 ...(opts?.headers || {}),
+
                 Authorization: `Bearer ${serviceToken}`,
                 'x-user-id':user.sub,
-                'x-user-roles':user.roles.join(",")
+                'x-user-roles':user.roles.join(","),
+                'x-system-paths':paths,
+                'x-system-config': config,
+                'x-system-name':name,
+                'x-system-require-verification':verification
             }
         })
 

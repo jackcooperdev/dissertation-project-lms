@@ -4,28 +4,47 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":test_tube: Add Tests">
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+    <list default="true" id="1bfdebe6-b6d9-4ea7-9ddd-3c981d30712e" name="Changes" comment=":sparkles: Pathing Fix">
+      <change afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/nginx.conf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/0ff3b4eb-4692-4f01-be54-17c38d0e98dc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/0ff3b4eb-4692-4f01-be54-17c38d0e98dc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker/Dockerfile.template" beforeDir="false" afterPath="$PROJECT_DIR$/docker/Dockerfile.template" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker/docker-compose.dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker/docker-compose.dev.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/angular.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/playwright.config.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/assets/i18n/en.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/assets/i18n/en.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/public/assets/i18n/fr.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/public/assets/i18n/fr.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/auth.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/auth.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/course.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/course.service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/module.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/module.service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/oauth.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/oauth.service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/src/app/core/services/work.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/core/services/work.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tests/example.spec.ts" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/tsconfig.app.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/tsconfig.app.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/src/app.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/app.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/src/config/services.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/config/services.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gateway/src/proxy.ts" beforeDir="false" afterPath="$PROJECT_DIR$/gateway/src/proxy.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/auth/manage/manage.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/assignment-view/assignment-view.component.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/course-screen/course-screen.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/course-screen/course-screen.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/manage-course/manage-course.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/features/course/module-display/module-display.component.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/layout/header/header.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/layout/header/header.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/src/app/layout/header/header.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/src/app/layout/header/header.component.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/services/assignment-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/assignment-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/assignment-service/src/infrastructure/internal-client.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/assignment-service/src/infrastructure/internal-client.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/services/course-service/src/api/module-routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/src/api/module-routes.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/services/course-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/course-service/src/application/course-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/src/application/course-service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/course-service/src/infrastructure/internal-client.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/course-service/src/infrastructure/internal-client.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/services/notification-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/notification-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/notification-service/src/infrastructure/internal-client.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/notification-service/src/infrastructure/internal-client.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/services/submission-service/src/api/routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/submission-service/src/api/routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/services/submission-service/src/infrastructure/internal-client.ts" beforeDir="false" afterPath="$PROJECT_DIR$/services/submission-service/src/infrastructure/internal-client.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +75,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="SET_USER_NAME_GLOBALLY" value="false" />
   </component>
@@ -85,74 +109,74 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
-    "Docker.docker.notify: Compose Deployment.executor": "Run",
-    "Karma.AdminPanelComponent.executor": "Run",
-    "Karma.AssignmentListComponent.executor": "Run",
-    "Karma.AssignmentListComponent.should create.executor": "Run",
-    "Karma.AssignmentViewComponent.executor": "Run",
-    "Karma.CallbackComponent.executor": "Run",
-    "Karma.CourseService.executor": "Run",
-    "Karma.LoginComponent.executor": "Run",
-    "Karma.ManageComponent.executor": "Run",
-    "Karma.ManageComponent.loadUserSettings should read lang from localStorage.executor": "Run",
-    "Karma.ManageCourseComponent.executor": "Run",
-    "Karma.ManageCourseComponent.should initialise notifications with all toggles on.executor": "Run",
-    "Karma.ModuleDisplayComponent.executor": "Run",
-    "Karma.ModuleListComponent.executor": "Run",
-    "Karma.QuizListComponent.executor": "Run",
-    "Karma.RegisterComponent.executor": "Run",
-    "Karma.VerifyConfirmedComponent.executor": "Run",
-    "Karma.VerifyEmailComponent.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Vitest.Course API.executor": "Run",
-    "Vitest.CourseService (unit).joinCourseByCode adds student to course.executor": "Run",
-    "Vitest.Gateway Auth Boundary.executor": "Run",
-    "Vitest.Gateway app API.executor": "Run",
-    "Vitest.LocalizationService (unit).executor": "Run",
-    "Vitest.Submission API (internal service auth).instructor can grade submission.executor": "Run",
-    "Vitest.auth app api.executor": "Run",
-    "Vitest.createServiceProxy.executor": "Run",
-    "Vitest.localization app api.executor": "Run",
-    "Vitest.sanity test.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.github.patou.gitmoji.migration-offered": "true",
-    "git-widget-placeholder": "master",
-    "javascript.nodejs.core.library.configured.version": "25.9.0",
-    "javascript.nodejs.core.library.typings.version": "25.6.0",
-    "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "/Users/jack/uni-projects/csc3002-lms",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "pnpm",
-    "npm.assignment-service > dev.executor": "Run",
-    "npm.assignment-service > test.executor": "Run",
-    "npm.auth-service > dev.executor": "Run",
-    "npm.content-service > dev.executor": "Run",
-    "npm.course-service > dev.executor": "Run",
-    "npm.coverage.executor": "Run",
-    "npm.frontend > coverage.executor": "Run",
-    "npm.frontend > start.executor": "Run",
-    "npm.frontend > test.executor": "Run",
-    "npm.gateway > dev.executor": "Run",
-    "npm.gateway > start.executor": "Run",
-    "npm.localization-service > dev.executor": "Run",
-    "npm.submission-service > dev.executor": "Run",
-    "npm.user-service > dev.executor": "Run",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "settings.typescriptcompiler",
-    "ts.external.directory.path": "/Users/jack/uni-projects/csc3002-lms/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;Docker.docker.notify: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.AdminPanelComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.AssignmentListComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.AssignmentListComponent.should create.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.AssignmentViewComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.CallbackComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.CourseService.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.LoginComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.ManageComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.ManageComponent.loadUserSettings should read lang from localStorage.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.ManageCourseComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.ManageCourseComponent.should initialise notifications with all toggles on.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.ModuleDisplayComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.ModuleListComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.QuizListComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.RegisterComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.VerifyConfirmedComponent.executor&quot;: &quot;Run&quot;,
+    &quot;Karma.VerifyEmailComponent.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Vitest.Course API.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.CourseService (unit).joinCourseByCode adds student to course.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.Gateway Auth Boundary.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.Gateway app API.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.LocalizationService (unit).executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.Submission API (internal service auth).instructor can grade submission.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.auth app api.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.createServiceProxy.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.localization app api.executor&quot;: &quot;Run&quot;,
+    &quot;Vitest.sanity test.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.github.patou.gitmoji.migration-offered&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;changes&quot;,
+    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;25.9.0&quot;,
+    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;25.6.0&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/jack/uni-projects/csc3002-lms&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
+    &quot;npm.assignment-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.assignment-service &gt; test.executor&quot;: &quot;Run&quot;,
+    &quot;npm.auth-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.content-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.course-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.coverage.executor&quot;: &quot;Run&quot;,
+    &quot;npm.frontend &gt; coverage.executor&quot;: &quot;Run&quot;,
+    &quot;npm.frontend &gt; start.executor&quot;: &quot;Run&quot;,
+    &quot;npm.frontend &gt; test.executor&quot;: &quot;Run&quot;,
+    &quot;npm.gateway &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.gateway &gt; start.executor&quot;: &quot;Run&quot;,
+    &quot;npm.localization-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.submission-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;npm.user-service &gt; dev.executor&quot;: &quot;Run&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.typescriptcompiler&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/jack/uni-projects/csc3002-lms/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/services/course-service/src/application" />
@@ -309,7 +333,10 @@
       <workItem from="1776797218791" duration="5120000" />
       <workItem from="1776964964634" duration="5032000" />
       <workItem from="1777045610265" duration="10505000" />
-      <workItem from="1777233714347" duration="5540000" />
+      <workItem from="1777233714347" duration="9068000" />
+      <workItem from="1777484459991" duration="904000" />
+      <workItem from="1777485424772" duration="1044000" />
+      <workItem from="1777486653758" duration="10530000" />
     </task>
     <task id="LOCAL-00001" summary=":sparkles: notification service start and add run configs to idea">
       <option name="closed" value="true" />
@@ -511,7 +538,15 @@
       <option name="project" value="LOCAL" />
       <updated>1776969985745</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary=":sparkles: Pathing Fix">
+      <option name="closed" value="true" />
+      <created>1777240577454</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1777240577455</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -545,7 +580,8 @@
     <MESSAGE value=":construction: admin panel start + auth bug fixes" />
     <MESSAGE value=":construction: admin panel continted" />
     <MESSAGE value=":test_tube: Fix Tests" />
-    <option name="LAST_COMMIT_MESSAGE" value=":test_tube: Fix Tests" />
+    <MESSAGE value=":sparkles: Pathing Fix" />
+    <option name="LAST_COMMIT_MESSAGE" value=":sparkles: Pathing Fix" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

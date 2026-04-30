@@ -137,6 +137,80 @@ export class CourseService {
         );
     }
 
+    async promoteUser(courseId:string, userId:any) {
+        const course = await CourseModel.findOne({_id: courseId});
+        if (!course) {
+            throw new Error(`${courseId} not found`);
+        }
+        let currentStudents = course.students;
+        let currentInstrcutors = course.instructors;
+
+        let cached = {};
+
+        let newStudents = []
+        let newInstructors = [...currentInstrcutors]
+
+        for (let student of currentStudents) {
+            console.log('be')
+            console.log(student.student)
+            console.log(userId)
+            console.log('ze')
+            // @ts-ignore
+            if (student.student.toString() === userId) {
+                let convert = {
+                    instructor:userId,
+                    notifications: student.notifications
+                };
+                console.log('sssss')
+                // @ts-ignore
+                newInstructors.push(convert);
+            } else {
+                newStudents.push(student);
+            }
+        }
+
+        // @ts-ignore
+        course.students = newStudents;
+        // @ts-ignore
+        course.instructors = newInstructors;
+        await course.save();
+    }
+
+    async demoteUser(courseId:string, userId:any) {
+        const course = await CourseModel.findOne({_id: courseId});
+        if (!course) {
+            throw new Error(`${courseId} not found`);
+        }
+        let currentStudents = course.students;
+        let currentInstrcutors = course.instructors;
+
+        let cached = {};
+
+        let newStudents = [...currentStudents];
+        let newInstructors = []
+
+        for (let instructor of currentInstrcutors) {
+            // @ts-ignore
+            if (instructor.instructor.toString() === userId) {
+                let convert = {
+                    student:userId,
+                    notifications: instructor.notifications
+                };
+                // @ts-ignore
+                newStudents.push(convert);
+            } else {
+                newInstructors.push(instructor);
+            }
+        }
+
+        // @ts-ignore
+        course.students = newStudents;
+        // @ts-ignore
+        course.instructors = newInstructors;
+        await course.save();
+    }
+
+
     async editCourse(courseID: any, title: string, description: string, courseCode: any, userID: any) {
         try {
 

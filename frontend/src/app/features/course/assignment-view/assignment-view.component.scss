@@ -322,3 +322,12 @@ mat-progress-bar {
     grid-template-columns: 1fr;
   }
 }
+.translation-warning {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-left: 4px solid #f59e0b;
+  background: #fff8e1;
+  color: #7a4e00;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}

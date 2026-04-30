@@ -1,8 +1,11 @@
-# Use Node 20
-FROM node:20
+# Use Node 20 with npm included
+FROM node:20-slim
 
 ARG SERVICE_PATH
 WORKDIR /app/${SERVICE_PATH}
+
+# Install corepack
+RUN npm install -g corepack
 
 # Enable corepack to use pnpm
 RUN corepack enable

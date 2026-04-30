@@ -15,7 +15,7 @@ interface DecodedToken {
 @Injectable({ providedIn: "root" })
 export class OAuthWrapperService {
   private loggedInSubject = new BehaviorSubject<boolean>(false);
-  private BASE_URL:any = process.env?.['BASE_URL'] || 'http://localhost:8080';
+  private BASE_URL:any =  'http://localhost:8080';
   isLoggedIn$ = this.loggedInSubject.asObservable();
   constructor(private oauth: OAuthService,private http: HttpClient,private title:Title,private router:Router) {}
 
